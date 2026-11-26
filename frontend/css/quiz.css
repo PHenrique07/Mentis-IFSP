@@ -1249,10 +1249,9 @@ body.quiz-lock-scroll {
     min-height: 32px;
   }
 
-  /* Cena compacta */
+  /* Prioriza o enunciado e as alternativas em telas pequenas. */
   .quiz-scene {
-    min-height: 180px;
-    border-radius: 14px;
+    display: none;
   }
 
   .scene-focus {

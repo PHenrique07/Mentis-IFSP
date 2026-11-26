@@ -235,7 +235,7 @@ function renderQuizNormal(conteudo, theme) {
 
   const imagemHtml = conteudo.imagem_url
     ? `<div class="quiz-image-container"><img src="${escapeHtml(conteudo.imagem_url)}" class="quiz-image" alt=""></div>`
-    : renderScene("Escolha a melhor atitude");
+    : renderScene("Questão de prática");
 
   const opcoesHtml = conteudo.opcoes.map((opcao, index) => `
     <button class="quiz-option" type="button" onclick="selectOption(this, ${opcao.correta})">
@@ -513,7 +513,7 @@ function renderGameOverScreen() {
   footer.className = "quiz-footer gameover-mode";
   footer.innerHTML = `
     <div class="quiz-footer-bar">
-      <p class="quiz-helper">Aguarde suas vidas se recuperarem e tente novamente.</p>
+      <p class="quiz-helper">Volte para a trilha e tente de novo quando quiser.</p>
       <button class="quiz-btn" onclick="closeQuizAndReload()">Voltar à trilha</button>
     </div>
   `;

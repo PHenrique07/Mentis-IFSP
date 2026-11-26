@@ -247,6 +247,12 @@
   /* ── NODE ────────────────────────────────── */
   .node {
     position: absolute;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: inherit;
+    font: inherit;
     width: 110px;
     height: 110px;
     transform: translate(-50%, -50%);
@@ -1631,17 +1637,18 @@ function build() {
 }
 
 function criarNoLicao(scene, lesson, {x, y}, concluidas) {
-  const div = document.createElement('div');
-  div.className = `node ${lesson.state}`;
-  div.style.left = x + 'px';
-  div.style.top  = y + 'px';
+  const botao = document.createElement('button');
+  botao.type = 'button';
+  botao.className = `node ${lesson.state}`;
+  botao.style.left = x + 'px';
+  botao.style.top  = y + 'px';
 
-  const inner = document.createElement('div');
+  const inner = document.createElement('span');
   inner.className = 'node-inner';
 
   if (lesson.state === 'active') {
     // Nó ativo da vez: NÃO exibe checkmark! Exibe ícone ativo de estrela/semente
-    const activeIcon = document.createElement('div');
+    const activeIcon = document.createElement('span');
     activeIcon.className = 'node-active-icon';
     activeIcon.innerHTML = `
       <svg viewBox="0 0 24 24" width="44" height="44" fill="#ffffff" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));">
@@ -1650,10 +1657,10 @@ function criarNoLicao(scene, lesson, {x, y}, concluidas) {
     inner.appendChild(activeIcon);
 
     // Balão de ação: "COMEÇAR" apenas na primeira lição do aluno; nas demais, muda para "CONTINUAR"
-    const tooltip = document.createElement('div');
+    const tooltip = document.createElement('span');
     tooltip.className = 'start-tooltip';
     tooltip.textContent = (concluidas === 0) ? 'COMEÇAR' : 'CONTINUAR';
-    div.appendChild(tooltip);
+    botao.appendChild(tooltip);
   } else {
     // Nó concluído (com checkmark) ou bloqueado (com cadeado)
     const img = document.createElement('img');
@@ -1665,21 +1672,23 @@ function criarNoLicao(scene, lesson, {x, y}, concluidas) {
   }
 
   if (lesson.state === 'done' && lesson.label !== 'Introdução') {
-    const star = document.createElement('div');
+    const star = document.createElement('span');
     star.className = 'star-badge';
     star.textContent = '⭐';
     inner.appendChild(star);
   }
 
-  div.appendChild(inner);
+  botao.appendChild(inner);
 
   const lbl = document.createElement('span');
   lbl.className = 'node-label';
   lbl.textContent = lesson.label;
-  div.appendChild(lbl);
+  if (lesson.state === 'locked') botao.setAttribute('aria-label', `${lesson.label} (lição bloqueada)`);
+  if (lesson.state === 'done') botao.setAttribute('aria-label', `${lesson.label} (lição concluída)`);
+  botao.appendChild(lbl);
 
   if (lesson.state === 'active' || lesson.state === 'done') {
-    div.onclick = () => {
+    botao.onclick = () => {
       if (lesson.id === 'intro') {
         alert("Bem-vindo ao módulo! Clique na próxima bolinha para começar.");
         return;
@@ -1704,10 +1713,10 @@ function criarNoLicao(scene, lesson, {x, y}, concluidas) {
       }
     };
   } else {
-    div.onclick = () => alert("🔒 Complete a fase anterior para liberar esta lição!");
+    botao.disabled = true;
   }
 
-  scene.appendChild(div);
+  scene.appendChild(botao);
 }
 
 // ==============================================================
