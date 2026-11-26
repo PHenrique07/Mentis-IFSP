@@ -21,10 +21,18 @@ function initAuthTabs() {
             tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
 
+            const comoProfessor = targetTab === 'professor';
+            const formulario = comoProfessor ? 'login' : targetTab;
+            const loginForm = document.getElementById('loginForm');
+            loginForm.dataset.perfil = comoProfessor ? 'professor' : '';
+            document.getElementById('login-submit').textContent = comoProfessor ? 'Entrar como professor' : 'Entrar';
+            const visitante = document.getElementById('acesso-visitante');
+            visitante.hidden = targetTab !== 'login' || visitante.dataset.disponivel !== 'true';
+
             // Update forms
             forms.forEach(form => {
                 form.classList.remove('active');
-                if (form.id === `${targetTab}Form`) {
+                if (form.id === `${formulario}Form`) {
                     form.classList.add('active');
                 }
             });
@@ -39,6 +47,8 @@ function checkHashForRegister() {
         if (registerTab) {
             registerTab.click();
         }
+    } else if (window.location.hash === '#professor') {
+        document.querySelector('[data-tab="professor"]')?.click();
     }
 }
 

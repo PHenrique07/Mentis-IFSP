@@ -19,6 +19,7 @@ import click
 from passlib.hash import argon2
 from functools import wraps
 import os
+from secrets import token_hex
 import csv
 import io
 import threading
@@ -43,6 +44,8 @@ BASE_DIR = DIRETORIO_FRONTEND
 SECRET_KEY = segredo_obrigatorio("MENTIS_JWT_SECRET")
 PEPPER = segredo_obrigatorio("MENTIS_PASSWORD_PEPPER")
 app.config["SECRET_KEY"] = SECRET_KEY
+app.config["MENTIS_VISITANTE"] = os.environ.get("MENTIS_VISITANTE") == "1"
+SENHA_VISITANTE = "!"
 app.config["MENTIS_REPORT_SECRET"] = segredo_obrigatorio("MENTIS_REPORT_SECRET")
 
 url_feedback = os.environ.get("MENTIS_FEEDBACK_URL", "")
@@ -182,6 +185,47 @@ def criar_conta_professor(nome, email, password):
     click.echo("Conta docente criada.")
 
 
+def resposta_login(usuario, duracao):
+    agora = datetime.now(timezone.utc)
+    token = jwt.encode({
+        "usuario_id": usuario.id,
+        "nome": usuario.nome,
+        "email": usuario.email,
+        "tipo": usuario.tipo_usuario,
+        "exp": agora + duracao,
+        "iat": agora,
+    }, SECRET_KEY, algorithm="HS256")
+    resposta = jsonify({
+        "mensagem": "Login realizado com sucesso!",
+        "token": token,
+        "usuario": {
+            "id": usuario.id,
+            "nome": usuario.nome,
+            "xp": usuario.xp,
+            "moedas": usuario.moedas,
+            "tipo": usuario.tipo_usuario,
+            "ofensiva": usuario.ofensiva,
+            "vidas": usuario.vidas,
+            "liga_id": usuario.liga_id,
+        },
+    })
+    resposta.cache_control.no_store = True
+    return resposta
+
+
+@app.route("/login/visitante", methods=["GET", "POST"])
+def login_visitante():
+    habilitado = app.config["MENTIS_VISITANTE"] and engine.dialect.name == "sqlite"
+    if request.method == "GET":
+        return jsonify({"disponivel": habilitado})
+    if not habilitado:
+        return jsonify({"erro": "Acesso de visitante indisponível."}), 404
+
+    identificador = token_hex(16)
+    aluno = inserir_usuario("Aluno visitante", f"{identificador}@visitante.mentis.invalid", SENHA_VISITANTE, "aluno")
+    return resposta_login(aluno, timedelta(hours=8))
+
+
 # --- Rota de Login ---
 @app.route('/login', methods=['POST'])
 def login():
@@ -201,47 +245,21 @@ def login():
     if not usuario:
         return jsonify({"erro": "Usuário não encontrado"}), 404
 
-    # 2. Prepara a senha digitada com a mesma Pimenta para confirmar
-    senha_com_pimenta = senha_digitada + PEPPER
+    if usuario.senha == SENHA_VISITANTE:
+        return jsonify({"erro": "Use a opção de entrada como visitante."}), 401
 
     try:
-        # 3. O Argon2 verifica se a senha bate com o Hash do banco
-        if config_argon2.verify(senha_com_pimenta, usuario.senha):
-             # Cria o token JWT que dura 7 dias
-            expiracao = datetime.now(timezone.utc) + timedelta(days=7)
-            payload = {
-                'usuario_id': usuario.id,
-                'nome': usuario.nome,
-                'email': usuario.email,
-                'tipo': usuario.tipo_usuario,
-                'exp': expiracao,
-                'iat': datetime.now(timezone.utc)
-            }
-            
-            token = jwt.encode(payload, SECRET_KEY, algorithm="HS256")
-
-            # Login Sucesso! Retornamos os dados para o PWA salvar
-            return jsonify({
-                "mensagem": "Login realizado com sucesso!",
-                "token": token,
-                "usuario": {
-                    "id": usuario.id,
-                    "nome": usuario.nome,
-                    "xp": usuario.xp,
-                    "moedas": usuario.moedas,
-                    "tipo": usuario.tipo_usuario,
-                    "ofensiva": usuario.ofensiva,
-                    "vidas": usuario.vidas,
-                    "liga_id": usuario.liga_id
-                }
-            }), 200
-        else:
-            return jsonify({"erro": "Senha incorreta"}), 401
-            
-    except Exception:
-        # Caso o hash esteja corrompido ou algo mude na config
+        senha_valida = config_argon2.verify(senha_digitada + PEPPER, usuario.senha)
+    except ValueError:
         return jsonify({"erro": "Erro ao verificar credenciais"}), 500
-    
+
+    if not senha_valida:
+        return jsonify({"erro": "Senha incorreta"}), 401
+    if dados.get("perfil") == "professor" and usuario.tipo_usuario != "professor":
+        return jsonify({"erro": "Esta conta é de aluno. Use a aba Aluno para entrar."}), 403
+    return resposta_login(usuario, timedelta(days=7))
+
+
 #Validação do token
 @app.route('/validar-token', methods=['POST'])
 def validar_token():

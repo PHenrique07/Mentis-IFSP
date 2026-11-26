@@ -168,7 +168,8 @@
 
 /* ===== Auth Tabs ===== */
 .auth-tabs {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     border-radius: var(--radius-full);
     padding: 4px;
@@ -176,8 +177,7 @@
 }
 
 .auth-tab {
-    flex: 1;
-    padding: 12px 24px;
+    padding: 12px 4px;
     font-size: 14px;
     font-weight: 600;
     color: color-mix(in srgb, var(--mentis-texto) 60%, transparent);
@@ -510,4 +510,29 @@
     .social-login {
         flex-direction: column;
     }
+}
+
+.login-visitante {
+    margin-top: 20px;
+    border-top: 1px solid var(--mentis-borda);
+    padding-top: 20px;
+}
+
+.login-visitante p {
+    margin-top: 6px;
+    color: var(--color-error);
+}
+
+.login-visitante p:empty {
+    display: none;
+}
+
+.btn-visitante {
+    background: var(--mentis-superficie);
+    color: var(--color-accent);
+    border: 1px solid var(--mentis-borda);
+}
+
+.btn-visitante:hover {
+    background: var(--mentis-superficie-elevada);
 }

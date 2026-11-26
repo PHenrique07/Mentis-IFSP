@@ -41,8 +41,9 @@
 
                 <!-- Tab Navigation -->
                 <div class="auth-tabs">
-                    <button class="auth-tab active" data-tab="login">Entrar</button>
-                    <button class="auth-tab" data-tab="register">Cadastrar</button>
+                    <button class="auth-tab active" type="button" data-tab="login">Aluno</button>
+                    <button class="auth-tab" type="button" data-tab="professor">Professor</button>
+                    <button class="auth-tab" type="button" data-tab="register">Cadastrar</button>
                 </div>
 
                 <!-- Login Form -->
@@ -79,10 +80,15 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn btn--primary btn--full">
+                    <button type="submit" id="login-submit" class="btn btn--primary btn--full">
                         Entrar
                     </button>
                 </form>
+
+                <div class="login-visitante" id="acesso-visitante" hidden>
+                    <button type="button" class="btn btn--full btn-visitante" id="entrar-visitante">Entrar como aluno visitante</button>
+                    <p id="visitante-status" role="status"></p>
+                </div>
 
                 <!-- Register Form -->
                 <form class="auth-form" id="registerForm">

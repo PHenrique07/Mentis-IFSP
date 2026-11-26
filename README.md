@@ -17,6 +17,8 @@ python -m venv venv
 
 Abra [http://127.0.0.1:5000](http://127.0.0.1:5000). A configuração gera três segredos locais no `.env` e só precisa ser executada uma vez. Para criar uma conta docente, informe nome, e-mail e senha no terminal. Alunos se cadastram pela interface e usam o convite enviado pelo professor.
 
+Na demonstração com SQLite, configure MENTIS_VISITANTE=1 para habilitar **Entrar como aluno visitante** na aba **Aluno**. Cada entrada cria um perfil separado sem e-mail real, com sessão de oito horas. Use a aba **Professor** com uma conta provisionada pelo terminal.
+
 ## Atualizar conteúdo e cores
 
 - Gere a prévia da prática com `python seeds.py --prever-conteudo`. Publique o conteúdo revisado com `python seeds.py --atualizar-conteudo`. Veja o [contrato de autoria](backend/dados/CONTEXT.md).
