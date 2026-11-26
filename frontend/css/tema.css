@@ -41,6 +41,14 @@
     --color-black: #100c10;
 }
 
+/* Troca toda a paleta no mesmo quadro para manter o contraste. */
+:root.trocando-tema,
+.trocando-tema *,
+.trocando-tema *::before,
+.trocando-tema *::after {
+    transition: none !important;
+}
+
 :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;

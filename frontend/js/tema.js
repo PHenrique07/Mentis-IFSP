@@ -23,8 +23,19 @@
         }
     }
 
+    function trocarTema() {
+        const raiz = document.documentElement;
+        raiz.classList.add('trocando-tema');
+        aplicarTema();
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => raiz.classList.remove('trocando-tema'));
+        });
+    }
+
     if (tema !== 'sistema') document.documentElement.dataset.tema = tema;
-    sistemaEscuro.addEventListener('change', aplicarTema);
+    sistemaEscuro.addEventListener('change', () => {
+        if (tema === 'sistema') trocarTema();
+    });
 
     document.addEventListener('DOMContentLoaded', () => {
         aplicarTema();
@@ -40,7 +51,7 @@
         seletor.value = tema;
         seletor.addEventListener('change', () => {
             tema = seletor.value;
-            aplicarTema();
+            trocarTema();
             try {
                 localStorage.setItem(chaveTema, tema);
             } catch {
