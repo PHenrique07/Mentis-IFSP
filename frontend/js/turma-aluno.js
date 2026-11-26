@@ -281,7 +281,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     item.append(link);
                 } else {
                     const estado = document.createElement('span');
-                    estado.textContent = dados[etapa].entregue ? 'Entregue' : 'Aguardando liberação e entrega inicial';
+                    if (dados[etapa].entregue) {
+                        estado.textContent = 'Entregue';
+                    } else if (dados[etapa].encerrado) {
+                        estado.textContent = 'Etapa encerrada';
+                    } else {
+                        estado.textContent = 'Aguardando liberação e entrega inicial';
+                    }
                     item.append(estado);
                 }
                 lista.append(item);
