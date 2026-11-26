@@ -2,16 +2,18 @@
 <html lang="pt-BR">
 <head>
     <script src="/js/api-config.js"></script>
+    <script src="/js/tema.js"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1a1a4a">
-    <meta name="application-name" content="Sementis">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff9f9">
+    <meta name="application-name" content="Mentis By Sementis">
     <link rel="manifest" href="pwa/manifest.webmanifest">
-    <link rel="icon" href="/assets/selo_sementis_branco.png" type="image/png">
-    <title>Sementis - Minhas Turmas</title>
+    <link rel="icon" href="/assets/brand/mentis-icone.svg" type="image/svg+xml">
+    <title>Minhas turmas — Mentis By Sementis</title>
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/shared-navbar.css">
     <link rel="stylesheet" href="/css/turma-aluno.css">
+    <link rel="stylesheet" href="/css/diagnostico.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 </head>
 <body class="turma-aluno-page">
@@ -26,7 +28,7 @@
                         Sala de Aula
                     </span>
                     <h1 class="turma-page-title">Minhas Turmas</h1>
-                    <p class="turma-page-desc">Jogue as trilhas exclusivas criadas pelo seu professor e dispute no ranking da sua sala!</p>
+                    <p class="turma-page-desc">Acesse os diagnósticos e as trilhas de prática da sua turma.</p>
                 </div>
 
                 <div class="turma-header-actions">
@@ -55,10 +57,10 @@
         <div id="turma-sem-matricula" class="state-container" style="display: none;">
             <div class="sem-turma-card">
                 <div class="sem-turma-icon">
-                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#a9ff71" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M9 17h1"></path></svg>
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M9 17h1"></path></svg>
                 </div>
                 <h2>Você ainda não está em nenhuma turma!</h2>
-                <p>Peça o código de convite de 6 dígitos para o seu professor e digite abaixo para ter acesso às trilhas especiais e ao ranking da sua sala.</p>
+                <p>Peça o código de convite ao professor para acessar as atividades da turma.</p>
                 
                 <form id="form-entrar-turma-card" class="form-entrar-inline">
                     <div class="input-codigo-group">
@@ -76,7 +78,7 @@
             <section class="turma-summary-card">
                 <div class="summary-left">
                     <div class="turma-avatar-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a9ff71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M9 17h1"></path></svg>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"></path><path d="M5 21V7l8-4v18"></path><path d="M19 21V11l-6-4"></path><path d="M9 9h1"></path><path d="M9 13h1"></path><path d="M9 17h1"></path></svg>
                     </div>
                     <div class="summary-info">
                         <h2 id="dashboard-turma-nome">Carregando...</h2>
@@ -100,17 +102,25 @@
                 </div>
             </section>
 
+            <section class="diagnostico-painel" aria-labelledby="diagnosticos-turma-titulo">
+                <h2 id="diagnosticos-turma-titulo">Diagnóstico de matemática</h2>
+                <p>Faça o diagnóstico inicial antes das trilhas. O professor libera o diagnóstico final ao encerrar a prática.</p>
+                <p id="diagnosticos-turma-status" class="diagnostico-status" role="status">Carregando diagnósticos…</p>
+                <ul class="diagnostico-etapas" id="diagnosticos-turma-etapas"></ul>
+                <a id="diagnosticos-feedback" class="diagnostico-botao diagnostico-botao--secundario" target="_blank" rel="noopener noreferrer" hidden>Responder pesquisa de feedback (abre outra aba)</a>
+            </section>
+
             <!-- Grid de Duas Colunas: Trilhas à Esquerda, Ranking à Direita -->
             <div class="turma-grid-panels">
                 <!-- Coluna de Trilhas da Turma -->
                 <section class="panel-section trilhas-section">
                     <div class="panel-header">
-                        <div class="panel-header-icon" style="color: #a9ff71;">
+                        <div class="panel-header-icon">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
                         </div>
                         <div>
                             <h2 class="panel-title">Trilhas da Turma</h2>
-                            <p class="panel-subtitle">Desafios e lições criadas com a SemeIA para esta sala</p>
+                            <p class="panel-subtitle">Exercícios de matemática para praticar entre os diagnósticos.</p>
                         </div>
                     </div>
 

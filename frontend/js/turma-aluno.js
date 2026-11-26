@@ -219,7 +219,8 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const data = await resp.json();
-            const { turma, trilhas, ranking, meu_id } = data;
+            if (turmaSelecionadaId !== turmaId) return;
+            const { turma, trilhas, ranking, meu_id, feedback_url } = data;
 
             loadingState.style.display = 'none';
             dashboardContent.style.display = 'block';
@@ -243,10 +244,56 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Renderiza Ranking da Sala
             renderizarRanking(ranking, meu_id);
+            carregarDiagnosticos(turma.id, feedback_url);
 
         } catch (err) {
+            if (turmaSelecionadaId !== turmaId) return;
             console.error('Erro ao carregar dashboard da turma:', err);
             loadingState.innerHTML = `<p style="color: #ff6b6b;">Não foi possível carregar os detalhes desta turma.</p>`;
+        }
+    }
+
+    async function carregarDiagnosticos(turmaId, feedbackUrl) {
+        const status = document.getElementById('diagnosticos-turma-status');
+        const lista = document.getElementById('diagnosticos-turma-etapas');
+        const feedback = document.getElementById('diagnosticos-feedback');
+        lista.replaceChildren();
+        feedback.hidden = true;
+        status.textContent = 'Carregando diagnósticos…';
+        try {
+            const resp = await fetch(`${API_BASE_URL}/api/aluno/turmas/${turmaId}/diagnosticos`, {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            if (!resp.ok) throw new Error();
+            const dados = await resp.json();
+            if (turmaSelecionadaId !== turmaId) return;
+            status.textContent = '';
+            for (const [etapa, titulo] of [['pre', 'Inicial'], ['pos', 'Final']]) {
+                const item = document.createElement('li');
+                const nome = document.createElement('strong');
+                nome.textContent = titulo;
+                item.append(nome);
+                if (dados[etapa].disponivel) {
+                    const link = document.createElement('a');
+                    link.href = `diagnostico.html?turma_id=${encodeURIComponent(turmaId)}&etapa=${etapa}`;
+                    link.className = 'diagnostico-botao';
+                    link.textContent = `Iniciar diagnóstico ${titulo.toLowerCase()}`;
+                    item.append(link);
+                } else {
+                    const estado = document.createElement('span');
+                    estado.textContent = dados[etapa].entregue ? 'Entregue' : 'Aguardando liberação e entrega inicial';
+                    item.append(estado);
+                }
+                lista.append(item);
+            }
+            if (dados.pos.entregue && typeof feedbackUrl === 'string' && feedbackUrl.startsWith('https://')) {
+                feedback.href = feedbackUrl;
+                feedback.hidden = false;
+            }
+        } catch {
+            if (turmaSelecionadaId === turmaId) {
+                status.textContent = 'Não foi possível carregar os diagnósticos. Atualize a página para tentar de novo.';
+            }
         }
     }
 
@@ -261,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#a9ff71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
                     </div>
                     <p><strong>Nenhuma trilha foi liberada para esta turma ainda.</strong></p>
-                    <p style="font-size: 13px; margin-top: 4px;">Assim que seu professor atribuir novas trilhas criadas com a SemeIA, elas aparecerão aqui!</p>
+                    <p style="font-size: 13px; margin-top: 4px;">As trilhas vinculadas à turma aparecerão aqui.</p>
                 </div>
             `;
             return;
@@ -272,28 +319,18 @@ document.addEventListener('DOMContentLoaded', () => {
             card.className = 'trilha-card';
 
             const totalAtividades = trilha.total_atividades || 0;
-            const tiposTexto = trilha.tipos_atividades && trilha.tipos_atividades.includes('minigame')
-                ? 'Quiz + Minigame FlapFish'
-                : 'Quiz Interativo';
-
             card.innerHTML = `
                 <div class="trilha-card-header">
                     <div>
                         <h3 class="trilha-card-title">${escapeHtml(trilha.nome)}</h3>
                         <div class="trilha-card-info">
                             <span><strong>${totalAtividades}</strong> ${totalAtividades === 1 ? 'fase' : 'fases'}</span>
-                            <span>•</span>
-                            <span>${tiposTexto}</span>
                         </div>
                     </div>
-                    <span class="trilha-card-badge">
-                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:inline-block; vertical-align:-1px; margin-right:3px;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
-                        SemeIA
-                    </span>
                 </div>
                 <div style="margin-top: 6px;">
                     <a href="trilhas.html?trilha_id=${encodeURIComponent(trilha.id)}&turma_id=${encodeURIComponent(turmaId)}&origem=turma" class="btn-jogar-trilha">
-                        <span>Jogar Trilha</span>
+                        <span>Abrir trilha</span>
                         <span>→</span>
                     </a>
                 </div>

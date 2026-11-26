@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fff9f9">
+    <title>Diagnóstico de matemática — Mentis By Sementis</title>
+    <script src="/js/tema.js"></script>
+    <script src="/js/api-config.js"></script>
+    <script src="/js/diagnostico.js" defer></script>
+    <link rel="icon" href="/assets/brand/mentis-icone.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/diagnostico.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <main class="diagnostico-pagina">
+        <header class="diagnostico-topo diagnostico-cabecalho">
+            <a href="/turma-aluno.html" id="diagnostico-voltar">← Voltar à turma</a>
+            <img class="marca-mentis" src="/assets/brand/mentis.svg" width="132" alt="Mentis By Sementis">
+        </header>
+        <section class="diagnostico-painel" aria-labelledby="diagnostico-titulo">
+            <h1 id="diagnostico-titulo">Diagnóstico de matemática</h1>
+            <p class="diagnostico-status" id="diagnostico-estado" role="status">Carregando diagnóstico…</p>
+            <form id="diagnostico-form" hidden>
+                <p class="diagnostico-status" id="diagnostico-progresso-texto"></p>
+                <progress class="diagnostico-progresso" id="diagnostico-progresso" aria-labelledby="diagnostico-progresso-texto"></progress>
+                <p class="diagnostico-tema" id="diagnostico-tema"></p>
+                <fieldset class="diagnostico-questao">
+                    <legend id="diagnostico-enunciado" tabindex="-1"></legend>
+                    <div class="diagnostico-opcoes" id="diagnostico-opcoes"></div>
+                </fieldset>
+                <p id="diagnostico-erro" class="diagnostico-erro" role="alert"></p>
+                <p id="diagnostico-envio-aviso" class="diagnostico-status" hidden>Você pode voltar para revisar. Depois de enviar, esta entrega fica registrada.</p>
+                <div class="diagnostico-acoes">
+                    <button type="button" class="diagnostico-botao diagnostico-botao--secundario" id="diagnostico-anterior">Anterior</button>
+                    <button type="submit" class="diagnostico-botao" id="diagnostico-avancar">Próxima questão</button>
+                </div>
+            </form>
+        </section>
+        <noscript>Ative o JavaScript para responder ao diagnóstico.</noscript>
+    </main>
+</body>
+</html>

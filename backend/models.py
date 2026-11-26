@@ -151,10 +151,30 @@ class Turma(SQLModel, table=True):
 
 # 12. Tabela Associativa TurmaAluno (Muitos-Para-Muitos)
 class TurmaAluno(SQLModel, table=True):
+    __table_args__ = (UniqueConstraint("turma_id", "aluno_id"),)
+
     id: int | None = Field(default=None, primary_key=True)
     turma_id: int = Field(foreign_key="turma.id", index=True)
     aluno_id: int = Field(foreign_key="usuario.id", index=True)
     data_entrada: datetime = Field(default_factory=datetime.utcnow)
+
+# Diagnóstico de nivelamento e entregas de cada turma do Mentis.
+class DiagnosticoTurma(SQLModel, table=True):
+    turma_id: int = Field(primary_key=True, foreign_key="turma.id")
+    versao: str
+    pos_liberado: bool = False
+
+
+class DiagnosticoEntrega(SQLModel, table=True):
+    __table_args__ = (UniqueConstraint("turma_id", "aluno_id", "etapa"),)
+
+    id: int | None = Field(default=None, primary_key=True)
+    turma_id: int = Field(foreign_key="diagnosticoturma.turma_id")
+    aluno_id: int = Field(foreign_key="usuario.id")
+    etapa: str
+    versao: str
+    resultado: dict = Field(sa_column=Column(JSON, nullable=False))
+    data_entrega: datetime = Field(default_factory=datetime.utcnow)
 
 # 13. Avisos publicados pelo professor no mural da turma
 class AvisoTurma(SQLModel, table=True):

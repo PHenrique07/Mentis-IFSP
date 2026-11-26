@@ -31,6 +31,7 @@ from .models import Usuario, Modulo, Trilha, Atividade, ProgressoUsuario, Missao
 from .semeia import extrair_texto_pdf, moderar_conteudo, gerar_trilha_yaml, LIMITE_PDF_BYTES
 from .caminhos import DIRETORIO_FRONTEND
 from .config import segredo_obrigatorio
+from .diagnosticos import registrar_diagnosticos
 
 app = Flask(__name__)
 app.config['SESSION_COOKIE_SAMESITE'] = 'None'
@@ -94,6 +95,9 @@ def token_obrigatorio(f):
         
         return f(*args, **kwargs)
     return decorador
+
+
+registrar_diagnosticos(app, token_obrigatorio, lambda: engine)
 
 # =====================================================================
 # --- ROTAS PARA SERVIR ARQUIVOS ESTÁTICOS (CSS, JS, IMAGENS) ---

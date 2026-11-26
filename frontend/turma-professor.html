@@ -2,13 +2,15 @@
 <html lang="pt-BR">
 <head>
     <script src="/js/api-config.js"></script>
+    <script src="/js/tema.js"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#12123d">
-    <title>Turma — Sementis</title>
-    <link rel="icon" href="/assets/selo_sementis_branco.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff9f9">
+    <title>Turma — Mentis By Sementis</title>
+    <link rel="icon" href="/assets/brand/mentis-icone.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/turma-professor.css">
+    <link rel="stylesheet" href="/css/diagnostico.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="/js/html2pdf.bundle.min.js"></script>
 </head>
@@ -19,7 +21,7 @@
                 <span aria-hidden="true">←</span> Minhas turmas
             </a>
             <a href="index.html" class="turma-logo-link">
-                <img src="/assets/brand/logo_sementis_branco.png" alt="Sementis">
+                <img class="marca-mentis" src="/assets/brand/mentis.svg" alt="Mentis By Sementis">
             </a>
             <div class="turma-topbar-user">
                 <span class="user-badge-prof">Professor</span>
@@ -76,7 +78,7 @@
                             </span>
                             <div>
                                 <strong>Relatório PDF</strong>
-                                <small>Visual no estilo Sementis</small>
+                                <small>Indicadores de engajamento da turma</small>
                             </div>
                         </button>
                         <div class="export-menu-divider"></div>
@@ -101,6 +103,26 @@
                     </div>
                 </div>
             </div>
+        </section>
+
+        <section class="diagnostico-painel" aria-labelledby="diagnosticos-professor-titulo">
+            <div class="diagnostico-topo">
+                <div>
+                    <h2 id="diagnosticos-professor-titulo">Diagnóstico de matemática</h2>
+                    <p>Veja o desempenho por tema na ficha de cada aluno.</p>
+                </div>
+                <div class="diagnostico-acoes">
+                    <button type="button" class="diagnostico-botao" id="diagnosticos-liberar" disabled>Liberar diagnóstico final</button>
+                    <button type="button" class="diagnostico-botao diagnostico-botao--secundario" id="diagnosticos-csv" disabled>Baixar CSV do diagnóstico</button>
+                </div>
+            </div>
+            <dl class="diagnostico-indicadores" id="diagnosticos-professor-indicadores" hidden>
+                <div><dt>Entregas iniciais</dt><dd id="diagnosticos-total-pre">—</dd></div>
+                <div><dt>Prática concluída</dt><dd id="diagnosticos-total-pratica">—</dd></div>
+                <div><dt>Entregas finais</dt><dd id="diagnosticos-total-pos">—</dd></div>
+            </dl>
+            <p id="diagnosticos-professor-status" class="diagnostico-status" role="status">Carregando diagnósticos…</p>
+            <p id="diagnosticos-professor-erro" class="diagnostico-erro" role="alert"></p>
         </section>
 
         <!-- Grade de Indicadores Pedagógicos (6 KPIs) -->
@@ -196,28 +218,15 @@
                     </div>
                 </section>
 
-                <!-- Trilhas SemeIA Personalizadas da Turma -->
+                <!-- Trilhas de prática da turma -->
                 <section class="panel trilhas-semeia-panel">
                     <div class="panel-heading">
                         <div>
-                            <div class="semeia-pill-badge">
-                                <span class="semeia-live-dot"></span>
-                                <span>IA PERSONALIZADA</span>
-                            </div>
-                            <h2>Trilhas SemeIA da Turma</h2>
-                        </div>
-                        <div class="trilhas-semeia-btn-group">
-                            <button type="button" class="btn-semeia-atribuir" onclick="abrirModalAtribuirTrilha()">
-                                + Atribuir Trilha
-                            </button>
-                            <a href="painel-professor.html?aba=semeia" class="btn-semeia-gerar-link">
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
-                                <span>Gerar Nova com IA</span>
-                            </a>
+                            <h2>Trilhas de prática</h2>
                         </div>
                     </div>
                     <div class="trilhas-semeia-container" id="trilhas-semeia-container">
-                        <p class="empty-message">Carregando trilhas da SemeIA...</p>
+                        <p class="empty-message">Carregando trilhas...</p>
                     </div>
                 </section>
 
@@ -346,6 +355,13 @@
                 <div class="raiox-stat"><span class="raiox-stat-label">Ofensiva</span><strong id="raiox-ofensiva">—</strong></div>
             </div>
 
+            <div class="diagnostico-individual">
+                <h3>Dificuldades por tema</h3>
+                <p id="raiox-diagnostico-status" class="diagnostico-status" role="status"></p>
+                <ul class="diagnostico-aspectos" id="raiox-diagnostico-aspectos"></ul>
+                <p id="raiox-diagnostico-criterio" class="diagnostico-status" hidden>Por tema: 0 ou 1 acerto indica nível inicial (criticidade alta), 2 acertos indicam desenvolvimento (moderada) e 3 acertos indicam consolidação (baixa).</p>
+            </div>
+
             <div class="raiox-modulos-section">
                 <h3>Desempenho por Módulo</h3>
                 <div class="raiox-modulos-lista" id="raiox-modulos-lista"></div>
@@ -354,36 +370,6 @@
             <div class="raiox-footer">
                 <span class="raiox-entrada" id="raiox-entrada">—</span>
                 <button type="button" class="btn-primary" id="fechar-raiox-btn">Fechar Ficha</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================
-         MODAL: ATRIBUIR TRILHA DA SEMEIA À TURMA
-    =================================================== -->
-    <div class="modal-overlay" id="modal-atribuir-trilha" role="dialog" aria-modal="true" aria-labelledby="modal-atribuir-title" style="display:none;">
-        <div class="modal-card">
-            <div class="modal-header">
-                <div class="modal-icon" style="background: rgba(168, 85, 247, 0.2); border: 1px solid #a855f7; display:flex; align-items:center; justify-content:center; width:48px; height:48px; border-radius:12px; color:#c084fc;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
-                </div>
-                <div>
-                    <h2 id="modal-atribuir-title" style="margin:0; font-size:18px; font-weight:800; color:#fff;">Atribuir Trilha da SemeIA</h2>
-                    <p style="margin:4px 0 0; font-size:13px; color:var(--turma-muted);">Selecione uma de suas trilhas para esta turma</p>
-                </div>
-                <button type="button" class="modal-close" onclick="fecharModalAtribuirTrilha()" aria-label="Fechar">&times;</button>
-            </div>
-            <div class="modal-body" style="padding:20px; display:flex; flex-direction:column; gap:16px;">
-                <div class="input-group">
-                    <label for="select-trilha-existente" style="font-size:13px; font-weight:600; color:#fff; display:block; margin-bottom:6px;">Trilha Criada</label>
-                    <select id="select-trilha-existente" style="width:100%; padding:12px; border-radius:10px; background:rgba(16,16,55,0.85); border:1px solid var(--turma-line); color:#fff; font-family:inherit; font-size:14px;">
-                        <option value="">Carregando suas trilhas...</option>
-                    </select>
-                </div>
-                <div class="modal-msg" id="modal-atribuir-msg" style="font-size:13px;"></div>
-                <button type="button" class="btn-primary" id="btn-confirmar-atribuir" onclick="confirmarAtribuicaoTrilha()" style="width:100%; padding:12px; background:linear-gradient(135deg, #7c3aed 0%, #10b981 100%); border:none; border-radius:10px; color:#fff; font-weight:700; cursor:pointer;">
-                    <span>Adicionar à Turma</span>
-                </button>
             </div>
         </div>
     </div>
