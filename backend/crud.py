@@ -1,23 +1,44 @@
 from sqlmodel import SQLModel, create_engine, Session, func, select
 from datetime import date
+import os
 import secrets
 import string
 from sqlalchemy import inspect, text, update
+from sqlalchemy.engine import make_url
 from sqlalchemy.exc import IntegrityError
 # Importando todas as tabelas do models.py
 from .models import Usuario, Modulo, Trilha, Atividade, ProgressoUsuario, Missao, ProgressoMissao, Questao, ItemLoja, InventarioUsuario, Turma, TurmaAluno, Amizade, GeradorTrilha, TurmaTrilha, BauColetado, ResgateRecompensa
 from .caminhos import CAMINHO_BANCO
+from .config import carregar_env
 from datetime import date, timedelta
 import math
 
-# 1. Sqlite local (sempre no mesmo lugar do projeto)
-DB_PATH = CAMINHO_BANCO
-sqlite_url = f"sqlite:///{DB_PATH}"
-engine = create_engine(sqlite_url, echo=True)
+carregar_env()
 
-# 2. Função para criar as tabelas no banco
+
+def criar_engine_mentis():
+    url = make_url(os.environ.get("DATABASE_URL") or f"sqlite:///{CAMINHO_BANCO}")
+    if url.get_backend_name() in {"postgres", "postgresql"}:
+        return create_engine(
+            url.set(drivername="postgresql+psycopg"),
+            connect_args={"sslmode": "verify-full", "connect_timeout": 10},
+            pool_pre_ping=True,
+            pool_size=3,
+            max_overflow=2,
+            hide_parameters=True,
+        )
+    if url.get_backend_name() == "sqlite":
+        return create_engine(url, hide_parameters=True)
+    raise RuntimeError("DATABASE_URL deve apontar para PostgreSQL ou SQLite.")
+
+
+DB_PATH = CAMINHO_BANCO
+engine = criar_engine_mentis()
+
+
 def criar_tabelas():
-    migrar_colunas_ausentes(engine)
+    if engine.dialect.name == "sqlite":
+        migrar_colunas_ausentes(engine)
     SQLModel.metadata.create_all(engine)
 
 
@@ -112,7 +133,7 @@ def contar_total_usuarios():
 
 # FUNÇÕES DE TURMAS
 # 6. Criar uma turma
-def criar_turma(session: Session, nome_turma: str, professor_id: int):
+def criar_turma(session: Session, nome_turma: str, professor_id: int, incluir_trilhas_publicas=False):
     professor = session.get(Usuario, professor_id)
     if not professor or professor.tipo_usuario != "professor":
         return {"status": "erro", "mensagem": "Professor não encontrado ou tipo de usuário inválido"}
@@ -133,6 +154,10 @@ def criar_turma(session: Session, nome_turma: str, professor_id: int):
         )
         session.add(turma)
         try:
+            session.flush()
+            if incluir_trilhas_publicas:
+                trilhas = session.exec(select(Trilha.id).where(Trilha.professor_id.is_(None))).all()
+                session.add_all(TurmaTrilha(turma_id=turma.id, trilha_id=trilha_id) for trilha_id in trilhas)
             session.commit()
             session.refresh(turma)
             return turma

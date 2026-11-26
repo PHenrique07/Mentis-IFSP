@@ -15,7 +15,7 @@ import json
 import yaml
 import httpx
 import warnings
-from .caminhos import CAMINHO_ENV
+from .config import carregar_env
 
 # Suprime avisos de requisições HTTPS locais não verificadas
 warnings.filterwarnings("ignore")
@@ -23,24 +23,7 @@ warnings.filterwarnings("ignore")
 # ======================================================================
 # CARREGAMENTO AUTOMÁTICO DE .ENV
 # ======================================================================
-def _carregar_env_se_existir():
-    """Carrega variáveis de um arquivo .env na raiz do projeto se existir."""
-    caminho_env = CAMINHO_ENV
-    if os.path.exists(caminho_env):
-        try:
-            with open(caminho_env, "r", encoding="utf-8") as f:
-                for linha in f:
-                    linha = linha.strip()
-                    if linha and not linha.startswith("#") and "=" in linha:
-                        chave, valor = linha.split("=", 1)
-                        chave = chave.strip()
-                        valor = valor.strip().strip('"').strip("'")
-                        if chave and chave not in os.environ:
-                            os.environ[chave] = valor
-        except Exception:
-            pass
-
-_carregar_env_se_existir()
+carregar_env()
 
 # ======================================================================
 # CONFIGURAÇÕES — ALTERE AQUI SE PRECISAR

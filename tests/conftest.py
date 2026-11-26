@@ -1,10 +1,19 @@
 import importlib
+import secrets
 
 import pytest
 from sqlalchemy.pool import StaticPool
 from sqlmodel import SQLModel, create_engine
 
 from backend import crud
+
+
+@pytest.fixture(scope="session", autouse=True)
+def segredos_de_teste():
+    with pytest.MonkeyPatch.context() as ambiente:
+        for nome in ("MENTIS_JWT_SECRET", "MENTIS_PASSWORD_PEPPER", "MENTIS_REPORT_SECRET"):
+            ambiente.setenv(nome, secrets.token_urlsafe(48))
+        yield
 
 
 @pytest.fixture

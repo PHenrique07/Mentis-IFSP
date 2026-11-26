@@ -7,10 +7,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const nomeDigitado = document.getElementById("registerName").value;
             const emailDigitado = document.getElementById("registerEmail").value;
-            const dataNascimentoDigitada = document.getElementById("registerAge").value;
             const senhaDigitada = document.getElementById("registerPassword").value;
             const confirmaSenha = document.getElementById("registerConfirmPassword").value;
-            const tipoUsuarioSelecionado = document.querySelector('input[name="userType"]:checked').value;
 
             if (senhaDigitada !== confirmaSenha) {
                 alert("As senhas não batem! Digite senhas iguais.");
@@ -20,9 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const usuario = {
                 nome: nomeDigitado,
                 email: emailDigitado,
-                data_nascimento: dataNascimentoDigitada,
-                senha: senhaDigitada,
-                tipo_usuario: tipoUsuarioSelecionado
+                senha: senhaDigitada
             };
 
             try {

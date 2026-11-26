@@ -8,6 +8,8 @@ __pycache__/
 
 # Banco de Dados (Local)
 sementis.db
+mentis.db
+mentis.db-*
 
 # Configurações de Editor
 .vscode/

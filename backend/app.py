@@ -15,6 +15,7 @@ from .crud import (engine, criar_tabelas, inserir_usuario, buscar_usuario_por_em
     atribuir_trilha_turma, remover_trilha_turma, listar_trilhas_da_turma, listar_trilhas_do_professor,
     sincronizar_turmas_da_trilha, obter_mapa_trilha_especifica, listar_turmas_do_aluno, obter_ranking_da_turma,
     montar_baus_da_trilha, abrir_bau_trilha)
+import click
 from passlib.hash import argon2
 from functools import wraps
 import os
@@ -22,13 +23,14 @@ import csv
 import io
 import threading
 from datetime import date, datetime, timezone, timedelta
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 import jwt
-from sqlmodel import Session, select, create_engine, func
+from sqlmodel import Session, select, func
 from sqlalchemy.exc import IntegrityError
 from .models import Usuario, Modulo, Trilha, Atividade, ProgressoUsuario, Missao, Turma, TurmaAluno, AvisoTurma, GeradorTrilha, TurmaTrilha, Questao
 from .semeia import extrair_texto_pdf, moderar_conteudo, gerar_trilha_yaml, LIMITE_PDF_BYTES
 from .caminhos import DIRETORIO_FRONTEND
+from .config import segredo_obrigatorio
 
 app = Flask(__name__)
 app.config['SESSION_COOKIE_SAMESITE'] = 'None'
@@ -37,26 +39,20 @@ app.config['SESSION_COOKIE_SECURE'] = True
 # As URLs públicas continuam na raiz; os arquivos ficam em frontend/.
 BASE_DIR = DIRETORIO_FRONTEND
 
-SECRET_KEY = "chave_super_secreta_2026_GRATIA!"
+SECRET_KEY = segredo_obrigatorio("MENTIS_JWT_SECRET")
+PEPPER = segredo_obrigatorio("MENTIS_PASSWORD_PEPPER")
+app.config["SECRET_KEY"] = SECRET_KEY
+app.config["MENTIS_REPORT_SECRET"] = segredo_obrigatorio("MENTIS_REPORT_SECRET")
 
-# =====================================================================
-# --- CORS (Cross-Origin Resource Sharing) ---
-# Permite que o front-end hospedado na Vercel se comunique com esta API.
-# supports_credentials=True é necessário para envio de cookies/JWT.
-CORS(app, supports_credentials=True, origins=[
-    "http://127.0.0.1:5000",
-    "http://localhost:5000",
-    "http://localhost:3000",
-    "https://sementis.com.br",
-    "https://www.sementis.com.br",
-    "https://sementis-ifsp-pirituba.vercel.app",
-])
-# =====================================================================
+url_feedback = os.environ.get("MENTIS_FEEDBACK_URL", "")
+if url_feedback:
+    partes_feedback = urlsplit(url_feedback)
+    if partes_feedback.scheme != "https" or not partes_feedback.hostname or partes_feedback.username:
+        raise RuntimeError("MENTIS_FEEDBACK_URL deve apontar para um formulário institucional HTTPS.")
 
-# PEPPER: Uma chave secreta que só nós sabemos. 
-# Ela NÃO fica no banco de dados. Isso impede que hackers quebrem as senhas
-# mesmo que eles consigam roubar o arquivo sementis.db.
-PEPPER = "Sementis_nao_esta_com_nada_go_Gratia!"
+# A implantação usa uma origem para a interface e a API.
+if engine.dialect.name == "sqlite":
+    CORS(app, supports_credentials=True, origins=["http://localhost:3000", "http://127.0.0.1:3000"])
 
 # Config do argon2id 
 # m=65536: Usa 64MB de RAM (Memory Hard) para travar placas de vídeo
@@ -68,8 +64,9 @@ config_argon2 = argon2.using(
     parallelism=4
 )
 
-# Garante que as tabelas do banco de dados sejam criadas ao iniciar o app
-criar_tabelas()
+# O comando de publicação inicializa o esquema em PostgreSQL.
+if engine.dialect.name == "sqlite":
+    criar_tabelas()
 # =====================================================================
 #                           --- Tokens ---
 # =====================================================================
@@ -78,14 +75,10 @@ def token_obrigatorio(f):
     """Decorador que protege rotas - só acessa com token válido"""
     @wraps(f)
     def decorador(*args, **kwargs):
-        token = None
-        
-        # Pega o token do cabeçalho Authorization ou query parameter
-        if 'Authorization' in request.headers:
-            token = request.headers['Authorization'].replace('Bearer ', '')
-        elif 'token' in request.args:
-            token = request.args.get('token')
-        
+        esquema, _, token = request.headers.get("Authorization", "").partition(" ")
+        if esquema.lower() != "bearer":
+            token = ""
+
         if not token:
             return jsonify({"erro": "Token não fornecido!"}), 401
         
@@ -96,7 +89,7 @@ def token_obrigatorio(f):
             request.usuario_tipo = dados_token['tipo']
         except jwt.ExpiredSignatureError:
             return jsonify({"erro": "Token expirado! Faça login novamente."}), 401
-        except jwt.InvalidTokenError:
+        except (jwt.InvalidTokenError, KeyError):
             return jsonify({"erro": "Token inválido!"}), 401
         
         return f(*args, **kwargs)
@@ -132,71 +125,71 @@ def trilha():
 # =====================================================================
 
 # --- Rota de Cadastro ---
+def normalizar_conta(nome, email, senha):
+    if not isinstance(nome, str) or not 2 <= len(nome.strip()) <= 120:
+        raise ValueError("Informe um nome de 2 a 120 caracteres.")
+    if not isinstance(email, str) or not 3 <= len(email.strip()) <= 254 or "@" not in email.strip():
+        raise ValueError("Informe um e-mail válido.")
+    if not isinstance(senha, str) or not 8 <= len(senha) <= 128:
+        raise ValueError("A senha deve ter de 8 a 128 caracteres.")
+    return nome.strip(), email.strip().lower()
+
+
 @app.route('/cadastro', methods=['POST'])
 def cadastro():
-    # Pega os dados enviados pelo Vini (ou pelo Front-end)
-    dados = request.get_json()
-    
-    if not dados:
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
         return jsonify({"erro": "Nenhum dado recebido"}), 400
+    if dados.get("tipo_usuario", "aluno") != "aluno":
+        return jsonify({"erro": "O cadastro público é reservado a alunos."}), 403
 
-    email = dados.get('email')
-    if not isinstance(email, str) or not email.strip():
-        return jsonify({"erro": "E-mail inválido"}), 400
-    data_nascimento_texto = dados.get('data_nascimento')
+    senha = dados.get("senha")
     try:
-        data_nascimento = (
-            date.fromisoformat(data_nascimento_texto)
-            if data_nascimento_texto else None
-        )
-    except (TypeError, ValueError):
-        return jsonify({"erro": "Data de nascimento inválida. Use o formato AAAA-MM-DD."}), 400
-
-    # Pega a senha que o cliente digitou
-    senha_limpa = dados.get('senha')
-
-    email = email.strip().lower()
+        nome, email = normalizar_conta(dados.get("nome"), dados.get("email"), senha)
+    except ValueError as erro:
+        return jsonify({"erro": str(erro)}), 400
 
     if buscar_usuario_por_email(email):
         return jsonify({"erro": "E-mail já cadastrado"}), 409
-    # --- Criptografia ---
-    # 1. Misturamos a senha do cliente com a nossa Pepper
-    senha_com_pimenta = senha_limpa + PEPPER
-    
-    # 2. Transformamos a senha em um "Hash" (oh meu Deus, o que eu fiz?)
-    # O Argon2id vai usar as configurações pesadas que definimos acima
-    senha_segura = config_argon2.hash(senha_com_pimenta)
-
     try:
-        # Enviamos os dados para a função do crud.py salvar no banco
-        novo_user = inserir_usuario(
-            nome=dados.get('nome'),
-            email=email,
-            data_nascimento=data_nascimento,
-            senha=senha_segura, 
-            tipo_usuario=dados.get('tipo_usuario')
-        )
-
-        # Se chegou aqui, deu tudo certo! Gratia!
-        return jsonify({
-            "mensagem": "Usuário cadastrado com sucesso no Sementis!",
-            "id": novo_user.id
-        }), 201
-
+        conta = inserir_usuario(nome, email, config_argon2.hash(senha + PEPPER), "aluno")
     except IntegrityError:
         return jsonify({"erro": "E-mail já cadastrado"}), 409
-    except Exception as e:
-        return jsonify({"erro": f"Erro ao cadastrar: {str(e)}"}), 500
+    return jsonify({"mensagem": "Usuário cadastrado no Mentis!", "id": conta.id}), 201
+
+
+@app.cli.command("criar-professor")
+@click.option("--nome", prompt=True)
+@click.option("--email", prompt=True)
+@click.password_option()
+def criar_conta_professor(nome, email, password):
+    """Provisiona uma conta docente pelo terminal da implantação."""
+    try:
+        nome, email = normalizar_conta(nome, email, password)
+    except ValueError as erro:
+        raise click.ClickException(str(erro)) from erro
+
+    if buscar_usuario_por_email(email):
+        raise click.ClickException("E-mail já cadastrado.")
+    try:
+        inserir_usuario(nome, email, config_argon2.hash(password + PEPPER), "professor")
+    except IntegrityError as erro:
+        raise click.ClickException("E-mail já cadastrado.") from erro
+    click.echo("Conta docente criada.")
+
 
 # --- Rota de Login ---
 @app.route('/login', methods=['POST'])
 def login():
-    dados = request.get_json()
-    if not dados:
+    dados = request.get_json(silent=True)
+    if not isinstance(dados, dict):
         return jsonify({"erro": "Dados não enviados"}), 400
 
-    email_digitado = dados.get('email')
-    senha_digitada = dados.get('senha')
+    email_digitado = dados.get("email")
+    senha_digitada = dados.get("senha")
+    if not isinstance(email_digitado, str) or not isinstance(senha_digitada, str) or len(senha_digitada) > 128:
+        return jsonify({"erro": "Credenciais inválidas"}), 400
+    email_digitado = email_digitado.strip().lower()
 
     # 1. Busca o usuário no banco (usando sua função do crud.py)
     usuario = buscar_usuario_por_email(email_digitado)
@@ -642,7 +635,7 @@ def gerenciar_turmas():
             return jsonify({"erro": "Nome da turma muito curto."}), 400
 
         with Session(engine) as session:
-            resultado = criar_turma(session, nome_turma, request.usuario_id)
+            resultado = criar_turma(session, nome_turma, request.usuario_id, incluir_trilhas_publicas=True)
 
             if isinstance(resultado, dict):
                 return jsonify(resultado), 400
@@ -1476,6 +1469,9 @@ def gerar_trilha_ia():
     if request.usuario_tipo != 'professor':
         return jsonify({"erro": "Apenas professores podem gerar trilhas"}), 403
 
+    if os.environ.get("MENTIS_GERACAO_IA") != "1":
+        return jsonify({"erro": "A geração de trilhas pelo painel está desativada no piloto."}), 403
+
     if 'arquivo' not in request.files:
         return jsonify({"erro": "Nenhum arquivo enviado"}), 400
 
@@ -1788,11 +1784,11 @@ def aluno_dashboard_turma(turma_id):
             },
             "trilhas": trilhas,
             "ranking": ranking,
-            "meu_id": request.usuario_id
+            "meu_id": request.usuario_id,
+            "feedback_url": url_feedback or None,
         }), 200
 
 
 if __name__ == '__main__':
-    # Roda o servidor no modo Debug (reinicia sozinho quando você salva o código)
-    app.run(debug=True)
+    app.run()
 

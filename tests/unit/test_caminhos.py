@@ -14,7 +14,7 @@ def test_dados_e_banco_independem_do_diretorio_atual(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
 
     assert Path(RAIZ_PROJETO) == raiz
-    assert Path(CAMINHO_BANCO) == raiz / "sementis.db"
+    assert Path(CAMINHO_BANCO) == raiz / "mentis.db"
     assert Path(CAMINHO_ENV) == raiz / ".env"
     assert crud.DB_PATH == seeds.DB_PATH == CAMINHO_BANCO
     assert Path(CAMINHO_QUESTOES) == raiz / "backend/dados/questoes.json"
