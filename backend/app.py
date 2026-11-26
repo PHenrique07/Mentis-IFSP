@@ -6,7 +6,7 @@ from flask_cors import CORS
 #Pedro -> Adicionei a nova função de ranking por liga, a outra não existe mais
 from .crud import (engine, criar_tabelas, inserir_usuario, buscar_usuario_por_email,
     registrar_conclusao_atividade, listar_modulos, listar_trilhas_do_modulo,
-    listar_atividades_da_trilha, buscar_ranking_por_liga, atualizar_progresso_missao,
+    listar_atividades_da_trilha, atualizar_progresso_missao,
     sortear_missoes_diarias, calcular_nivel, buscar_questoes_por_atividade,
     listar_progresso_geral_modulos, atualizar_ofensiva,
     criar_turma, listar_turmas_do_professor, listar_alunos_da_turma,
@@ -319,23 +319,6 @@ def completar_atividade():
         else:
             return jsonify({"erro": resultado.get("mensagem")}), 400
 
-#Rankings - Deve retornar o Json contendo id, nome, xp, nivel e o tipo do usuario
-@app.route('/ranking/<int:liga_id>', methods=['GET'])
-def ranking(liga_id):
-    with Session(engine) as session:
-        # Busca os usuários da liga específica usando sua função do crud.py
-        usuarios = buscar_ranking_por_liga(session, liga_id)
-        
-        lista_ranking = []
-        for user in usuarios:
-            lista_ranking.append({
-                "id": user.id,
-                "nome": user.nome,
-                "xp": user.xp_semanal 
-            })
-        
-        return jsonify(lista_ranking), 200
-
 # --- Rota de Missões Diárias ---
 @app.route('/missoes', methods=['GET']) # Pedro: Mudei um pouco pq tava dando um erro na hora de pegar a API
 @token_obrigatorio
@@ -630,14 +613,12 @@ def gerenciar_turmas():
 
     # --- CRIAR TURMA (POST) ---
     if request.method == 'POST':
-        dados = request.get_json()
-        if not dados or not dados.get('nome'):
-            return jsonify({"erro": "Nome da turma é obrigatório."}), 400
+        dados = request.get_json(silent=True)
+        nome = dados.get("nome") if isinstance(dados, dict) else None
+        if not isinstance(nome, str) or not 2 <= len(nome.strip()) <= 60:
+            return jsonify({"erro": "Informe um nome de turma de 2 a 60 caracteres."}), 400
 
-        nome_turma = dados['nome'].strip()
-        if len(nome_turma) < 2:
-            return jsonify({"erro": "Nome da turma muito curto."}), 400
-
+        nome_turma = nome.strip()
         with Session(engine) as session:
             resultado = criar_turma(session, nome_turma, request.usuario_id, incluir_trilhas_publicas=True)
 
@@ -730,15 +711,12 @@ def aluno_entrar_turma():
     if request.usuario_tipo != 'aluno':
         return jsonify({"erro": "Acesso negado. Apenas alunos podem entrar em turmas."}), 403
 
-    dados = request.get_json() or {}
-    # Aceita tanto 'codigo_convite' quanto 'codigo' no corpo do JSON
-    codigo = dados.get('codigo_convite') or dados.get('codigo')
-    
-    if not codigo:
-        return jsonify({"erro": "Código de convite é obrigatório."}), 400
+    dados = request.get_json(silent=True)
+    codigo = (dados.get("codigo_convite") or dados.get("codigo")) if isinstance(dados, dict) else None
+    if not isinstance(codigo, str) or len(codigo.strip()) != 6:
+        return jsonify({"erro": "Informe um código de convite de seis caracteres."}), 400
 
     codigo = codigo.strip()
-
     with Session(engine) as session:
         resultado = entrar_na_turma(session, request.usuario_id, codigo)
 

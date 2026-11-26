@@ -110,11 +110,9 @@ def dados_da_turma(sessao, turma_id):
         .distinct()).all()
     praticas = dict.fromkeys(alunos, 0)
     for aluno_id, _ in sessao.exec(select(ProgressoUsuario.usuario_id, ProgressoUsuario.atividade_id)
-        .join(TurmaAluno, TurmaAluno.aluno_id == ProgressoUsuario.usuario_id)
         .where(
-            TurmaAluno.turma_id == turma_id,
+            ProgressoUsuario.usuario_id.in_(alunos),
             ProgressoUsuario.atividade_id.in_(atividades),
-            ProgressoUsuario.data_conclusao >= TurmaAluno.data_entrada,
         ).distinct()):
         praticas[aluno_id] += 1
     return alunos, entregas, praticas, len(atividades)
@@ -179,9 +177,10 @@ def registrar_diagnosticos(app, token_obrigatorio, obter_engine):
         pre = obter_entrega(sessao, turma_id, request.usuario_id, "pre")
         pos = obter_entrega(sessao, turma_id, request.usuario_id, "pos")
         configuracao = sessao.get(DiagnosticoTurma, turma_id)
+        pos_liberado = bool(configuracao and configuracao.pos_liberado)
         return jsonify({
-            "pre": {"entregue": bool(pre), "disponivel": pre is None},
-            "pos": {"entregue": bool(pos), "disponivel": bool(pre and configuracao and configuracao.pos_liberado and not pos)},
+            "pre": {"entregue": bool(pre), "disponivel": not pre and not pos_liberado, "encerrado": pos_liberado},
+            "pos": {"entregue": bool(pos), "disponivel": bool(pre and pos_liberado and not pos)},
         })
 
     @app.route("/api/aluno/turmas/<int:turma_id>/diagnosticos/<etapa>", methods=["GET", "POST"])
@@ -193,6 +192,8 @@ def registrar_diagnosticos(app, token_obrigatorio, obter_engine):
         if obter_entrega(sessao, turma_id, aluno_id, etapa):
             return jsonify({"status": "entregue"})
         configuracao = sessao.get(DiagnosticoTurma, turma_id)
+        if etapa == "pre" and configuracao and configuracao.pos_liberado:
+            return jsonify({"erro": "O diagnóstico inicial foi encerrado pelo professor."}), 409
         if etapa == "pos" and not (
             configuracao and configuracao.pos_liberado and obter_entrega(sessao, turma_id, aluno_id, "pre")
         ):
@@ -222,7 +223,18 @@ def registrar_diagnosticos(app, token_obrigatorio, obter_engine):
             for questao, opcao in zip(questoes, respostas)
         ):
             return jsonify({"erro": "Marque uma opção válida em cada questão."}), 400
-        if inicializar_diagnostico(sessao, turma_id).versao != versao:
+        inicializar_diagnostico(sessao, turma_id)
+        if etapa == "pre":
+            # Serializa o envio inicial com a atualização que libera a etapa final.
+            configuracao = sessao.exec(
+                select(DiagnosticoTurma).where(DiagnosticoTurma.turma_id == turma_id)
+                .with_for_update().execution_options(populate_existing=True)
+            ).one()
+            if obter_entrega(sessao, turma_id, aluno_id, etapa):
+                return jsonify({"status": "entregue"})
+            if configuracao.pos_liberado:
+                return jsonify({"erro": "O diagnóstico inicial foi encerrado pelo professor."}), 409
+        if configuracao.versao != versao:
             return jsonify({"erro": "A versão do diagnóstico mudou. Reabra a atividade."}), 409
         sessao.add(DiagnosticoEntrega(
             turma_id=turma_id, aluno_id=aluno_id, etapa=etapa, versao=versao,

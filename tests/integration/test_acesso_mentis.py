@@ -28,3 +28,7 @@ def test_provisionamento_docente_local(cliente):
     login = cliente.post("/login", json={"email": "emanuel@teste.com", "senha": "senha-docente"})
     assert login.status_code == 200
     assert login.json["usuario"]["tipo"] == "professor"
+
+
+def test_ranking_global_nao_expoe_nomes(cliente):
+    assert cliente.get("/ranking/1").status_code == 404

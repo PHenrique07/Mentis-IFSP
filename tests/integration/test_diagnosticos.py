@@ -1,4 +1,5 @@
 import csv
+from datetime import datetime
 from io import StringIO
 
 import jwt
@@ -48,8 +49,8 @@ def turma_piloto(cliente, banco_isolado):
         ])
         sessao.commit()
         sessao.add_all([
-            ProgressoUsuario(usuario_id=aluno.id, atividade_id=pratica.id),
-            ProgressoUsuario(usuario_id=aluno.id, atividade_id=pratica.id),
+            ProgressoUsuario(usuario_id=aluno.id, atividade_id=pratica.id, data_conclusao=datetime(2020, 1, 1)),
+            ProgressoUsuario(usuario_id=aluno.id, atividade_id=pratica.id, data_conclusao=datetime(2020, 1, 2)),
             ProgressoUsuario(usuario_id=aluno.id, atividade_id=extra.id),
         ])
         sessao.commit()
@@ -104,6 +105,12 @@ def test_diagnostico_classificacao_resultado_pareado_e_csv(cliente, turma_piloto
     assert detalhes["prioridades"] == ["Porcentagem", "Proporcionalidade"]
 
     assert cliente.post(f"{professor_url}/liberar-pos", headers=docente).json["pos_liberado"]
+    assert cliente.get(aluno_url, headers=tokens["ausente"]).json["pre"] == {
+        "entregue": False, "disponivel": False, "encerrado": True,
+    }
+    assert cliente.get(f"{aluno_url}/pre", headers=tokens["ausente"]).status_code == 409
+    assert cliente.post(f"{aluno_url}/pre", json=respostas_da_etapa("pre", 9), headers=tokens["ausente"]).status_code == 409
+    assert cliente.post(f"{aluno_url}/pre", json=respostas_da_etapa("pre", 9), headers=estudante).json == entrega.json
     assert cliente.get(f"{aluno_url}/pos", headers=tokens["ausente"]).status_code == 409
     assert cliente.get(aluno_url, headers=estudante).json["pos"]["disponivel"]
     assert cliente.post(f"{aluno_url}/pos", json=respostas_da_etapa("pos", 5), headers=estudante).status_code == 201

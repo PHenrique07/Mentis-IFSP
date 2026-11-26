@@ -32,7 +32,7 @@ def test_paginas_de_entrada_preservam_aliases(cliente, url, pagina):
 
 
 @pytest.mark.parametrize("url", [
-    "/.env", "/sementis.db", "/backend/models.py", "/backend/dados/questoes.json",
+    "/.env", "/sementis.db", "/mentis.db", "/backend/models.py", "/backend/dados/questoes.json",
 ])
 def test_arquivos_privados_ficam_fora_da_pasta_publica(cliente, url):
     assert cliente.get(url).status_code == 404
