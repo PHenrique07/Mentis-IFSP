@@ -64,74 +64,10 @@ function renderFeedbackSource(fonte, fonteUrl) {
   `;
 }
 
-// ── TEMAS POR CONTEÚDO ──────────────────────────────────────────
-const quizThemes = [
-  {
-    key: "agua",
-    words: ["agua", "hidrica", "rio", "rios", "gota", "banho", "eutrofizacao"],
-    title: "Guardiões da Água",
-    label: "Missão hídrica",
-    accent: "#38c8ff",
-    soft: "#d8f6ff",
-    icon: "assets/tarefas/tarefa_agua.png",
-    scene: "rio",
-    intro: "Proteja rios, nascentes e cada gota que passa pela cidade."
-  },
-  {
-    key: "lixo",
-    words: ["lixo", "recicla", "sacola", "plastico", "metal", "zero"],
-    title: "Operação Lixo Zero",
-    label: "Missão reciclagem",
-    accent: "#ffd54a",
-    soft: "#fff4bf",
-    icon: "assets/tarefas/tarefa_consumo_consciente.png",
-    scene: "reciclagem",
-    intro: "Separe escolhas boas das armadilhas que viram resíduo."
-  },
-  {
-    key: "consumo",
-    words: ["consumo", "comprar", "celular", "upcycling", "brecho", "pegada"],
-    title: "Consumo Consciente",
-    label: "Missão escolha",
-    accent: "#ffb36b",
-    soft: "#ffe3c4",
-    icon: "assets/tarefas/tarefa_consumo_consciente.png",
-    scene: "cidade",
-    intro: "Decida com calma: cada compra também deixa um rastro."
-  },
-  {
-    key: "fundamentos",
-    words: ["sustentabilidade", "renovaveis", "ambiental", "social", "economico"],
-    title: "Raízes do Saber",
-    label: "Missão conceito",
-    accent: "#a9ff71",
-    soft: "#e8ffd9",
-    icon: "assets/tarefas/tarefa_basico1.png",
-    scene: "floresta",
-    intro: "Fortaleça as bases para entender as próximas trilhas."
-  },
-  {
-    key: "clima",
-    words: ["clima", "climaticas", "estufa", "aquecimento", "carbono", "emissoes", "ipcc"],
-    title: "Desafio Climático",
-    label: "Missão clima",
-    accent: "#ff6b6b",
-    soft: "#ffe3e3",
-    icon: "assets/tarefas/tarefa_clima.png",
-    scene: "floresta",
-    intro: "Enfrente as causas e impactos das mudanças no clima."
-  }
-];
-
-const fallbackTheme = {
-  key: "geral",
-  title: "Desafio Sementis",
-  label: "Missão sustentável",
-  accent: "#a9ff71",
-  soft: "#e8ffd9",
-  icon: "assets/tarefas/tarefa_clima.png",
-  scene: "floresta",
-  intro: "Observe a situação e escolha a atitude mais sustentável."
+const temaQuiz = {
+  title: "Prática de matemática",
+  label: "Nivelamento",
+  intro: "Leia a situação e escolha a resposta correta."
 };
 
 // ── ABRIR QUIZ ──────────────────────────────────────────────────
@@ -198,13 +134,10 @@ function renderizarQuestaoAtual() {
   }
 
   const questao = questoesAtuais[indiceQuestaoAtual];
-  const theme = getQuestionTheme(questao);
+  const theme = temaQuiz;
   const progresso = ((indiceQuestaoAtual + 1) / questoesAtuais.length) * 100;
 
   const overlay = document.getElementById("quizOverlay");
-  overlay.style.setProperty("--quiz-accent", theme.accent);
-  overlay.style.setProperty("--quiz-soft", theme.soft);
-  overlay.dataset.theme = theme.key;
 
   document.getElementById("quizProgressBar").style.width = `${progresso}%`;
   document.getElementById("quizStepCounter").innerText = `${indiceQuestaoAtual + 1}/${questoesAtuais.length}`;
@@ -232,20 +165,20 @@ function renderQuizGrid(conteudo, theme) {
   const opcoesHtml = conteudo.opcoes.map((opcao, index) => `
     <button class="quiz-grid-item" type="button" data-id="${index}" data-correct="${opcao.correta}" onclick="toggleGridItem(${index}, this)">
       <span class="grid-art">
-        <img class="grid-main-img" src="assets/tarefas/${opcao.icone || inferOptionIcon(opcao.texto)}" alt="">
+        <img class="grid-main-img" src="assets/tarefas/${escapeHtml(opcao.icone || inferOptionIcon(opcao.texto))}" alt="">
         <img class="grid-state grid-selected" src="assets/tarefas/tarefa_quiz_selo_item_selecionado.png" alt="">
         <img class="grid-state grid-correct" src="assets/tarefas/tarefa_quiz_selo_correto.png" alt="">
       </span>
-      <span class="grid-label">${opcao.texto}</span>
+      <span class="grid-label">${escapeHtml(opcao.texto)}</span>
     </button>
   `).join("");
 
   quizBody.innerHTML = `
     <section class="quiz-layout quiz-grid-layout">
-      ${renderScene(theme, "Selecione todas as opções corretas")}
+      ${renderScene("Selecione todas as opções corretas")}
       <div class="quiz-card-panel">
         <div class="quiz-eyebrow">${theme.label}</div>
-        <h2 class="quiz-question">${conteudo.pergunta}</h2>
+        <h2 class="quiz-question">${escapeHtml(conteudo.pergunta)}</h2>
         <div class="quiz-grid" aria-label="Opções do quiz">${opcoesHtml}</div>
       </div>
     </section>
@@ -301,13 +234,13 @@ function renderQuizNormal(conteudo, theme) {
   normalCorrect = false;
 
   const imagemHtml = conteudo.imagem_url
-    ? `<div class="quiz-image-container"><img src="${conteudo.imagem_url}" class="quiz-image" alt=""></div>`
-    : renderScene(theme, "Escolha a melhor atitude");
+    ? `<div class="quiz-image-container"><img src="${escapeHtml(conteudo.imagem_url)}" class="quiz-image" alt=""></div>`
+    : renderScene("Escolha a melhor atitude");
 
   const opcoesHtml = conteudo.opcoes.map((opcao, index) => `
     <button class="quiz-option" type="button" onclick="selectOption(this, ${opcao.correta})">
       <span class="opt-marker">${String.fromCharCode(65 + index)}</span>
-      <span class="opt-text">${opcao.texto}</span>
+      <span class="opt-text">${escapeHtml(opcao.texto)}</span>
     </button>
   `).join("");
 
@@ -317,7 +250,7 @@ function renderQuizNormal(conteudo, theme) {
       ${imagemHtml}
       <div class="quiz-card-panel">
         <div class="quiz-eyebrow">${theme.label}</div>
-        <h2 class="quiz-question">${conteudo.pergunta}</h2>
+        <h2 class="quiz-question">${escapeHtml(conteudo.pergunta)}</h2>
         <div class="quiz-options">${opcoesHtml}</div>
       </div>
     </section>
@@ -369,7 +302,7 @@ function showFeedback(isCorrect) {
   const feedback = document.getElementById("quizFeedback");
   const checkBtn = document.getElementById("quizCheckBtn");
   const questaoAtual = questoesAtuais[indiceQuestaoAtual];
-  const curiosity = questaoAtual.conteudo.curiosidade || "Toda escolha sustentável fica mais forte quando você entende o motivo por trás dela.";
+  const curiosity = questaoAtual.conteudo.curiosidade || "Leia a questão novamente e compare as alternativas.";
   const sourceHtml = isCorrect
     ? renderFeedbackSource(questaoAtual.conteudo.fonte, questaoAtual.conteudo.fonte_url)
     : "";
@@ -382,7 +315,7 @@ function showFeedback(isCorrect) {
     <div>
       <div class="feedback-title">${isCorrect ? "Boa decisão!" : "Ajuste de rota"}</div>
       <div class="feedback-subtitle">${isCorrect ? "Você protegeu a missão e ganhou impulso." : "Leia a dica e tente de novo com outro olhar."}</div>
-      <div class="feedback-curiosity">${curiosity}</div>
+      <div class="feedback-curiosity">${escapeHtml(curiosity)}</div>
       ${sourceHtml}
     </div>
   `;
@@ -651,21 +584,11 @@ function updateHealthDisplay() {
 }
 
 // ── UTILIDADES ──────────────────────────────────────────────────
-function getQuestionTheme(questao) {
-  const content = `${questao.conteudo.pergunta || ""} ${questao.conteudo.curiosidade || ""} ${questao.conteudo.opcoes?.map((opcao) => opcao.texto).join(" ") || ""}`
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase();
-
-  return quizThemes.find((theme) => theme.words.some((word) => content.includes(word))) || fallbackTheme;
-}
-
-function renderScene(theme, caption) {
+function renderScene(caption) {
   return `
-    <aside class="quiz-scene quiz-scene-${theme.scene}">
-      <img src="assets/brand/logo_sementis_background_5__opacidade.png" alt="" class="scene-watermark">
+    <aside class="quiz-scene">
       <div class="scene-focus">
-        <img src="${theme.icon}" alt="" class="scene-badge">
+        <img src="/assets/brand/mentis-icone.svg" alt="" class="scene-badge">
       </div>
       <span>${caption}</span>
     </aside>

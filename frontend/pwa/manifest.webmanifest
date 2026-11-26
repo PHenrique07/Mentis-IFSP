@@ -1,17 +1,17 @@
 {
-  "name": "Sementis",
-  "short_name": "Sementis",
-  "description": "Plataforma gamificada para aprender sustentabilidade.",
+  "name": "Mentis By Sementis",
+  "short_name": "Mentis",
+  "description": "Trilhas de prática para nivelamento em matemática.",
   "lang": "pt-BR",
   "start_url": "../index.html",
   "scope": "../",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "theme_color": "#1a1a4a",
-  "background_color": "#27275e",
+  "theme_color": "#b11d39",
+  "background_color": "#fff9f9",
   "icons": [
     {
-      "src": "../assets/icons/pwa-icon.svg",
+      "src": "../assets/brand/mentis-icone.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

@@ -2,10 +2,6 @@ function getActiveSection() {
   const page = (window.location.pathname.split('/').pop() || '').toLowerCase();
 
   if (page === 'turma-aluno.html') return 'Turmas';
-  if (page === 'ligas.html') return 'Ligas';
-  if (page === 'missions.html' || page === 'missoes.html') return 'Missoes';
-  if (page === 'loja.html') return 'Loja';
-  if (page === 'jogos.html' || page === 'arena.html') return 'Jogos';
   if (page === 'perfil.html') return 'Perfil';
   if (page === 'trilhas.html' || page === 'home.html' || page === '') return 'Trilhas';
   return 'Trilhas';
@@ -14,70 +10,28 @@ function getActiveSection() {
 function buildSharedNavbar(activeSection) {
   const isTrilhas = activeSection === 'Trilhas';
   const isTurmas = activeSection === 'Turmas';
-  const isLigas = activeSection === 'Ligas';
-  const isMissoes = activeSection === 'Missoes';
-  const isLoja = activeSection === 'Loja';
-  const isJogos = activeSection === 'Jogos';
   const isPerfil = activeSection === 'Perfil';
-  const isMais = isPerfil || isJogos || isTurmas;
 
   return `
 <nav class="bottom-nav" aria-label="Navegação principal">
   <div class="sidebar-logo">
     <a href="index.html" aria-label="Ir para a página inicial" class="sidebar-logo-link">
-      <img src="assets/brand/logo_sementis_branco.png" alt="Sementis">
+      <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="marca-mentis">
     </a>
   </div>
   <div class="nav-items-wrapper">
     <a class="nav-item ${isTrilhas ? 'active' : ''}" href="home.html" ${isTrilhas ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/menu_rodape_tarefa.png" alt="Trilhas">
+      <img src="assets/icons/menu_rodape_tarefa.png" alt="">
       <span>Trilhas</span>
     </a>
-    <a class="nav-item turmas-desktop-only ${isTurmas ? 'active' : ''}" href="turma-aluno.html" ${isTurmas ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/turma_icon.png" alt="Turmas">
+    <a class="nav-item ${isTurmas ? 'active' : ''}" href="turma-aluno.html" ${isTurmas ? 'aria-current="page"' : ''}>
+      <img src="assets/icons/turma_icon.png" alt="">
       <span>Turmas</span>
     </a>
-    <a class="nav-item ${isLigas ? 'active' : ''}" href="ligas.html" ${isLigas ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/menu_rodape_trofeu_liga.png" alt="Ligas">
-      <span>Ligas</span>
-    </a>
-    <a class="nav-item ${isMissoes ? 'active' : ''}" href="missions.html" ${isMissoes ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/menu_rodape_alvo.png" alt="Missões">
-      <span>Missões</span>
-    </a>
-    <a class="nav-item ${isLoja ? 'active' : ''}" href="loja.html" ${isLoja ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/loja1.png" alt="Loja">
-      <span>Loja</span>
-    </a>
-    <a class="nav-item desktop-only ${isJogos ? 'active' : ''}" href="jogos.html" ${isJogos ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/menu_games.png" alt="Jogos">
-      <span>Jogos</span>
-    </a>
-    <a class="nav-item desktop-only ${isPerfil ? 'active' : ''}" href="perfil.html" ${isPerfil ? 'aria-current="page"' : ''}>
-      <img src="assets/icons/menu_rodape_usuario.png" alt="Perfil">
+    <a class="nav-item ${isPerfil ? 'active' : ''}" href="perfil.html" ${isPerfil ? 'aria-current="page"' : ''}>
+      <img src="assets/icons/menu_rodape_usuario.png" alt="">
       <span>Perfil</span>
     </a>
-    <button class="nav-item mobile-only ${isMais ? 'active' : ''}" id="nav-item-mais" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Mais opções">
-      <img src="assets/icons/menu_mais.png" alt="Mais">
-      <span>Mais</span>
-    </button>
-  </div>
-
-  <div class="more-menu-popup mobile-only" id="more-menu-popup" aria-hidden="true">
-    <div class="more-menu-content">
-      <a class="more-menu-item ${isTurmas ? 'active' : ''}" href="turma-aluno.html">
-        <img src="assets/icons/turma_icon.png" alt="Turmas">
-        <span>Turmas</span>
-      </a>
-      <a class="more-menu-item ${isPerfil ? 'active' : ''}" href="perfil.html">
-        <img src="assets/icons/menu_rodape_usuario.png" alt="Perfil">
-        <span>Perfil</span>
-      </a>
-      <a class="more-menu-item ${isJogos ? 'active' : ''}" href="jogos.html">
-        <img src="assets/icons/menu_games.png" alt="Jogos">
-        <span>Jogos</span>
-      </a>
-    </div>
   </div>
 </nav>
   `;
@@ -97,45 +51,6 @@ function mountSharedNavbar() {
     if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     if (link.href === window.location.href) event.preventDefault();
   });
-
-  const btnMais = host.querySelector('#nav-item-mais');
-  const popupMais = host.querySelector('#more-menu-popup');
-
-  if (btnMais && popupMais) {
-    function fecharMaisMenu() {
-      popupMais.classList.remove('open');
-      btnMais.setAttribute('aria-expanded', 'false');
-      popupMais.setAttribute('aria-hidden', 'true');
-    }
-
-    function abrirMaisMenu() {
-      popupMais.classList.add('open');
-      btnMais.setAttribute('aria-expanded', 'true');
-      popupMais.setAttribute('aria-hidden', 'false');
-    }
-
-    btnMais.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isOpen = popupMais.classList.contains('open');
-      if (isOpen) {
-        fecharMaisMenu();
-      } else {
-        abrirMaisMenu();
-      }
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!host.contains(e.target)) {
-        fecharMaisMenu();
-      }
-    });
-
-    window.addEventListener('scroll', () => {
-      if (popupMais.classList.contains('open')) {
-        fecharMaisMenu();
-      }
-    }, { passive: true });
-  }
 
   // Pré-carregamento suave (instant prefetch) das páginas nos links da navbar
   const links = host.querySelectorAll('a[href$=".html"]');

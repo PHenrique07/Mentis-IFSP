@@ -1,6 +1,5 @@
 /* ============================================================
-   SEMENTIS — Quiz Overlay  ·  Redesign Premium
-   Tema: Escuro futurista com glassmorphism e gamificação
+   MENTIS — Quiz de prática
    Fonte: Poppins (via Google Fonts)
    ============================================================ */
 
@@ -13,14 +12,14 @@ body.quiz-lock-scroll {
    1 · OVERLAY — Tela cheia com gradiente e brilho radial
    ============================================================ */
 .quiz-overlay {
-  /* Variáveis de tema (sobrescritas via JS por questão) */
-  --quiz-bg:          #27275e;
-  --quiz-bg-dark:     #1a1a4a;
-  --quiz-bg-light:    #3a3a7a;
-  --quiz-accent:      #a9ff71;
-  --quiz-accent-dark: #7acc44;
-  --quiz-panel:       #1a1a4a;
-  --quiz-panel-soft:  #24245c;
+  /* Tokens compartilhados com a trilha. */
+  --quiz-bg:          var(--mentis-superficie);
+  --quiz-bg-dark:     var(--mentis-fundo);
+  --quiz-bg-light:    var(--mentis-superficie-elevada);
+  --quiz-accent:      var(--color-accent);
+  --quiz-accent-dark: var(--color-accent-dark);
+  --quiz-panel:       var(--mentis-superficie);
+  --quiz-panel-soft:  var(--mentis-superficie-elevada);
 
   position: fixed;
   inset: 0;
@@ -28,14 +27,14 @@ body.quiz-lock-scroll {
   display: flex;
   justify-content: center;
   overflow: hidden;
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-family: 'Poppins', sans-serif;
 
   /* Gradiente escuro + brilho radial de acento */
   background:
     radial-gradient(ellipse 80% 50% at 18% 6%, color-mix(in srgb, var(--quiz-accent) 14%, transparent), transparent 60%),
-    radial-gradient(circle at 80% 100%, rgba(100, 80, 200, 0.10), transparent 50%),
-    linear-gradient(175deg, var(--quiz-bg-dark) 0%, var(--quiz-bg) 55%, #16163e 100%);
+    radial-gradient(circle at 80% 100%, color-mix(in srgb, var(--mentis-superficie-elevada) 10%, transparent), transparent 50%),
+    linear-gradient(175deg, var(--quiz-bg-dark) 0%, var(--quiz-bg) 55%, var(--mentis-superficie) 100%);
 
   /* Slide-up com fade */
   opacity: 0;
@@ -54,7 +53,6 @@ body.quiz-lock-scroll {
   bottom: -160px;
   width: min(780px, 90vw);
   aspect-ratio: 1;
-  background: url("../assets/brand/logo_sementis_background_5__opacidade.png") center / contain no-repeat;
   opacity: 0.12;
   transform: rotate(-22deg);
   pointer-events: none;
@@ -92,10 +90,10 @@ body.quiz-lock-scroll {
   align-items: center;
   gap: 14px;
   padding: 12px clamp(14px, 3vw, 28px);
-  background: rgba(22, 22, 62, 0.96);
-  border-bottom: 1px solid rgba(169, 255, 113, 0.14);
+  background: color-mix(in srgb, var(--mentis-superficie) 96%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 14%, transparent);
   box-shadow:
-    0 1px 0 rgba(169, 255, 113, 0.08),
+    0 1px 0 color-mix(in srgb, var(--color-accent) 8%, transparent),
     0 8px 32px rgba(0, 0, 0, 0.30);
 }
 
@@ -112,8 +110,8 @@ body.quiz-lock-scroll {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--mentis-texto);
+  background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   font-size: 26px;
   line-height: 1;
   cursor: pointer;
@@ -124,8 +122,8 @@ body.quiz-lock-scroll {
 }
 
 .quiz-close-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.10);
+  background: color-mix(in srgb, var(--mentis-texto) 16%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--mentis-texto) 10%, transparent);
   transform: scale(1.06);
 }
 
@@ -152,7 +150,7 @@ body.quiz-lock-scroll {
 }
 
 .quiz-mission-name {
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: 15px;
   font-weight: 700;
   line-height: 1.15;
@@ -174,7 +172,7 @@ body.quiz-lock-scroll {
   height: 14px;
   overflow: hidden;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.10);
+  background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.32);
 }
 
@@ -183,12 +181,12 @@ body.quiz-lock-scroll {
   height: 100%;
   border-radius: inherit;
   background: linear-gradient(90deg, var(--quiz-accent-dark), var(--quiz-accent));
-  box-shadow: 0 0 14px rgba(169, 255, 113, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.20);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 45%, transparent), inset 0 1px 0 color-mix(in srgb, var(--mentis-texto) 20%, transparent);
   transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .quiz-step {
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--mentis-texto) 72%, transparent);
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.3px;
@@ -242,11 +240,11 @@ body.quiz-lock-scroll {
 
 .quiz-body::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
+  background: color-mix(in srgb, var(--mentis-texto) 12%, transparent);
 }
 
 .quiz-body::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: color-mix(in srgb, var(--mentis-texto) 22%, transparent);
 }
 
 /* ============================================================
@@ -290,13 +288,13 @@ body.quiz-lock-scroll {
   position: relative;
   overflow: hidden;
   border-radius: 20px;
-  border: 1px solid rgba(169, 255, 113, 0.15);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
   background:
-    radial-gradient(ellipse at 50% 30%, rgba(100, 80, 200, 0.12), transparent 70%),
-    linear-gradient(180deg, rgba(58, 58, 122, 0.92), rgba(26, 26, 74, 0.96));
+    radial-gradient(ellipse at 50% 30%, color-mix(in srgb, var(--mentis-superficie-elevada) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--mentis-superficie-elevada) 92%, transparent), color-mix(in srgb, var(--mentis-superficie) 96%, transparent));
   box-shadow:
     0 20px 48px rgba(0, 0, 0, 0.30),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 color-mix(in srgb, var(--mentis-texto) 6%, transparent);
   display: grid;
   place-items: center;
   isolation: isolate;
@@ -320,11 +318,11 @@ body.quiz-lock-scroll {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(169, 255, 113, 0.14), rgba(169, 255, 113, 0.04));
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 14%, transparent), color-mix(in srgb, var(--color-accent) 4%, transparent));
   box-shadow:
-    0 0 0 14px rgba(169, 255, 113, 0.06),
-    0 0 0 30px rgba(169, 255, 113, 0.02),
-    0 0 60px rgba(169, 255, 113, 0.08);
+    0 0 0 14px color-mix(in srgb, var(--color-accent) 6%, transparent),
+    0 0 0 30px color-mix(in srgb, var(--color-accent) 2%, transparent),
+    0 0 60px color-mix(in srgb, var(--color-accent) 8%, transparent);
   transition: box-shadow 0.3s ease;
 }
 
@@ -349,10 +347,10 @@ body.quiz-lock-scroll {
   z-index: 2;
   padding: 11px 14px;
   border-radius: 12px;
-  color: #ffffff;
-  background: rgba(22, 22, 62, 0.82);
+  color: var(--mentis-texto);
+  background: color-mix(in srgb, var(--mentis-superficie) 82%, transparent);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   font-size: 12.5px;
   font-weight: 700;
   line-height: 1.35;
@@ -366,15 +364,15 @@ body.quiz-lock-scroll {
   padding: clamp(20px, 3vw, 32px);
   border-radius: 18px;
   background:
-    linear-gradient(170deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.01) 80%),
-    rgba(26, 26, 74, 0.72);
+    linear-gradient(170deg, color-mix(in srgb, var(--mentis-texto) 7%, transparent), color-mix(in srgb, var(--mentis-texto) 1%, transparent) 80%),
+    color-mix(in srgb, var(--mentis-superficie) 72%, transparent);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(169, 255, 113, 0.14);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 14%, transparent);
   box-shadow:
     0 22px 52px rgba(0, 0, 0, 0.34),
-    0 0 0 1px rgba(255, 255, 255, 0.03),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 0 0 1px color-mix(in srgb, var(--mentis-texto) 3%, transparent),
+    inset 0 1px 0 color-mix(in srgb, var(--mentis-texto) 6%, transparent);
 }
 
 /* Classe de shake no painel ao errar */
@@ -385,7 +383,7 @@ body.quiz-lock-scroll {
 /* ── Pergunta ────────────────────────────────────────────── */
 .quiz-question {
   margin: 8px 0 24px;
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: clamp(19px, 2.1vw, 27px);
   line-height: 1.22;
   font-weight: 800;
@@ -408,10 +406,10 @@ body.quiz-lock-scroll {
   align-items: center;
   gap: 14px;
   padding: 12px 16px;
-  border: 2.5px solid rgba(200, 200, 220, 0.20);
+  border: 2.5px solid color-mix(in srgb, var(--mentis-borda) 20%, transparent);
   border-radius: 14px;
-  color: #1a1a4a;
-  background: #ffffff;
+  color: var(--mentis-texto);
+  background: var(--mentis-superficie);
   font: inherit;
   font-size: 14px;
   font-weight: 750;
@@ -435,8 +433,8 @@ body.quiz-lock-scroll {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  color: #1a1a4a;
-  background: #edf1f7;
+  color: var(--mentis-texto);
+  background: var(--mentis-superficie-elevada);
   font-size: 15px;
   font-weight: 900;
   transition: background 0.16s ease, color 0.16s ease, transform 0.16s ease;
@@ -457,24 +455,24 @@ body.quiz-lock-scroll {
 /* Selecionado */
 .quiz-option.selected {
   border-color: var(--quiz-accent);
-  background: #eefee4;
+  background: var(--color-accent);
   box-shadow: 0 4px 0 var(--quiz-accent-dark);
 }
 
 .quiz-option.selected .opt-marker {
-  background: color-mix(in srgb, var(--quiz-accent) 25%, #edf1f7);
+  background: color-mix(in srgb, var(--quiz-accent) 25%, var(--mentis-superficie-elevada));
 }
 
 /* Resposta correta */
 .quiz-option.correct-answer {
   border-color: var(--quiz-accent);
-  background: #e8fdd8;
+  background: var(--color-accent);
   box-shadow: 0 4px 0 var(--quiz-accent-dark);
   animation: pulseGlow 1.2s ease-in-out 2;
 }
 
 .quiz-option.correct-answer .opt-marker {
-  color: #1a1a4a;
+  color: var(--mentis-on-accent);
   background: var(--quiz-accent);
   transform: scale(1.08);
 }
@@ -482,12 +480,12 @@ body.quiz-lock-scroll {
 /* Resposta errada */
 .quiz-option.wrong-answer {
   border-color: #ff6680;
-  background: #ffeef3;
+  background: color-mix(in srgb, var(--color-error) 15%, var(--mentis-superficie));
   box-shadow: 0 4px 0 #d94466;
 }
 
 .quiz-option.wrong-answer .opt-marker {
-  color: #ffffff;
+  color: var(--mentis-texto);
   background: #ef476f;
   animation: quizShake 0.4s ease-out;
 }
@@ -507,13 +505,13 @@ body.quiz-lock-scroll {
   grid-template-rows: 1fr auto;
   gap: 8px;
   padding: 12px;
-  border: 2.5px solid rgba(255, 255, 255, 0.12);
+  border: 2.5px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
   border-radius: 16px;
-  color: #ffffff;
+  color: var(--mentis-texto);
   background: var(--quiz-panel-soft);
   font: inherit;
   cursor: pointer;
-  box-shadow: 0 4px 0 #0f0f34;
+  box-shadow: 0 4px 0 var(--mentis-superficie);
   transition:
     transform    0.16s ease,
     border-color 0.16s ease,
@@ -524,38 +522,38 @@ body.quiz-lock-scroll {
 /* Hover */
 .quiz-grid-item:hover {
   transform: translateY(-3px);
-  border-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 7px 0 #0c0c2e;
+  border-color: color-mix(in srgb, var(--mentis-texto) 22%, transparent);
+  box-shadow: 0 7px 0 var(--mentis-superficie);
 }
 
 /* Pressionado */
 .quiz-grid-item:active {
   transform: translateY(3px);
-  box-shadow: 0 1px 0 #0f0f34;
+  box-shadow: 0 1px 0 var(--mentis-superficie);
 }
 
 /* Selecionado */
 .quiz-grid-item.selected {
   border-color: var(--quiz-accent);
-  background: #2d2d6e;
+  background: var(--mentis-superficie-elevada);
   box-shadow:
     0 4px 0 var(--quiz-accent-dark),
-    0 0 20px rgba(169, 255, 113, 0.12);
+    0 0 20px color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
 
 /* Correto */
 .quiz-grid-item.correct-answer {
   border-color: var(--quiz-accent);
-  background: #2a3d26;
+  background: color-mix(in srgb, var(--color-success) 15%, var(--mentis-superficie));
   box-shadow:
     0 4px 0 var(--quiz-accent-dark),
-    0 0 24px rgba(169, 255, 113, 0.18);
+    0 0 24px color-mix(in srgb, var(--color-accent) 18%, transparent);
 }
 
 /* Errado */
 .quiz-grid-item.wrong-answer {
   border-color: #ff6680;
-  background: #3d1a28;
+  background: color-mix(in srgb, var(--color-error) 15%, var(--mentis-superficie));
   box-shadow: 0 4px 0 #8a1a36;
 }
 
@@ -567,7 +565,7 @@ body.quiz-lock-scroll {
   align-items: center;
   justify-content: center;
   border-radius: 13px;
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
   overflow: hidden;
 }
 
@@ -605,7 +603,7 @@ body.quiz-lock-scroll {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: 12px;
   font-weight: 800;
   line-height: 1.2;
@@ -620,19 +618,19 @@ body.quiz-lock-scroll {
    ============================================================ */
 .quiz-footer {
   padding: 14px clamp(14px, 3vw, 28px);
-  background: rgba(22, 22, 62, 0.96);
-  border-top: 1px solid rgba(169, 255, 113, 0.12);
+  background: color-mix(in srgb, var(--mentis-superficie) 96%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
   box-shadow:
-    0 -1px 0 rgba(169, 255, 113, 0.06),
+    0 -1px 0 color-mix(in srgb, var(--color-accent) 6%, transparent),
     0 -8px 30px rgba(0, 0, 0, 0.28);
   transition: background 0.3s ease;
 }
 
 /* Modos de cor do footer */
-.quiz-footer.correct-mode  { background: #163d2e; }
-.quiz-footer.wrong-mode    { background: #471c35; }
-.quiz-footer.reward-mode   { background: rgba(26, 26, 74, 0.98); }
-.quiz-footer.gameover-mode { background: #3a1222; }
+.quiz-footer.correct-mode  { background: color-mix(in srgb, var(--color-success) 15%, var(--mentis-superficie)); }
+.quiz-footer.wrong-mode    { background: color-mix(in srgb, var(--color-error) 15%, var(--mentis-superficie)); }
+.quiz-footer.reward-mode   { background: color-mix(in srgb, var(--mentis-superficie) 98%, transparent); }
+.quiz-footer.gameover-mode { background: color-mix(in srgb, var(--color-error) 15%, var(--mentis-superficie)); }
 
 /* ── Barra flex (texto helper + botão) ───────────────────── */
 .quiz-footer-bar {
@@ -646,7 +644,7 @@ body.quiz-lock-scroll {
 
 .quiz-helper {
   margin: 0;
-  color: rgba(255, 255, 255, 0.72);
+  color: color-mix(in srgb, var(--mentis-texto) 72%, transparent);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.35;
@@ -659,11 +657,11 @@ body.quiz-lock-scroll {
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
-  color: #1a1a4a;
+  color: var(--mentis-on-accent);
   background: var(--quiz-accent);
   box-shadow:
     0 4px 0 var(--quiz-accent-dark),
-    0 0 20px rgba(169, 255, 113, 0.22);
+    0 0 20px color-mix(in srgb, var(--color-accent) 22%, transparent);
   font: inherit;
   font-size: 14px;
   font-weight: 900;
@@ -681,7 +679,7 @@ body.quiz-lock-scroll {
   transform: translateY(-1px);
   box-shadow:
     0 5px 0 var(--quiz-accent-dark),
-    0 0 28px rgba(169, 255, 113, 0.30);
+    0 0 28px color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .quiz-btn:active {
@@ -694,8 +692,8 @@ body.quiz-lock-scroll {
 .wrong-mode .quiz-btn,
 .reward-mode .quiz-btn,
 .gameover-mode .quiz-btn {
-  color: #1a1a4a;
-  background: #ffffff;
+  color: var(--mentis-texto);
+  background: var(--mentis-superficie);
   box-shadow: 0 4px 0 rgba(0, 0, 0, 0.18);
 }
 
@@ -735,7 +733,7 @@ body.quiz-lock-scroll {
   border-radius: 50%;
   background: var(--quiz-accent);
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(169, 255, 113, 0.20);
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
 .feedback-icon img {
@@ -765,7 +763,7 @@ body.quiz-lock-scroll {
 
 /* ── Textos do feedback ──────────────────────────────────── */
 .feedback-title {
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: 22px;
   font-weight: 900;
   line-height: 1.15;
@@ -773,26 +771,26 @@ body.quiz-lock-scroll {
 
 .feedback-subtitle {
   margin-top: 3px;
-  color: rgba(255, 255, 255, 0.78);
+  color: color-mix(in srgb, var(--mentis-texto) 78%, transparent);
   font-size: 13px;
   font-weight: 700;
 }
 
 .feedback-curiosity {
   margin-top: 10px;
-  color: rgba(255, 255, 255, 0.88);
+  color: color-mix(in srgb, var(--mentis-texto) 88%, transparent);
   font-size: 13px;
   font-weight: 600;
   font-style: italic;
   line-height: 1.45;
   padding-left: 12px;
-  border-left: 3px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
 }
 
 .feedback-source {
   display: inline-block;
   margin-top: 8px;
-  color: #d6ffbd;
+  color: var(--color-accent);
   font-size: 12px;
   font-weight: 700;
   line-height: 1.35;
@@ -802,7 +800,7 @@ body.quiz-lock-scroll {
 
 .feedback-source:hover,
 .feedback-source:focus-visible {
-  color: #ffffff;
+  color: var(--mentis-texto);
 }
 
 /* ============================================================
@@ -814,14 +812,14 @@ body.quiz-lock-scroll {
   padding: clamp(28px, 5vw, 48px);
   border-radius: 22px;
   background:
-    linear-gradient(170deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02) 70%),
-    rgba(26, 26, 74, 0.80);
+    linear-gradient(170deg, color-mix(in srgb, var(--mentis-texto) 8%, transparent), color-mix(in srgb, var(--mentis-texto) 2%, transparent) 70%),
+    color-mix(in srgb, var(--mentis-superficie) 80%, transparent);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(169, 255, 113, 0.18);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
   box-shadow:
     0 24px 56px rgba(0, 0, 0, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    inset 0 1px 0 color-mix(in srgb, var(--mentis-texto) 6%, transparent);
   text-align: center;
   overflow: hidden;
 }
@@ -834,7 +832,7 @@ body.quiz-lock-scroll {
   width: 320px;
   height: 320px;
   transform: translate(-50%, -60%);
-  background: radial-gradient(circle, rgba(169, 255, 113, 0.16), transparent 65%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 65%);
   pointer-events: none;
   z-index: 0;
 }
@@ -849,11 +847,11 @@ body.quiz-lock-scroll {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(169, 255, 113, 0.14), rgba(169, 255, 113, 0.04));
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 14%, transparent), color-mix(in srgb, var(--color-accent) 4%, transparent));
   box-shadow:
-    0 0 0 12px rgba(169, 255, 113, 0.06),
-    0 0 0 26px rgba(169, 255, 113, 0.03),
-    0 0 52px rgba(169, 255, 113, 0.10);
+    0 0 0 12px color-mix(in srgb, var(--color-accent) 6%, transparent),
+    0 0 0 26px color-mix(in srgb, var(--color-accent) 3%, transparent),
+    0 0 52px color-mix(in srgb, var(--color-accent) 10%, transparent);
   animation: bounceIn 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
@@ -874,7 +872,7 @@ body.quiz-lock-scroll {
   position: relative;
   z-index: 1;
   margin: 8px 0 28px;
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: clamp(24px, 4.5vw, 38px);
   line-height: 1.08;
   font-weight: 900;
@@ -892,14 +890,14 @@ body.quiz-lock-scroll {
 .reward-stats div {
   padding: 18px 12px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mentis-texto) 7%, transparent);
   transition: transform 0.2s ease, background 0.2s ease;
 }
 
 .reward-stats div:hover {
   transform: translateY(-2px);
-  background: rgba(255, 255, 255, 0.10);
+  background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
 }
 
 .reward-stats strong,
@@ -915,7 +913,7 @@ body.quiz-lock-scroll {
 
 .reward-stats span {
   margin-top: 4px;
-  color: rgba(255, 255, 255, 0.65);
+  color: color-mix(in srgb, var(--mentis-texto) 65%, transparent);
   font-size: 11px;
   font-weight: 800;
   text-transform: uppercase;
@@ -971,7 +969,7 @@ body.quiz-lock-scroll {
   padding: clamp(32px, 5vw, 52px) clamp(24px, 4vw, 42px);
   border-radius: 22px;
   background:
-    linear-gradient(170deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01) 70%),
+    linear-gradient(170deg, color-mix(in srgb, var(--mentis-texto) 5%, transparent), color-mix(in srgb, var(--mentis-texto) 1%, transparent) 70%),
     rgba(40, 18, 34, 0.82);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
@@ -1006,14 +1004,14 @@ body.quiz-lock-scroll {
 
 .quiz-gameover h2 {
   margin: 0 0 10px;
-  color: #ffffff;
+  color: var(--mentis-texto);
   font-size: clamp(22px, 4vw, 32px);
   font-weight: 900;
   line-height: 1.12;
 }
 
 .quiz-gameover p {
-  color: rgba(255, 255, 255, 0.65);
+  color: color-mix(in srgb, var(--mentis-texto) 65%, transparent);
   font-size: 14px;
   font-weight: 600;
   line-height: 1.45;
@@ -1106,10 +1104,10 @@ body.quiz-lock-scroll {
 /* Pulso de brilho (resposta correta / nó ativo) */
 @keyframes pulseGlow {
   0%, 100% {
-    box-shadow: 0 4px 0 var(--quiz-accent-dark), 0 0 0 rgba(169, 255, 113, 0);
+    box-shadow: 0 4px 0 var(--quiz-accent-dark), 0 0 0 color-mix(in srgb, var(--color-accent) 0%, transparent);
   }
   50% {
-    box-shadow: 0 4px 0 var(--quiz-accent-dark), 0 0 22px rgba(169, 255, 113, 0.28);
+    box-shadow: 0 4px 0 var(--quiz-accent-dark), 0 0 22px color-mix(in srgb, var(--color-accent) 28%, transparent);
   }
 }
 

@@ -13,8 +13,8 @@
 
 /* ---- Header ---- */
 .prof-header {
-    background: linear-gradient(135deg, var(--color-primary) 0%, #1f1f5a 100%);
-    border-bottom: 1px solid rgba(169, 255, 113, 0.15);
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--mentis-superficie) 100%);
+    border-bottom: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
     padding: 0 24px;
     height: 72px;
     display: flex;
@@ -40,15 +40,15 @@
 .prof-header-divider {
     width: 1px;
     height: 32px;
-    background: rgba(255,255,255,0.15);
+    background: color-mix(in srgb, var(--mentis-texto) 15%, transparent);
 }
 
 .prof-header-badge {
     display: flex;
     align-items: center;
     gap: 7px;
-    background: rgba(169, 255, 113, 0.12);
-    border: 1px solid rgba(169, 255, 113, 0.3);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
     border-radius: var(--radius-full);
     padding: 5px 14px;
     font-size: 13px;
@@ -95,7 +95,7 @@
 .prof-btn-logout:hover {
     background: rgba(239, 68, 68, 0.25);
     border-color: rgba(239, 68, 68, 0.6);
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 /* ---- Layout com Sidebar e ConteÃºdo ---- */
@@ -119,8 +119,8 @@
 }
 
 .prof-nav-section {
-    background: rgba(33, 33, 80, 0.75);
-    border: 1px solid rgba(169, 255, 113, 0.15);
+    background: color-mix(in srgb, var(--mentis-superficie) 75%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 15%, transparent);
     border-radius: var(--radius-lg);
     padding: 16px;
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
@@ -131,7 +131,7 @@
     display: block;
     font-size: 11px;
     font-weight: 800;
-    color: #9999b8;
+    color: var(--mentis-texto-secundario);
     letter-spacing: 1.5px;
     margin-bottom: 10px;
     padding-left: 6px;
@@ -152,7 +152,7 @@
     border-radius: 12px;
     border: none;
     background: transparent;
-    color: #c4c4e0;
+    color: var(--mentis-texto-secundario);
     font-size: 14px;
     font-weight: 600;
     text-align: left;
@@ -161,20 +161,20 @@
 }
 
 .prof-nav-item:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
+    color: var(--mentis-texto);
 }
 
 .prof-nav-item.active {
-    background: rgba(169, 255, 113, 0.14);
-    border: 1px solid rgba(169, 255, 113, 0.35);
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     color: var(--color-accent);
 }
 
 .nav-live-badge {
     margin-left: auto;
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
     font-size: 10px;
     font-weight: 800;
     padding: 2px 7px;
@@ -184,11 +184,11 @@
 
 /* Card da Barra Lateral: Criar Sala RÃ¡pida */
 .sidebar-live-card {
-    background: linear-gradient(135deg, rgba(38, 48, 98, 0.9) 0%, rgba(26, 32, 75, 0.9) 100%);
-    border: 2px solid rgba(169, 255, 113, 0.35);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie-elevada) 90%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 90%, transparent) 100%);
+    border: 2px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     border-radius: var(--radius-lg);
     padding: 20px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px rgba(169, 255, 113, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 20px color-mix(in srgb, var(--color-accent) 15%, transparent);
 }
 
 .sidebar-live-header {
@@ -202,7 +202,7 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: rgba(169, 255, 113, 0.2);
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
     border: 1px solid var(--color-accent);
     display: flex;
     align-items: center;
@@ -216,13 +216,13 @@
     height: 100%;
     object-fit: contain;
     pointer-events: none;
-    filter: drop-shadow(0 3px 6px rgba(169, 255, 113, .35));
+    filter: drop-shadow(0 3px 6px color-mix(in srgb, var(--color-accent) 35%, transparent));
 }
 
 .sidebar-live-header h4 {
     font-size: 15px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .sidebar-live-header p {
@@ -233,15 +233,15 @@
 
 .sidebar-live-desc {
     font-size: 13px;
-    color: #b5b5d5;
+    color: var(--mentis-texto-secundario);
     line-height: 1.45;
     margin-bottom: 16px;
 }
 
 .btn-sidebar-create-live {
     width: 100%;
-    background: linear-gradient(135deg, var(--color-accent) 0%, #8ce05a 100%);
-    color: var(--color-primary-dark);
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent) 100%);
+    color: var(--mentis-on-accent);
     border: none;
     border-radius: 12px;
     padding: 12px 14px;
@@ -249,12 +249,12 @@
     font-weight: 800;
     cursor: pointer;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 14px rgba(169, 255, 113, 0.3);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .btn-sidebar-create-live:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(169, 255, 113, 0.45);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--color-accent) 45%, transparent);
 }
 
 /* ---- ConteÃºdo Principal ---- */
@@ -288,7 +288,7 @@
 
 .prof-page-subtitle {
     font-size: 14px;
-    color: #a0a0c8;
+    color: var(--mentis-texto-secundario);
     margin-top: 4px;
 }
 
@@ -298,7 +298,7 @@
     align-items: center;
     gap: 8px;
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
     border: none;
     border-radius: var(--radius-full);
     padding: 12px 24px;
@@ -306,7 +306,7 @@
     font-weight: 700;
     cursor: pointer;
     transition: all var(--transition-base);
-    box-shadow: 0 4px 15px rgba(169, 255, 113, 0.25);
+    box-shadow: 0 4px 15px color-mix(in srgb, var(--color-accent) 25%, transparent);
 }
 
 .btn-nova-turma:hover {
@@ -349,8 +349,8 @@
 
 /* ---- Card de Turma ---- */
 .turma-card {
-    background: linear-gradient(135deg, rgba(39,39,94,0.9) 0%, rgba(30,30,75,0.9) 100%);
-    border: 1px solid rgba(169, 255, 113, 0.12);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie-elevada) 90%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 90%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 12%, transparent);
     border-radius: var(--radius-lg);
     cursor: pointer;
     padding: 24px;
@@ -383,9 +383,9 @@
 }
 
 .turma-card:hover {
-    border-color: rgba(169, 255, 113, 0.35);
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(169,255,113,0.1);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3), 0 0 0 1px color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 .turma-card:hover::before {
@@ -411,7 +411,7 @@
 /* CÃ³digo de convite */
 .turma-codigo-wrapper {
     background: rgba(0,0,0,0.3);
-    border: 1px solid rgba(169, 255, 113, 0.2);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
     border-radius: var(--radius-md);
     padding: 14px 16px;
     margin-bottom: 18px;
@@ -440,8 +440,8 @@
 }
 
 .btn-copiar {
-    background: rgba(169, 255, 113, 0.1);
-    border: 1px solid rgba(169, 255, 113, 0.25);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
     border-radius: var(--radius-sm);
     padding: 7px 10px;
     color: var(--color-accent);
@@ -456,7 +456,7 @@
 }
 
 .btn-copiar:hover {
-    background: rgba(169, 255, 113, 0.2);
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
     border-color: var(--color-accent);
 }
 
@@ -471,7 +471,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: 1px solid rgba(255,255,255,0.06);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
     padding-top: 14px;
     margin-top: 4px;
 }
@@ -501,8 +501,8 @@
     font-size: 12px;
     font-weight: 600;
     color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.08);
-    border: 1px solid rgba(169, 255, 113, 0.2);
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
     border-radius: var(--radius-full);
     padding: 6px 12px;
     cursor: pointer;
@@ -510,7 +510,7 @@
 }
 
 .btn-ver-ranking:hover {
-    background: rgba(169, 255, 113, 0.18);
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
     border-color: var(--color-accent);
 }
 
@@ -539,8 +539,8 @@
 }
 
 .modal-card {
-    background: linear-gradient(135deg, #27275e 0%, #1e1e50 100%);
-    border: 1px solid rgba(169, 255, 113, 0.2);
+    background: linear-gradient(135deg, var(--mentis-superficie-elevada) 0%, var(--mentis-superficie) 100%);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
     border-radius: var(--radius-xl);
     width: 100%;
     max-width: 460px;
@@ -572,8 +572,8 @@
 }
 
 .modal-icon {
-    background: rgba(169, 255, 113, 0.12);
-    border: 1px solid rgba(169, 255, 113, 0.25);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
     border-radius: var(--radius-md);
     padding: 10px;
     color: var(--color-accent);
@@ -594,7 +594,7 @@
 
 .modal-close {
     margin-left: auto;
-    background: rgba(255,255,255,0.06);
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
     border: none;
     color: var(--color-gray-400);
     width: 34px;
@@ -610,7 +610,7 @@
 }
 
 .modal-close:hover {
-    background: rgba(255,255,255,0.12);
+    background: color-mix(in srgb, var(--mentis-texto) 12%, transparent);
     color: var(--color-white);
 }
 
@@ -640,7 +640,7 @@
 
 .input-group input {
     background: rgba(0,0,0,0.35);
-    border: 1.5px solid rgba(169, 255, 113, 0.2);
+    border: 1.5px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
     border-radius: var(--radius-md);
     padding: 13px 16px;
     font-size: 15px;
@@ -654,7 +654,7 @@
 .input-group input:focus {
     outline: none;
     border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px rgba(169,255,113,0.1);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 .input-group input::placeholder {
@@ -687,7 +687,7 @@
 
 .btn-modal-confirm {
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
     border: none;
     border-radius: var(--radius-full);
     padding: 14px;
@@ -718,7 +718,7 @@
 .btn-spinner {
     width: 20px;
     height: 20px;
-    border: 3px solid rgba(39,39,94,0.4);
+    border: 3px solid color-mix(in srgb, var(--mentis-borda) 40%, transparent);
     border-top-color: var(--color-primary-dark);
     border-radius: 50%;
     animation: spin 0.7s linear infinite;
@@ -751,7 +751,7 @@
     letter-spacing: 1.2px;
     text-transform: uppercase;
     padding: 0 12px 12px;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
+    border-bottom: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
 }
 
 .ranking-table tbody tr {
@@ -760,13 +760,13 @@
 }
 
 .ranking-table tbody tr:hover {
-    background: rgba(169,255,113,0.04);
+    background: color-mix(in srgb, var(--color-accent) 4%, transparent);
 }
 
 .ranking-table tbody td {
     padding: 14px 12px;
     font-size: 14px;
-    border-bottom: 1px solid rgba(255,255,255,0.04);
+    border-bottom: 1px solid color-mix(in srgb, var(--mentis-texto) 4%, transparent);
     vertical-align: middle;
 }
 
@@ -801,7 +801,7 @@
     font-weight: 700;
     color: var(--color-white);
     flex-shrink: 0;
-    border: 2px solid rgba(169,255,113,0.2);
+    border: 2px solid color-mix(in srgb, var(--color-accent) 20%, transparent);
 }
 
 .rank-nome {
@@ -867,7 +867,7 @@
 
 .skeleton-bar {
     height: 16px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.1) 50%, rgba(255,255,255,0.04) 75%);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--mentis-texto) 4%, transparent) 25%, color-mix(in srgb, var(--mentis-texto) 10%, transparent) 50%, color-mix(in srgb, var(--mentis-texto) 4%, transparent) 75%);
     background-size: 200% 100%;
     animation: shimmer 1.4s infinite;
     border-radius: var(--radius-sm);
@@ -882,8 +882,8 @@
    SEMENTIS LIVE â€” ESTILOS DO PAINEL DO PROFESSOR
 ===================================================================== */
 .live-hero-banner {
-    background: linear-gradient(135deg, rgba(39, 50, 105, 0.95) 0%, rgba(22, 28, 70, 0.95) 100%);
-    border: 2px solid rgba(169, 255, 113, 0.3);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie-elevada) 95%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 95%, transparent) 100%);
+    border: 2px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
     border-radius: var(--radius-xl);
     padding: 36px 40px;
     margin-bottom: 36px;
@@ -899,7 +899,7 @@
     right: -20%;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(169, 255, 113, 0.15) 0%, transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 15%, transparent) 0%, transparent 70%);
     pointer-events: none;
 }
 
@@ -907,8 +907,8 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(169, 255, 113, 0.15);
-    border: 1px solid rgba(169, 255, 113, 0.4);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     border-radius: var(--radius-full);
     padding: 5px 14px;
     font-size: 11px;
@@ -929,7 +929,7 @@
 .live-hero-content h2 {
     font-size: 28px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
     margin-bottom: 12px;
 }
 
@@ -939,7 +939,7 @@
 
 .live-hero-content p {
     font-size: 15px;
-    color: #c4c4e0;
+    color: var(--mentis-texto-secundario);
     line-height: 1.6;
     max-width: 760px;
     margin-bottom: 24px;
@@ -953,27 +953,27 @@
 }
 
 .btn-hero-create-live {
-    background: linear-gradient(135deg, var(--color-accent) 0%, #8ce05a 100%);
-    color: var(--color-primary-dark);
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent) 100%);
+    color: var(--mentis-on-accent);
     border: none;
     border-radius: var(--radius-full);
     padding: 14px 28px;
     font-size: 15px;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(169, 255, 113, 0.35);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-accent) 35%, transparent);
     transition: all 0.2s ease;
 }
 
 .btn-hero-create-live:hover {
     transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(169, 255, 113, 0.5);
+    box-shadow: 0 10px 25px color-mix(in srgb, var(--color-accent) 50%, transparent);
 }
 
 .btn-hero-student-link {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 20%, transparent);
+    color: var(--mentis-texto);
     border-radius: var(--radius-full);
     padding: 14px 24px;
     font-size: 14px;
@@ -982,7 +982,7 @@
 }
 
 .btn-hero-student-link:hover {
-    background: rgba(255, 255, 255, 0.18);
+    background: color-mix(in srgb, var(--mentis-texto) 18%, transparent);
 }
 
 /* SeÃ§Ãµes de TÃ³picos */
@@ -994,13 +994,13 @@
 .live-section-title {
     font-size: 20px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
     margin-bottom: 4px;
 }
 
 .live-section-subtitle {
     font-size: 14px;
-    color: #9999b8;
+    color: var(--mentis-texto-secundario);
     margin-bottom: 20px;
 }
 
@@ -1011,8 +1011,8 @@
 }
 
 .topic-quick-card {
-    background: rgba(33, 33, 80, 0.85);
-    border: 1px solid rgba(169, 255, 113, 0.18);
+    background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 18%, transparent);
     border-radius: var(--radius-lg);
     padding: 22px;
     cursor: pointer;
@@ -1027,7 +1027,7 @@
 .topic-quick-card:hover {
     border-color: var(--color-accent);
     transform: translateY(-4px);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(169, 255, 113, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), 0 0 20px color-mix(in srgb, var(--color-accent) 15%, transparent);
 }
 
 .topic-quick-icon {
@@ -1038,13 +1038,13 @@
 .topic-quick-info h4 {
     font-size: 16px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
     margin-bottom: 4px;
 }
 
 .topic-quick-info p {
     font-size: 13px;
-    color: #a0a0c4;
+    color: var(--mentis-texto-secundario);
     line-height: 1.4;
     margin-bottom: 10px;
 }
@@ -1054,7 +1054,7 @@
     font-size: 11px;
     font-weight: 700;
     color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.12);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
     padding: 3px 10px;
     border-radius: 9999px;
 }
@@ -1067,8 +1067,8 @@
 }
 
 .live-recent-item {
-    background: rgba(33, 33, 80, 0.85);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: var(--radius-md);
     padding: 16px 20px;
     display: flex;
@@ -1080,12 +1080,12 @@
 .live-recent-info h4 {
     font-size: 16px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .live-recent-info span {
     font-size: 13px;
-    color: #a0a0c0;
+    color: var(--mentis-texto-secundario);
 }
 
 .live-recent-empty {
@@ -1093,13 +1093,13 @@
     padding: 36px 20px;
     background: rgba(0, 0, 0, 0.2);
     border-radius: var(--radius-md);
-    color: #8888aa;
+    color: var(--mentis-texto-secundario);
     font-size: 14px;
 }
 
 /* Modal de Criar Sala Live */
 .modal-icon--live {
-    background: rgba(169, 255, 113, 0.2) !important;
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent) !important;
     border-color: var(--color-accent) !important;
     color: var(--color-accent) !important;
     font-size: 24px;
@@ -1118,7 +1118,7 @@
     object-fit: cover;
     display: block;
     pointer-events: none;
-    filter: drop-shadow(0 3px 7px rgba(169, 255, 113, 0.4));
+    filter: drop-shadow(0 3px 7px color-mix(in srgb, var(--color-accent) 40%, transparent));
 }
 
 .modal-header > div:not(.modal-icon) {
@@ -1147,7 +1147,7 @@
 
 .modal-topic-chip {
     background: rgba(0, 0, 0, 0.35);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: 12px;
     padding: 12px 14px;
     display: flex;
@@ -1159,12 +1159,12 @@
 }
 
 .modal-topic-chip:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
 }
 
 .modal-topic-chip.selected {
     border-color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.12);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
 }
 
 .modal-topic-chip-icon {
@@ -1174,7 +1174,7 @@
 .modal-topic-chip-name {
     font-size: 13px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .live-modal-row {
@@ -1190,10 +1190,10 @@
 .prof-select {
     width: 100%;
     background: rgba(0, 0, 0, 0.45);
-    border: 2px solid rgba(255, 255, 255, 0.12);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
     border-radius: var(--radius-md);
     padding: 14px 16px;
-    color: #fff;
+    color: var(--mentis-texto);
     font-size: 14px;
     font-weight: 600;
     outline: none;
@@ -1202,12 +1202,12 @@
 }
 
 .prof-select option {
-    background: #1a1a4a;
-    color: #fff;
+    background: var(--mentis-superficie);
+    color: var(--mentis-texto);
 }
 
 .btn-modal-confirm--live {
-    background: linear-gradient(135deg, var(--color-accent) 0%, #8ce05a 100%) !important;
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent) 100%) !important;
 }
 
 /* =====================================================================
@@ -1222,7 +1222,7 @@
     align-items: center;
     gap: 9px;
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
     border: none;
     border-radius: var(--radius-full);
     padding: 12px 20px;
@@ -1230,7 +1230,7 @@
     font-weight: 700;
     font-family: var(--font-family);
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(169,255,113,0.35);
+    box-shadow: 0 6px 20px color-mix(in srgb, var(--color-accent) 35%, transparent);
     transition: all var(--transition-base);
 }
 
@@ -1284,8 +1284,8 @@
 =================================================================== */
 
 .nav-semeia-badge {
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-    color: #fff;
+    background: linear-gradient(135deg, var(--mentis-superficie-elevada) 0%, #a855f7 100%);
+    color: var(--mentis-texto);
     font-size: 9px;
     font-weight: 800;
     letter-spacing: 0.5px;
@@ -1305,9 +1305,9 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #e2e8f0;
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 16%, transparent);
+    color: var(--mentis-texto-secundario);
     padding: 8px 14px;
     border-radius: 10px;
     font-size: 13px;
@@ -1318,8 +1318,8 @@
 }
 .btn-semeia-help:hover {
     background: rgba(168, 85, 247, 0.18);
-    border-color: rgba(168, 85, 247, 0.5);
-    color: #fff;
+    border-color: color-mix(in srgb, var(--mentis-borda) 50%, transparent);
+    color: var(--mentis-texto);
     transform: translateY(-1px);
     box-shadow: 0 4px 14px rgba(168, 85, 247, 0.25);
 }
@@ -1335,9 +1335,9 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    background: rgba(124, 58, 237, 0.15);
-    border: 1px solid rgba(168, 85, 247, 0.35);
-    color: #c4b5fd;
+    background: color-mix(in srgb, var(--mentis-superficie-elevada) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 35%, transparent);
+    color: var(--mentis-texto-secundario);
     font-size: 13px;
     font-weight: 600;
     padding: 8px 14px;
@@ -1356,8 +1356,8 @@
     align-items: center;
     gap: 8px;
     background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-    border: 1px solid rgba(169, 255, 113, 0.6);
-    color: #ffffff;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+    color: var(--mentis-texto);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.3px;
@@ -1366,13 +1366,13 @@
     font-family: var(--font-family);
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4), 0 0 10px rgba(169, 255, 113, 0.25);
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4), 0 0 10px color-mix(in srgb, var(--color-accent) 25%, transparent);
     position: relative;
     overflow: hidden;
 }
 .btn-semeia-pro-chamativo:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.55), 0 0 16px rgba(169, 255, 113, 0.4);
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.55), 0 0 16px color-mix(in srgb, var(--color-accent) 40%, transparent);
     filter: brightness(1.1);
 }
 .btn-semeia-pro-chamativo:active {
@@ -1393,8 +1393,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    background: linear-gradient(135deg, rgba(20, 24, 60, 0.95) 0%, rgba(30, 27, 75, 0.95) 100%);
-    border: 1.5px solid rgba(169, 255, 113, 0.4);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie) 95%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 95%, transparent) 100%);
+    border: 1.5px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     border-radius: 16px;
     padding: 14px 20px;
     margin-bottom: 24px;
@@ -1403,27 +1403,27 @@
     box-sizing: border-box;
     cursor: pointer;
     transition: all 0.3s ease;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 16px rgba(169, 255, 113, 0.1);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 16px color-mix(in srgb, var(--color-accent) 10%, transparent);
     animation: proBannerGlowPulse 2.8s ease-in-out infinite alternate;
 }
 .semeia-pro-banner-cta:hover {
     border-color: var(--color-accent);
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 28px rgba(169, 255, 113, 0.5);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 28px color-mix(in srgb, var(--color-accent) 50%, transparent);
     transform: translateY(-2px);
 }
 
 @keyframes proBannerGlowPulse {
     0% {
-        border-color: rgba(169, 255, 113, 0.35);
-        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 12px rgba(169, 255, 113, 0.15);
+        border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25), 0 0 12px color-mix(in srgb, var(--color-accent) 15%, transparent);
     }
     50% {
-        border-color: rgba(169, 255, 113, 0.95);
-        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 26px rgba(169, 255, 113, 0.45);
+        border-color: color-mix(in srgb, var(--color-accent) 95%, transparent);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35), 0 0 26px color-mix(in srgb, var(--color-accent) 45%, transparent);
         transform: translateY(-1px);
     }
     100% {
-        border-color: rgba(168, 85, 247, 0.8);
+        border-color: color-mix(in srgb, var(--mentis-borda) 80%, transparent);
         box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25), 0 0 18px rgba(168, 85, 247, 0.35);
     }
 }
@@ -1432,8 +1432,8 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: rgba(169, 255, 113, 0.15);
-    border: 1px solid rgba(169, 255, 113, 0.4);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     color: var(--color-accent);
     font-size: 11px;
     font-weight: 800;
@@ -1445,12 +1445,12 @@
 
 .pro-banner-info {
     font-size: 13px;
-    color: #e2e8f0;
+    color: var(--mentis-texto-secundario);
     flex: 1;
     line-height: 1.45;
 }
 .pro-banner-info strong {
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .pro-banner-action {
@@ -1458,12 +1458,12 @@
     align-items: center;
     gap: 6px;
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
     font-size: 12px;
     font-weight: 800;
     padding: 8px 14px;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(169, 255, 113, 0.3);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--color-accent) 30%, transparent);
     flex-shrink: 0;
     transition: transform 0.2s ease;
 }
@@ -1472,8 +1472,8 @@
 }
 
 .semeia-upload-card {
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     border-radius: 20px;
     padding: 32px;
     display: flex;
@@ -1488,37 +1488,37 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    border: 2px dashed rgba(168, 85, 247, 0.4);
+    border: 2px dashed color-mix(in srgb, var(--mentis-borda) 40%, transparent);
     border-radius: 16px;
     padding: 36px 24px;
     cursor: pointer;
     transition: all 0.25s ease;
-    background: rgba(124, 58, 237, 0.05);
+    background: color-mix(in srgb, var(--mentis-superficie-elevada) 5%, transparent);
     text-align: center;
 }
 .semeia-dropzone:hover,
 .semeia-dropzone.dragover {
-    border-color: #a855f7;
-    background: rgba(124, 58, 237, 0.12);
+    border-color: var(--mentis-borda);
+    background: color-mix(in srgb, var(--mentis-superficie-elevada) 12%, transparent);
     transform: scale(1.01);
 }
 .semeia-dropzone.arquivo-selecionado {
     border-color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.06);
+    background: color-mix(in srgb, var(--color-accent) 6%, transparent);
 }
-.semeia-drop-icon { opacity: 0.7; color: #a855f7; }
+.semeia-drop-icon { opacity: 0.7; color: var(--mentis-texto-secundario); }
 .semeia-dropzone.arquivo-selecionado .semeia-drop-icon { color: var(--color-accent); opacity: 1; }
 .semeia-drop-title { font-size: 15px; font-weight: 600; color: var(--color-white); margin: 0; }
-.semeia-drop-hint  { font-size: 12px; color: rgba(255,255,255,0.45); margin: 0; }
+.semeia-drop-hint  { font-size: 12px; color: color-mix(in srgb, var(--mentis-texto) 45%, transparent); margin: 0; }
 
-.semeia-nome-group label { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.7); display: block; margin-bottom: 8px; }
+.semeia-nome-group label { font-size: 13px; font-weight: 600; color: color-mix(in srgb, var(--mentis-texto) 70%, transparent); display: block; margin-bottom: 8px; }
 .semeia-nome-group input {
     width: 100%;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
     border-radius: 10px;
     padding: 12px 16px;
-    color: #fff;
+    color: var(--mentis-texto);
     font-size: 14px;
     font-family: var(--font-family);
     transition: border-color 0.2s ease;
@@ -1526,13 +1526,13 @@
 }
 .semeia-nome-group input:focus {
     outline: none;
-    border-color: #a855f7;
+    border-color: var(--mentis-borda);
     box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.15);
 }
 
 .semeia-form-msg { font-size: 13px; min-height: 18px; transition: all 0.2s; }
 .semeia-msg-erro  { color: #fca5a5; }
-.semeia-msg-info  { color: #93c5fd; }
+.semeia-msg-info  { color: var(--mentis-texto-secundario); }
 
 .btn-semeia-gerar {
     display: flex;
@@ -1540,8 +1540,8 @@
     justify-content: center;
     gap: 10px;
     width: 100%;
-    background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
-    color: #fff;
+    background: linear-gradient(135deg, var(--mentis-superficie-elevada) 0%, #a855f7 100%);
+    color: var(--mentis-texto);
     border: none;
     border-radius: 12px;
     padding: 14px 24px;
@@ -1550,9 +1550,9 @@
     font-family: var(--font-family);
     cursor: pointer;
     transition: all 0.25s ease;
-    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--mentis-superficie-elevada) 35%, transparent);
 }
-.btn-semeia-gerar:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(124, 58, 237, 0.5); }
+.btn-semeia-gerar:hover { transform: translateY(-2px); box-shadow: 0 8px 28px color-mix(in srgb, var(--mentis-superficie-elevada) 50%, transparent); }
 .btn-semeia-gerar:active { transform: translateY(0); }
 
 .semeia-status-card {
@@ -1562,14 +1562,14 @@
     justify-content: center;
     gap: 16px;
     padding: 56px 32px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     border-radius: 20px;
     max-width: 500px;
     text-align: center;
 }
-.semeia-status-title { font-size: 20px; font-weight: 700; color: #fff; margin: 0; }
-.semeia-status-msg { font-size: 14px; color: rgba(255,255,255,0.6); margin: 0; min-height: 20px; transition: all 0.4s ease; }
+.semeia-status-title { font-size: 20px; font-weight: 700; color: var(--mentis-texto); margin: 0; }
+.semeia-status-msg { font-size: 14px; color: color-mix(in srgb, var(--mentis-texto) 60%, transparent); margin: 0; min-height: 20px; transition: all 0.4s ease; }
 
 .semeia-progress-dots { display: flex; gap: 8px; }
 .semeia-progress-dots span {
@@ -1586,15 +1586,15 @@
 
 .semeia-pulse-ring {
     width: 80px; height: 80px; border-radius: 50%;
-    background: rgba(124, 58, 237, 0.15);
+    background: color-mix(in srgb, var(--mentis-superficie-elevada) 15%, transparent);
     display: flex; align-items: center; justify-content: center;
     animation: semeiaRingPulse 2s ease-in-out infinite;
 }
 .semeia-pulse-inner {
     width: 56px; height: 56px; border-radius: 50%;
-    background: rgba(124, 58, 237, 0.25);
+    background: color-mix(in srgb, var(--mentis-superficie-elevada) 25%, transparent);
     display: flex; align-items: center; justify-content: center;
-    color: #c4b5fd;
+    color: var(--mentis-texto-secundario);
 }
 @keyframes semeiaRingPulse {
     0%, 100% { box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.4); }
@@ -1603,8 +1603,8 @@
 
 .semeia-sucesso-icon {
     width: 72px; height: 72px; border-radius: 50%;
-    background: rgba(169, 255, 113, 0.15);
-    border: 2px solid rgba(169, 255, 113, 0.4);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    border: 2px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     display: flex; align-items: center; justify-content: center;
     color: var(--color-accent);
     animation: semeiaSucessoPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -1626,22 +1626,22 @@
 
 .btn-semeia-nova {
     display: flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-    color: rgba(255,255,255,0.85);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 15%, transparent);
+    color: color-mix(in srgb, var(--mentis-texto) 85%, transparent);
     border-radius: 10px; padding: 10px 20px;
     font-size: 14px; font-weight: 600;
     font-family: var(--font-family);
     cursor: pointer; transition: all 0.2s ease;
 }
-.btn-semeia-nova:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
+.btn-semeia-nova:hover { background: color-mix(in srgb, var(--mentis-texto) 14%, transparent); transform: translateY(-1px); }
 
 /* ======================================================================
    SIDEBAR: CARD DE DESTAQUE SEMEIA (MODO IA)
 ====================================================================== */
 .sidebar-semeia-card {
-    background: linear-gradient(135deg, rgba(45, 27, 85, 0.95) 0%, rgba(26, 32, 75, 0.95) 100%);
-    border: 2px solid rgba(167, 139, 250, 0.55);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie) 95%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 95%, transparent) 100%);
+    border: 2px solid color-mix(in srgb, var(--mentis-borda) 55%, transparent);
     border-radius: var(--radius-lg);
     padding: 18px;
     margin-bottom: 14px;
@@ -1653,15 +1653,15 @@
 
 @keyframes semeiaBorderGlow {
     0% {
-        border-color: rgba(167, 139, 250, 0.45);
+        border-color: color-mix(in srgb, var(--mentis-borda) 45%, transparent);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 14px rgba(167, 139, 250, 0.2);
     }
     50% {
-        border-color: rgba(169, 255, 113, 0.7);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 22px rgba(169, 255, 113, 0.3);
+        border-color: color-mix(in srgb, var(--color-accent) 70%, transparent);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 22px color-mix(in srgb, var(--color-accent) 30%, transparent);
     }
     100% {
-        border-color: rgba(192, 132, 252, 0.8);
+        border-color: color-mix(in srgb, var(--mentis-borda) 80%, transparent);
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 24px rgba(192, 132, 252, 0.35);
     }
 }
@@ -1670,8 +1670,8 @@
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: rgba(169, 255, 113, 0.16);
-    border: 1px solid rgba(169, 255, 113, 0.45);
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, transparent);
     border-radius: var(--radius-full);
     padding: 3px 10px;
     font-size: 10px;
@@ -1700,30 +1700,30 @@
     width: 38px;
     height: 38px;
     border-radius: 10px;
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35) 0%, rgba(169, 255, 113, 0.25) 100%);
-    border: 1px solid rgba(168, 85, 247, 0.5);
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.35) 0%, color-mix(in srgb, var(--color-accent) 25%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 50%, transparent);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #e9d5ff;
+    color: var(--mentis-texto-secundario);
     flex-shrink: 0;
 }
 
 .sidebar-semeia-header h4 {
     font-size: 15px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .sidebar-semeia-header p {
     font-size: 11px;
-    color: #c4b5fd;
+    color: var(--mentis-texto-secundario);
     font-weight: 600;
 }
 
 .sidebar-semeia-desc {
     font-size: 12px;
-    color: #cbd5e1;
+    color: var(--mentis-texto-secundario);
     line-height: 1.45;
     margin-bottom: 14px;
 }
@@ -1734,15 +1734,15 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
-    color: #fff;
+    background: linear-gradient(135deg, var(--mentis-superficie-elevada) 0%, #10b981 100%);
+    color: var(--mentis-texto);
     border: none;
     border-radius: 10px;
     padding: 10px 14px;
     font-size: 13px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.4);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--mentis-superficie-elevada) 40%, transparent);
     transition: all 0.25s ease;
     font-family: var(--font-family);
 }
@@ -1762,7 +1762,7 @@
 
 .semeia-turmas-hint {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.6);
+    color: color-mix(in srgb, var(--mentis-texto) 60%, transparent);
     margin-top: -4px;
     margin-bottom: 10px;
 }
@@ -1780,12 +1780,12 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 15%, transparent);
     padding: 7px 14px;
     border-radius: var(--radius-full);
     font-size: 13px;
-    color: #e2e8f0;
+    color: var(--mentis-texto-secundario);
     cursor: pointer;
     transition: all 0.2s ease;
     user-select: none;
@@ -1793,7 +1793,7 @@
 
 .semeia-turma-chip:hover {
     background: rgba(168, 85, 247, 0.15);
-    border-color: rgba(168, 85, 247, 0.4);
+    border-color: color-mix(in srgb, var(--mentis-borda) 40%, transparent);
 }
 
 .semeia-turma-chip input[type="checkbox"] {
@@ -1805,15 +1805,15 @@
 
 .semeia-turma-chip.checked {
     background: rgba(168, 85, 247, 0.25);
-    border-color: #a855f7;
-    color: #fff;
+    border-color: var(--mentis-borda);
+    color: var(--mentis-texto);
     font-weight: 600;
 }
 
 .semeia-turmas-loading,
 .semeia-turmas-vazio {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.5);
+    color: color-mix(in srgb, var(--mentis-texto) 50%, transparent);
     font-style: italic;
     padding: 6px 0;
 }
@@ -1843,9 +1843,9 @@
 }
 
 .modal-icon--semeia {
-    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(124, 58, 237, 0.35) 100%);
-    border: 1px solid rgba(168, 85, 247, 0.5);
-    color: #c084fc;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, color-mix(in srgb, var(--mentis-superficie-elevada) 35%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 50%, transparent);
+    color: var(--mentis-texto-secundario);
 }
 
 .semeia-steps-grid {
@@ -1856,8 +1856,8 @@
 }
 
 .semeia-step-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 3%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     border-radius: 16px;
     padding: 20px;
     position: relative;
@@ -1865,7 +1865,7 @@
 }
 .semeia-step-card:hover {
     background: rgba(168, 85, 247, 0.06);
-    border-color: rgba(168, 85, 247, 0.3);
+    border-color: color-mix(in srgb, var(--mentis-borda) 30%, transparent);
     transform: translateY(-2px);
 }
 
@@ -1877,8 +1877,8 @@
     height: 26px;
     border-radius: 50%;
     background: rgba(168, 85, 247, 0.2);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    color: #c084fc;
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 40%, transparent);
+    color: var(--mentis-texto-secundario);
     font-size: 12px;
     font-weight: 800;
     display: flex;
@@ -1893,21 +1893,21 @@
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     margin-bottom: 12px;
 }
 
 .semeia-step-card h3 {
     font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
     margin: 0 0 8px 0;
 }
 
 .semeia-step-card p {
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--mentis-texto) 70%, transparent);
     line-height: 1.45;
     margin: 0;
 }
@@ -1918,15 +1918,15 @@
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     padding-top: 18px;
 }
 
 .semeia-help-tip {
     font-size: 13px;
-    color: #cbd5e1;
+    color: var(--mentis-texto-secundario);
     background: rgba(168, 85, 247, 0.1);
-    border: 1px solid rgba(168, 85, 247, 0.25);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 25%, transparent);
     border-radius: 10px;
     padding: 10px 16px;
     flex: 1;
@@ -1937,14 +1937,14 @@
    MODAL PRO DO PROFESSOR (DESIGN IDÊNTICO AO PERFIL COM BOTÃO VERDE)
 ====================================================================== */
 .modal-content.pro-modal-content {
-    background: linear-gradient(145deg, #1e1b4b 0%, #0f172a 100%);
+    background: linear-gradient(145deg, var(--mentis-superficie) 0%, var(--mentis-superficie) 100%);
     border-radius: 24px;
     padding: 34px 26px;
     width: 100%;
     max-width: 440px;
     position: relative;
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
     color: var(--color-white);
     display: flex;
     flex-direction: column;
@@ -1972,7 +1972,7 @@
 
 .pro-badge {
     background-color: var(--color-accent);
-    color: #0b1329;
+    color: var(--mentis-texto);
     font-size: 11px;
     font-weight: 800;
     padding: 3px 8px;
@@ -1985,7 +1985,7 @@
     font-weight: 800;
     margin-bottom: 24px;
     text-align: center;
-    color: #fff;
+    color: var(--mentis-texto);
     line-height: 1.3;
 }
 
@@ -2005,11 +2005,11 @@
     gap: 12px;
     font-size: 14px;
     font-weight: 500;
-    color: #e2e8f0;
+    color: var(--mentis-texto-secundario);
 }
 
 .pro-benefits li strong {
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .pro-benefits li svg {
@@ -2018,7 +2018,7 @@
 
 .pro-trial-btn {
     background-color: var(--color-accent);
-    color: #0b1329;
+    color: var(--mentis-texto);
     border: none;
     border-radius: 20px;
     padding: 15px 22px;
@@ -2026,7 +2026,7 @@
     font-weight: 800;
     width: 100%;
     cursor: pointer;
-    box-shadow: 0 5px 0 #58cc02;
+    box-shadow: 0 5px 0 var(--color-accent);
     transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
     letter-spacing: 0.5px;
     font-family: var(--font-family);
@@ -2042,12 +2042,12 @@
 
 .pro-trial-btn:active {
     transform: translateY(4px);
-    box-shadow: 0 1px 0 #58cc02;
+    box-shadow: 0 1px 0 var(--color-accent);
 }
 
 .pro-terms {
     font-size: 11px;
-    color: rgba(255, 255, 255, 0.45);
+    color: color-mix(in srgb, var(--mentis-texto) 45%, transparent);
     text-align: center;
     margin: 12px 0 0 0;
 }
@@ -2058,7 +2058,7 @@
     right: 16px;
     background: transparent;
     border: none;
-    color: rgba(255, 255, 255, 0.5);
+    color: color-mix(in srgb, var(--mentis-texto) 50%, transparent);
     font-size: 26px;
     cursor: pointer;
     line-height: 1;
@@ -2072,8 +2072,8 @@
 }
 
 .close-modal-btn:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    background-color: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
+    color: var(--mentis-texto);
 }
 
 /* Caixa de aviso de indisponibilidade temporária */
@@ -2127,7 +2127,7 @@
 .semeia-minhas-trilhas-secao {
     margin-top: 48px;
     padding-top: 32px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     max-width: 900px;
     width: 100%;
 }
@@ -2144,7 +2144,7 @@
 .semeia-secao-title {
     font-size: 20px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
     margin: 0 0 4px 0;
 }
 
@@ -2155,9 +2155,9 @@
 }
 
 .btn-semeia-recarregar {
-    background: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 12%, transparent);
+    color: var(--mentis-texto);
     border-radius: var(--radius-md);
     padding: 8px 14px;
     font-size: 12px;
@@ -2171,7 +2171,7 @@
 }
 
 .btn-semeia-recarregar:hover {
-    background: rgba(169, 255, 113, 0.12);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
     border-color: var(--color-accent);
     color: var(--color-accent);
 }
@@ -2196,8 +2196,8 @@
 }
 
 .semeia-trilhas-empty {
-    background: rgba(26, 26, 74, 0.5);
-    border: 1px dashed rgba(255, 255, 255, 0.15);
+    background: color-mix(in srgb, var(--mentis-superficie) 50%, transparent);
+    border: 1px dashed color-mix(in srgb, var(--mentis-texto) 15%, transparent);
     border-radius: 16px;
     padding: 36px 20px;
     text-align: center;
@@ -2212,8 +2212,8 @@
 
 /* Card Individual de Trilha Gerenciada */
 .semeia-trilha-gerenciada-card {
-    background: linear-gradient(135deg, rgba(26, 26, 74, 0.8) 0%, rgba(20, 20, 58, 0.8) 100%);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie) 80%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 80%, transparent) 100%);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: 18px;
     padding: 20px;
     display: flex;
@@ -2224,7 +2224,7 @@
 }
 
 .semeia-trilha-gerenciada-card:hover {
-    border-color: rgba(169, 255, 113, 0.4);
+    border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
     transform: translateY(-2px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
@@ -2239,7 +2239,7 @@
 .trilha-gerenciada-nome {
     font-size: 16px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
     margin: 0 0 6px 0;
     line-height: 1.35;
 }
@@ -2253,8 +2253,8 @@
 }
 
 .trilha-gerenciada-turmas-box {
-    background: rgba(10, 10, 30, 0.5);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--mentis-superficie) 50%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     border-radius: 12px;
     padding: 10px 14px;
     display: flex;
@@ -2277,8 +2277,8 @@
 }
 
 .trilha-turma-tag {
-    background: rgba(169, 255, 113, 0.12);
-    border: 1px solid rgba(169, 255, 113, 0.25);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
     color: var(--color-accent);
     padding: 2px 8px;
     border-radius: 6px;
@@ -2301,8 +2301,8 @@
 }
 
 .btn-trilha-atribuir {
-    background: rgba(169, 255, 113, 0.15);
-    border: 1px solid rgba(169, 255, 113, 0.35);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     color: var(--color-accent);
     border-radius: 10px;
     padding: 8px 14px;
@@ -2322,9 +2322,9 @@
 }
 
 .btn-trilha-visualizar {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 15%, transparent);
+    color: var(--mentis-texto);
     text-decoration: none;
     border-radius: 10px;
     padding: 8px 12px;
@@ -2338,8 +2338,8 @@
 }
 
 .btn-trilha-visualizar:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 15%, transparent);
+    color: var(--mentis-texto);
 }
 
 .btn-trilha-excluir {
@@ -2377,8 +2377,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     border-radius: 10px;
     padding: 10px 14px;
     cursor: pointer;
@@ -2386,12 +2386,12 @@
 }
 
 .modal-turma-checkbox-item:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
 }
 
 .modal-turma-checkbox-item.checked {
-    background: rgba(169, 255, 113, 0.12);
-    border-color: rgba(169, 255, 113, 0.4);
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .modal-turma-checkbox-item input[type="checkbox"] {
@@ -2404,6 +2404,6 @@
 .modal-turma-checkbox-item span {
     font-size: 14px;
     font-weight: 600;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 

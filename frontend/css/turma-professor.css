@@ -16,8 +16,8 @@
 body.turma-professor-page {
     margin: 0;
     min-height: 100vh;
-    color: #fff;
-    background: radial-gradient(circle at 85% -10%, #45458b 0, transparent 33%), radial-gradient(circle at 15% 90%, #202058 0, transparent 35%), var(--turma-bg);
+    color: var(--mentis-texto);
+    background: radial-gradient(circle at 85% -10%, var(--mentis-superficie-elevada) 0, transparent 33%), radial-gradient(circle at 15% 90%, var(--mentis-superficie) 0, transparent 35%), var(--turma-bg);
     font-family: Poppins, sans-serif;
 }
 
@@ -29,7 +29,7 @@ body.turma-professor-page {
     align-items: center;
     justify-content: space-between;
     border-bottom: 1px solid var(--turma-line);
-    background: rgba(16, 16, 55, .78);
+    background: color-mix(in srgb, var(--mentis-superficie) 78%, transparent);
     backdrop-filter: blur(14px);
     position: sticky;
     top: 0;
@@ -53,8 +53,8 @@ body.turma-professor-page {
 
 .user-badge-prof {
     display: inline-block;
-    background: linear-gradient(135deg, rgba(169,255,113,.25), rgba(169,255,113,.1));
-    border: 1px solid rgba(169,255,113,.4);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 25%, transparent), color-mix(in srgb, var(--color-accent) 10%, transparent));
+    border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
     color: var(--turma-green);
     font-size: 10px;
     font-weight: 800;
@@ -66,7 +66,7 @@ body.turma-professor-page {
 
 .turma-logo-link img { height: 33px; display: block; }
 .back-link { color: var(--turma-muted); text-decoration: none; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; transition: color 0.2s; }
-.back-link:hover { color: #fff; }
+.back-link:hover { color: var(--mentis-texto); }
 .back-link span { color: var(--turma-green); font-size: 22px; vertical-align: -2px; }
 .turma-professor-name { min-width: 126px; text-align: right; font-size: 13px; color: var(--turma-muted); }
 
@@ -84,9 +84,9 @@ body.turma-professor-page {
     gap: 24px;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid rgba(169, 255, 113, .24);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 24%, transparent);
     border-radius: 28px;
-    background: linear-gradient(120deg, rgba(72, 72, 145, .58), rgba(24, 24, 73, .85));
+    background: linear-gradient(120deg, color-mix(in srgb, var(--mentis-superficie-elevada) 58%, transparent), color-mix(in srgb, var(--mentis-superficie) 85%, transparent));
     box-shadow: 0 18px 48px rgba(0, 0, 0, .2);
 }
 
@@ -122,7 +122,7 @@ body.turma-professor-page {
     padding: 16px 28px;
     border: 1px solid var(--turma-line);
     border-radius: 24px;
-    background: rgba(16, 16, 55, .55);
+    background: color-mix(in srgb, var(--mentis-superficie) 55%, transparent);
     backdrop-filter: blur(10px);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
     min-height: 110px;
@@ -130,8 +130,8 @@ body.turma-professor-page {
 }
 
 .turma-convite:hover {
-    border-color: rgba(169, 255, 113, 0.45);
-    box-shadow: 0 12px 32px rgba(169, 255, 113, 0.15);
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--color-accent) 15%, transparent);
     transform: translateY(-2px);
 }
 
@@ -183,7 +183,7 @@ body.turma-professor-page {
     cursor: pointer;
     border: none;
     background: transparent;
-    color: #ffffff;
+    color: var(--mentis-texto);
     text-decoration: underline;
     font-family: inherit;
     font-size: 13px;
@@ -205,10 +205,10 @@ body.turma-professor-page {
     border: none;
     border-radius: 18px;
     cursor: pointer;
-    color: #171744;
-    background: linear-gradient(135deg, #b7ff8e, #8fe858);
+    color: var(--mentis-texto);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
     font: 800 15px 'Poppins', sans-serif;
-    box-shadow: 0 8px 20px rgba(169, 255, 113, .22);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--color-accent) 22%, transparent);
     transition: all 0.2s ease;
     white-space: nowrap;
 }
@@ -216,7 +216,7 @@ body.turma-professor-page {
 .btn-pdf-hero:hover {
     filter: brightness(1.1);
     transform: translateY(-2px);
-    box-shadow: 0 10px 28px rgba(169, 255, 113, .38);
+    box-shadow: 0 10px 28px color-mix(in srgb, var(--color-accent) 38%, transparent);
 }
 
 .btn-pdf-hero svg { flex-shrink: 0; }
@@ -229,26 +229,26 @@ body.turma-professor-page {
 }
 
 .btn-exportar {
-    border: 1px solid rgba(169, 255, 113, .35);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     border-radius: 24px;
     padding: 18px 32px;
     cursor: pointer;
-    color: #171744;
-    background: linear-gradient(135deg, #b7ff8e, #8fe858);
+    color: var(--mentis-texto);
+    background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
     font: 800 16px/1.2 'Poppins', sans-serif;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
     min-height: 110px;
-    box-shadow: 0 10px 26px rgba(169, 255, 113, .28);
+    box-shadow: 0 10px 26px color-mix(in srgb, var(--color-accent) 28%, transparent);
     transition: all 0.2s ease;
 }
 
 .btn-exportar:hover {
     filter: brightness(1.08);
     transform: translateY(-2px);
-    box-shadow: 0 12px 30px rgba(169, 255, 113, .4);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--color-accent) 40%, transparent);
 }
 
 .chevron-down { font-size: 14px; margin-left: 4px; }
@@ -259,7 +259,7 @@ body.turma-professor-page {
     right: 0;
     z-index: 25;
     min-width: 250px;
-    background: #1e1e4a;
+    background: var(--mentis-superficie);
     border: 1px solid var(--turma-line);
     border-radius: 16px;
     padding: 8px;
@@ -286,7 +286,7 @@ body.turma-professor-page {
 .export-option {
     border: none;
     background: transparent;
-    color: #fff;
+    color: var(--mentis-texto);
     padding: 10px 12px;
     border-radius: 10px;
     text-align: left;
@@ -299,11 +299,11 @@ body.turma-professor-page {
 }
 
 .export-option:hover {
-    background: rgba(255, 255, 255, .08);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
 }
 
 .export-opt-icon { font-size: 20px; }
-.export-option strong { display: block; font-size: 13px; color: #fff; }
+.export-option strong { display: block; font-size: 13px; color: var(--mentis-texto); }
 .export-option small { display: block; font-size: 11px; color: var(--turma-muted); }
 
 /* KPI Grid */
@@ -340,8 +340,8 @@ body.turma-professor-page {
     display: grid;
     place-items: center;
     border-radius: 14px;
-    background: rgba(169, 255, 113, .15);
-    color: #a9ff71;
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    color: var(--color-accent);
     font-size: 18px;
 }
 
@@ -351,12 +351,12 @@ body.turma-professor-page {
     display: block;
 }
 
-.kpi-card--total .kpi-icon { background: rgba(169, 255, 113, .18); color: #a9ff71; }
-.kpi-card--green .kpi-icon { background: rgba(169, 255, 113, .18); color: #a9ff71; }
+.kpi-card--total .kpi-icon { background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent); }
+.kpi-card--green .kpi-icon { background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent); }
 .kpi-card--blue .kpi-icon { background: rgba(105, 204, 255, .18); color: #69ccff; }
 .kpi-card--orange .kpi-icon { background: rgba(255, 176, 95, .18); color: #ffb05f; }
 .kpi-card--red .kpi-icon { background: rgba(255, 118, 118, .18); color: #ff7676; }
-.kpi-card--purple .kpi-icon { background: rgba(192, 132, 252, .18); color: #c084fc; }
+.kpi-card--purple .kpi-icon { background: rgba(192, 132, 252, .18); color: var(--mentis-texto-secundario); }
 
 .kpi-card span:not(.kpi-icon), .kpi-card small { display: block; color: var(--turma-muted); font-size: 11px; }
 .kpi-card strong { display: block; line-height: 1.1; margin: 2px 0; font-size: 23px; }
@@ -391,7 +391,7 @@ body.turma-professor-page {
     border-radius: 10px;
     padding: 10px 16px;
     cursor: pointer;
-    color: #171744;
+    color: var(--mentis-texto);
     background: var(--turma-green);
     font: 700 13px Poppins, sans-serif;
     transition: all 0.2s ease;
@@ -408,11 +408,11 @@ body.turma-professor-page {
     padding: 16px;
     border-left: 3px solid var(--turma-green);
     border-radius: 0 12px 12px 0;
-    background: rgba(255, 255, 255, .045);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
 }
 .aviso h3 { margin: 0 0 4px; font-size: 14px; }
 .aviso p { margin: 0; color: var(--turma-muted); font-size: 13px; white-space: pre-wrap; }
-.aviso time { display: block; margin-top: 9px; color: #8888b2; font-size: 11px; }
+.aviso time { display: block; margin-top: 9px; color: var(--mentis-texto-secundario); font-size: 11px; }
 
 /* Diagnóstico Curricular: Módulos */
 .modulos-grid {
@@ -424,8 +424,8 @@ body.turma-professor-page {
 .modulo-card {
     padding: 16px;
     border-radius: 14px;
-    background: rgba(255, 255, 255, .035);
-    border: 1px solid rgba(255, 255, 255, .06);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -441,7 +441,7 @@ body.turma-professor-page {
 .modulo-nome {
     font-size: 14px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
     margin: 0;
 }
 
@@ -449,7 +449,7 @@ body.turma-professor-page {
     font-size: 10px;
     padding: 2px 7px;
     border-radius: 6px;
-    background: rgba(255, 255, 255, .08);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     color: var(--turma-muted);
     white-space: nowrap;
 }
@@ -463,7 +463,7 @@ body.turma-professor-page {
 .modulo-progress-bar {
     height: 7px;
     width: 100%;
-    background: rgba(255, 255, 255, .1);
+    background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: 5px;
     overflow: hidden;
 }
@@ -471,7 +471,7 @@ body.turma-professor-page {
 .modulo-progress-fill {
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #72ce51, var(--turma-green));
+    background: linear-gradient(90deg, var(--color-accent), var(--turma-green));
     transition: width 0.4s ease;
 }
 
@@ -491,8 +491,8 @@ body.turma-professor-page {
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: #9898be;
-    border-top: 1px solid rgba(255, 255, 255, .05);
+    color: var(--mentis-texto-secundario);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     padding-top: 8px;
 }
 
@@ -528,15 +528,15 @@ body.turma-professor-page {
     border: 1px solid var(--turma-line);
     border-radius: 12px;
     outline: none;
-    color: #fff;
-    background: rgba(16, 16, 50, .6);
+    color: var(--mentis-texto);
+    background: color-mix(in srgb, var(--mentis-superficie) 60%, transparent);
     font: 13px Poppins, sans-serif;
     transition: border-color 0.2s;
 }
 
 .search-box input:focus {
     border-color: var(--turma-green);
-    background: rgba(16, 16, 50, .85);
+    background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent);
 }
 
 /* Seletor de Ordenação */
@@ -558,8 +558,8 @@ body.turma-professor-page {
     padding: 8px 12px;
     border: 1px solid var(--turma-line);
     border-radius: 10px;
-    background: rgba(16, 16, 50, .6);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-superficie) 60%, transparent);
+    color: var(--mentis-texto);
     font: 600 12px Poppins, sans-serif;
     cursor: pointer;
     outline: none;
@@ -573,7 +573,7 @@ body.turma-professor-page {
 }
 
 .sort-select:focus { border-color: var(--turma-green); }
-.sort-select option { background: #1e1e4a; color: #fff; }
+.sort-select option { background: var(--mentis-superficie); color: var(--mentis-texto); }
 
 .clear-search-btn {
     position: absolute;
@@ -596,7 +596,7 @@ body.turma-professor-page {
 
 .filter-btn {
     border: 1px solid var(--turma-line);
-    background: rgba(255, 255, 255, .04);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
     color: var(--turma-muted);
     padding: 8px 12px;
     border-radius: 10px;
@@ -606,20 +606,20 @@ body.turma-professor-page {
 }
 
 .filter-btn:hover {
-    background: rgba(255, 255, 255, .09);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 9%, transparent);
+    color: var(--mentis-texto);
 }
 
 .filter-btn.active {
-    background: rgba(169, 255, 113, .18);
+    background: color-mix(in srgb, var(--color-accent) 18%, transparent);
     border-color: var(--turma-green);
     color: var(--turma-green);
 }
 
 .filter-btn.filter-em-dia.active {
-    background: rgba(169, 255, 113, .2);
-    border-color: #a9ff71;
-    color: #a9ff71;
+    background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    border-color: var(--color-accent);
+    color: var(--color-accent);
 }
 
 .filter-btn.filter-atencao.active {
@@ -643,7 +643,7 @@ body.turma-professor-page {
 }
 
 .alunos-table th {
-    color: #9999c2;
+    color: var(--mentis-texto-secundario);
     font-size: 10px;
     text-align: left;
     text-transform: uppercase;
@@ -658,7 +658,7 @@ body.turma-professor-page {
     transition: color 0.2s;
 }
 
-.th-sortable:hover { color: #fff; }
+.th-sortable:hover { color: var(--mentis-texto); }
 .th-sortable.active { color: var(--turma-green); }
 
 .th-sort-arrow {
@@ -675,7 +675,7 @@ body.turma-professor-page {
 
 .alunos-table td {
     padding: 12px 10px;
-    border-top: 1px solid rgba(255, 255, 255, .06);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
     font-size: 13px;
     vertical-align: middle;
 }
@@ -685,7 +685,7 @@ body.turma-professor-page {
 }
 
 .alunos-table tbody tr:hover {
-    background: rgba(255, 255, 255, .03);
+    background: color-mix(in srgb, var(--mentis-texto) 3%, transparent);
 }
 
 .aluno-pos {
@@ -699,7 +699,7 @@ body.turma-professor-page {
     color: var(--turma-green);
 }
 
-.aluno-name { font-weight: 700; color: #fff; display: block; }
+.aluno-name { font-weight: 700; color: var(--mentis-texto); display: block; }
 .aluno-email {
     font-size: 11px;
     color: var(--turma-muted);
@@ -715,13 +715,13 @@ body.turma-professor-page {
     min-width: 100px;
     overflow: hidden;
     border-radius: 7px;
-    background: rgba(255, 255, 255, .11);
+    background: color-mix(in srgb, var(--mentis-texto) 11%, transparent);
 }
 
 .progress-fill {
     height: 100%;
     border-radius: inherit;
-    background: linear-gradient(90deg, #72ce51, var(--turma-green));
+    background: linear-gradient(90deg, var(--color-accent), var(--turma-green));
 }
 
 .progress-meta {
@@ -748,9 +748,9 @@ body.turma-professor-page {
 }
 
 .status-badge--em_dia {
-    background: rgba(169, 255, 113, .15);
-    color: #a9ff71;
-    border: 1px solid rgba(169, 255, 113, .3);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    color: var(--color-accent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
 }
 
 .status-badge--atencao {
@@ -768,8 +768,8 @@ body.turma-professor-page {
 /* Botão Raio-X */
 .btn-raiox {
     border: 1px solid var(--turma-line);
-    background: rgba(255, 255, 255, .06);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
+    color: var(--mentis-texto);
     padding: 6px 10px;
     border-radius: 8px;
     font: 600 11px Poppins, sans-serif;
@@ -779,7 +779,7 @@ body.turma-professor-page {
 }
 
 .btn-raiox:hover {
-    background: rgba(169, 255, 113, .15);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
     border-color: var(--turma-green);
     color: var(--turma-green);
 }
@@ -793,7 +793,7 @@ body.turma-professor-page {
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: conic-gradient(var(--turma-green) var(--angle), rgba(255,255,255,.09) 0);
+    background: conic-gradient(var(--turma-green) var(--angle), color-mix(in srgb, var(--mentis-texto) 9%, transparent) 0);
 }
 
 .donut-chart > div {
@@ -803,7 +803,7 @@ body.turma-professor-page {
     place-content: center;
     text-align: center;
     border-radius: 50%;
-    background: #24245a;
+    background: var(--mentis-superficie);
 }
 
 .donut-chart strong { font-size: 26px; }
@@ -855,7 +855,7 @@ body.turma-professor-page {
     width: 100%;
     min-height: 4px;
     border-radius: 7px 7px 2px 2px;
-    background: linear-gradient(#b7ff8e, #68c94f);
+    background: linear-gradient(var(--color-accent), #68c94f);
 }
 
 .bar-column span {
@@ -875,7 +875,7 @@ body.turma-professor-page {
     display: none;
     padding: 18px;
     place-items: center;
-    background: rgba(5, 5, 28, .75);
+    background: color-mix(in srgb, var(--mentis-superficie) 75%, transparent);
     backdrop-filter: blur(6px);
 }
 
@@ -886,7 +886,7 @@ body.turma-professor-page {
 .modal-close {
     border: none;
     background: transparent;
-    color: white;
+    color: var(--mentis-texto);
     cursor: pointer;
     font-size: 28px;
     line-height: 1;
@@ -896,7 +896,7 @@ body.turma-professor-page {
 }
 
 .modal-close:hover {
-    background: rgba(255, 255, 255, .1);
+    background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
 }
 
 /* Modal Aviso */
@@ -905,7 +905,7 @@ body.turma-professor-page {
     padding: 26px;
     border: 1px solid var(--turma-line);
     border-radius: 20px;
-    background: #25255b;
+    background: var(--mentis-superficie-elevada);
     box-shadow: 0 24px 80px rgba(0,0,0,.5);
 }
 
@@ -923,8 +923,8 @@ body.turma-professor-page {
     border: 1px solid var(--turma-line);
     border-radius: 10px;
     outline: none;
-    color: white;
-    background: rgba(11, 11, 45, .65);
+    color: var(--mentis-texto);
+    background: color-mix(in srgb, var(--mentis-superficie) 65%, transparent);
     font: 13px Poppins, sans-serif;
 }
 
@@ -944,7 +944,7 @@ body.turma-professor-page {
     padding: 28px;
     border: 1px solid var(--turma-line);
     border-radius: 22px;
-    background: #232354;
+    background: var(--mentis-superficie);
     box-shadow: 0 24px 80px rgba(0, 0, 0, .55);
     display: flex;
     flex-direction: column;
@@ -977,8 +977,8 @@ body.turma-professor-page {
 
 .raiox-stat {
     padding: 12px;
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .06);
+    background: color-mix(in srgb, var(--mentis-texto) 4%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
     border-radius: 12px;
     text-align: center;
 }
@@ -995,7 +995,7 @@ body.turma-professor-page {
     display: block;
     font-size: 18px;
     margin-top: 3px;
-    color: #fff;
+    color: var(--mentis-texto);
 }
 
 .raiox-modulos-section h3 {
@@ -1011,7 +1011,7 @@ body.turma-professor-page {
 
 .raiox-modulo-item {
     padding: 12px 14px;
-    background: rgba(255, 255, 255, .03);
+    background: color-mix(in srgb, var(--mentis-texto) 3%, transparent);
     border-radius: 12px;
     display: flex;
     flex-direction: column;
@@ -1028,13 +1028,13 @@ body.turma-professor-page {
 .raiox-modulo-bar {
     height: 6px;
     border-radius: 4px;
-    background: rgba(255, 255, 255, .08);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
     overflow: hidden;
 }
 
 .raiox-modulo-fill {
     height: 100%;
-    background: linear-gradient(90deg, #72ce51, var(--turma-green));
+    background: linear-gradient(90deg, var(--color-accent), var(--turma-green));
 }
 
 .raiox-modulo-meta {
@@ -1118,8 +1118,8 @@ body.turma-professor-page {
    PAINEL DE TRILHAS DA SEMEIA NA TURMA
 ====================================================================== */
 .trilhas-semeia-panel {
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    background: linear-gradient(135deg, rgba(39, 39, 94, 0.85) 0%, rgba(30, 25, 75, 0.85) 100%);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 35%, transparent);
+    background: linear-gradient(135deg, color-mix(in srgb, var(--mentis-superficie-elevada) 85%, transparent) 0%, color-mix(in srgb, var(--mentis-superficie) 85%, transparent) 100%);
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25), 0 0 16px rgba(167, 139, 250, 0.12);
 }
 
@@ -1128,13 +1128,13 @@ body.turma-professor-page {
     align-items: center;
     gap: 7px;
     background: rgba(168, 85, 247, 0.18);
-    border: 1px solid rgba(168, 85, 247, 0.45);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 45%, transparent);
     border-radius: 9999px;
     padding: 3px 10px;
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #d8b4fe;
+    color: var(--mentis-texto-secundario);
     margin-bottom: 6px;
 }
 
@@ -1154,9 +1154,9 @@ body.turma-professor-page {
 }
 
 .btn-semeia-atribuir {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #fff;
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 20%, transparent);
+    color: var(--mentis-texto);
     padding: 9px 16px;
     border-radius: 10px;
     font-size: 13px;
@@ -1167,8 +1167,8 @@ body.turma-professor-page {
 }
 
 .btn-semeia-atribuir:hover {
-    background: rgba(255, 255, 255, 0.16);
-    border-color: rgba(255, 255, 255, 0.35);
+    background: color-mix(in srgb, var(--mentis-texto) 16%, transparent);
+    border-color: color-mix(in srgb, var(--mentis-texto) 35%, transparent);
     transform: translateY(-1px);
 }
 
@@ -1176,14 +1176,14 @@ body.turma-professor-page {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
-    color: #fff;
+    background: linear-gradient(135deg, var(--mentis-superficie-elevada) 0%, #10b981 100%);
+    color: var(--mentis-texto);
     padding: 9px 16px;
     border-radius: 10px;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
-    box-shadow: 0 4px 14px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--mentis-superficie-elevada) 35%, transparent);
     transition: all 0.2s ease;
 }
 
@@ -1204,8 +1204,8 @@ body.turma-professor-page {
 }
 
 .trilha-semeia-card {
-    background: rgba(16, 16, 55, 0.65);
-    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: color-mix(in srgb, var(--mentis-superficie) 65%, transparent);
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 25%, transparent);
     border-radius: 14px;
     padding: 16px;
     display: flex;
@@ -1215,7 +1215,7 @@ body.turma-professor-page {
 }
 
 .trilha-semeia-card:hover {
-    border-color: rgba(167, 139, 250, 0.6);
+    border-color: color-mix(in srgb, var(--mentis-borda) 60%, transparent);
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
@@ -1229,8 +1229,8 @@ body.turma-professor-page {
 
 .trilha-semeia-badge {
     background: rgba(168, 85, 247, 0.2);
-    border: 1px solid rgba(168, 85, 247, 0.4);
-    color: #c084fc;
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 40%, transparent);
+    color: var(--mentis-texto-secundario);
     font-size: 10px;
     font-weight: 800;
     padding: 2px 8px;
@@ -1242,7 +1242,7 @@ body.turma-professor-page {
     margin: 0;
     font-size: 15px;
     font-weight: 700;
-    color: #fff;
+    color: var(--mentis-texto);
     line-height: 1.35;
 }
 
@@ -1261,7 +1261,7 @@ body.turma-professor-page {
     justify-content: space-between;
     margin-top: auto;
     padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
 }
 
 .btn-remover-trilha-turma {
@@ -1282,8 +1282,8 @@ body.turma-professor-page {
 }
 
 .btn-ver-trilha {
-    background: rgba(169, 255, 113, 0.15);
-    border: 1px solid rgba(169, 255, 113, 0.35);
+    background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+    border: 1px solid color-mix(in srgb, var(--color-accent) 35%, transparent);
     color: var(--turma-green);
     font-size: 12px;
     font-weight: 700;
@@ -1294,7 +1294,7 @@ body.turma-professor-page {
 }
 
 .btn-ver-trilha:hover {
-    background: rgba(169, 255, 113, 0.28);
+    background: color-mix(in srgb, var(--color-accent) 28%, transparent);
     transform: translateY(-1px);
 }
 
@@ -1313,7 +1313,7 @@ body.turma-professor-page {
     align-items: center !important;
     justify-content: center !important;
     padding: 20px !important;
-    background: rgba(5, 5, 28, 0.85) !important;
+    background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
 }
@@ -1324,8 +1324,8 @@ body.turma-professor-page {
 
 .modal-card {
     width: min(520px, 92vw) !important;
-    background: #1e1e4a !important;
-    border: 1px solid rgba(167, 139, 250, 0.4) !important;
+    background: var(--mentis-superficie) !important;
+    border: 1px solid color-mix(in srgb, var(--mentis-borda) 40%, transparent) !important;
     border-radius: 20px !important;
     box-shadow: 0 24px 80px rgba(0, 0, 0, 0.75), 0 0 24px rgba(167, 139, 250, 0.25) !important;
     overflow: hidden !important;
@@ -1343,7 +1343,7 @@ body.turma-professor-page {
     align-items: center !important;
     gap: 14px !important;
     padding: 22px 24px 16px !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-bottom: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent) !important;
     position: relative !important;
 }
 
@@ -1351,9 +1351,9 @@ body.turma-professor-page {
     position: absolute !important;
     top: 20px !important;
     right: 20px !important;
-    background: rgba(255, 255, 255, 0.08) !important;
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent) !important;
     border: none !important;
-    color: #fff !important;
+    color: var(--mentis-texto) !important;
     width: 32px !important;
     height: 32px !important;
     border-radius: 8px !important;

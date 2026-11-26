@@ -26,7 +26,7 @@
     position: absolute;
     width: 400px;
     height: 400px;
-    background: radial-gradient(circle, rgba(169, 255, 113, 0.1) 0%, transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 10%, transparent) 0%, transparent 70%);
     top: -100px;
     right: -100px;
     border-radius: 50%;
@@ -37,7 +37,7 @@
     position: absolute;
     width: 300px;
     height: 300px;
-    background: radial-gradient(circle, rgba(169, 255, 113, 0.08) 0%, transparent 70%);
+    background: radial-gradient(circle, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 70%);
     bottom: -50px;
     left: -50px;
     border-radius: 50%;
@@ -64,7 +64,7 @@
 
 .decoration-content p {
     font-size: 16px;
-    color: rgba(255, 255, 255, 0.8);
+    color: color-mix(in srgb, var(--mentis-texto) 80%, transparent);
     margin-bottom: 48px;
 }
 
@@ -78,10 +78,10 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     padding: 16px 24px;
     border-radius: var(--radius-lg);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
 }
 
 .decoration-feature img {
@@ -136,7 +136,7 @@
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: rgba(255, 255, 255, 0.7);
+    color: color-mix(in srgb, var(--mentis-texto) 70%, transparent);
     font-size: 14px;
     margin-bottom: 40px;
     transition: color var(--transition-fast);
@@ -169,7 +169,7 @@
 /* ===== Auth Tabs ===== */
 .auth-tabs {
     display: flex;
-    background: rgba(255, 255, 255, 0.05);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     border-radius: var(--radius-full);
     padding: 4px;
     margin-bottom: 32px;
@@ -180,14 +180,14 @@
     padding: 12px 24px;
     font-size: 14px;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.6);
+    color: color-mix(in srgb, var(--mentis-texto) 60%, transparent);
     border-radius: var(--radius-full);
     transition: all var(--transition-base);
 }
 
 .auth-tab.active {
     background: var(--color-accent);
-    color: var(--color-primary-dark);
+    color: var(--mentis-on-accent);
 }
 
 .auth-tab:not(.active):hover {
@@ -213,7 +213,7 @@
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 8px;
-    color: rgba(255, 255, 255, 0.9);
+    color: color-mix(in srgb, var(--mentis-texto) 90%, transparent);
 }
 
 .input-wrapper {
@@ -225,7 +225,7 @@
 .input-wrapper > svg {
     position: absolute;
     left: 16px;
-    color: rgba(255, 255, 255, 0.4);
+    color: color-mix(in srgb, var(--mentis-texto) 40%, transparent);
     pointer-events: none;
     z-index: 1;
 }
@@ -233,8 +233,8 @@
 .input-wrapper input {
     width: 100%;
     padding: 14px 48px 14px 48px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: var(--radius-md);
     color: var(--color-white);
     font-size: 15px;
@@ -242,12 +242,12 @@
 }
 
 .input-wrapper input::placeholder {
-    color: rgba(255, 255, 255, 0.4);
+    color: color-mix(in srgb, var(--mentis-texto) 40%, transparent);
 }
 
 .input-wrapper input:focus {
     border-color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.05);
+    background: color-mix(in srgb, var(--color-accent) 5%, transparent);
 }
 
 .toggle-password {
@@ -255,7 +255,7 @@
     right: 12px;
     top: 50%;
     transform: translateY(-50%);
-    color: rgba(255, 255, 255, 0.4);
+    color: color-mix(in srgb, var(--mentis-texto) 40%, transparent);
     padding: 6px;
     z-index: 3;
     cursor: pointer;
@@ -283,7 +283,7 @@
 .strength-bar {
     width: 100%;
     height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: var(--radius-full);
     overflow: hidden;
     position: relative;
@@ -317,7 +317,7 @@
 
 .strength-text {
     font-size: 12px;
-    color: rgba(255, 255, 255, 0.5);
+    color: color-mix(in srgb, var(--mentis-texto) 50%, transparent);
     margin-top: 4px;
     display: block;
 }
@@ -337,7 +337,7 @@
     align-items: center;
     gap: 10px;
     font-size: 14px;
-    color: rgba(255, 255, 255, 0.8);
+    color: color-mix(in srgb, var(--mentis-texto) 80%, transparent);
     cursor: pointer;
 }
 
@@ -348,7 +348,7 @@
 .checkmark {
     width: 20px;
     height: 20px;
-    border: 2px solid rgba(255, 255, 255, 0.3);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 30%, transparent);
     border-radius: 6px;
     position: relative;
     transition: all var(--transition-fast);
@@ -401,13 +401,13 @@
     content: '';
     flex: 1;
     height: 1px;
-    background: rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
 }
 
 .divider span {
     padding: 0 16px;
     font-size: 13px;
-    color: rgba(255, 255, 255, 0.5);
+    color: color-mix(in srgb, var(--mentis-texto) 50%, transparent);
 }
 
 /* ===== Social Login ===== */
@@ -423,8 +423,8 @@
     justify-content: center;
     gap: 10px;
     padding: 14px 24px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: var(--radius-md);
     color: var(--color-white);
     font-size: 14px;
@@ -433,8 +433,8 @@
 }
 
 .social-btn:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.2);
+    background: color-mix(in srgb, var(--mentis-texto) 10%, transparent);
+    border-color: color-mix(in srgb, var(--mentis-texto) 20%, transparent);
 }
 
 /* ===== User Type Selector ===== */
@@ -458,10 +458,10 @@
     align-items: center;
     gap: 8px;
     padding: 16px;
-    background: rgba(255, 255, 255, 0.05);
-    border: 2px solid rgba(255, 255, 255, 0.1);
+    background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
+    border: 2px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
     border-radius: var(--radius-md);
-    color: rgba(255, 255, 255, 0.6);
+    color: color-mix(in srgb, var(--mentis-texto) 60%, transparent);
     transition: all var(--transition-base);
     text-align: center;
 }
@@ -472,13 +472,13 @@
 }
 
 .user-type-card:hover {
-    border-color: rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.08);
+    border-color: color-mix(in srgb, var(--mentis-texto) 30%, transparent);
+    background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
 }
 
 .user-type-option input:checked + .user-type-card {
     border-color: var(--color-accent);
-    background: rgba(169, 255, 113, 0.1);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
     color: var(--color-accent);
 }
 

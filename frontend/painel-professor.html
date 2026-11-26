@@ -2,11 +2,12 @@
 <html lang="pt-BR">
 <head>
     <script src="/js/api-config.js"></script>
+    <script src="/js/tema.js"></script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#1a1a4a">
-    <title>Painel do Professor — Sementis</title>
-    <link rel="icon" href="/assets/selo_sementis_branco.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fff9f9">
+    <title>Painel do Professor — Mentis By Sementis</title>
+    <link rel="icon" href="/assets/brand/mentis-icone.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/styles.css">
     <link rel="stylesheet" href="/css/painel-professor.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -17,7 +18,7 @@
     <header class="prof-header">
         <div class="prof-header-left">
             <a href="index.html" aria-label="Ir para página inicial">
-                <img src="/assets/brand/logo_sementis_branco.png" alt="Sementis" class="prof-header-logo">
+                <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="marca-mentis prof-header-logo">
             </a>
             <div class="prof-header-divider"></div>
             <div class="prof-header-badge">
@@ -53,61 +54,7 @@
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
                         <span>Minhas Turmas</span>
                     </button>
-                    <button class="prof-nav-item" id="nav-btn-live" onclick="trocarAbaPainel('live')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                        <span>Sementis Live</span>
-                        <span class="nav-live-badge">NOVO</span>
-                    </button>
-                    <button class="prof-nav-item" id="nav-btn-semeia" onclick="trocarAbaPainel('semeia')">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 1 10 10"/><path d="M12 6a6 6 0 0 1 6 6"/><circle cx="12" cy="12" r="2"/><path d="M12 22a10 10 0 0 1-10-10"/></svg>
-                        <span>SemeIA</span>
-                        <span class="nav-live-badge nav-semeia-badge">IA</span>
-                    </button>
                 </nav>
-            </div>
-
-            <!-- Card de Destaque 1: Modo IA SemeIA (Gerador de Trilhas) -->
-            <div class="sidebar-semeia-card">
-                <div class="sidebar-semeia-pill">
-                    <span class="semeia-live-dot"></span>
-                    <span>MODO IA ATIVO</span>
-                </div>
-                <div class="sidebar-semeia-header">
-                    <div class="sidebar-semeia-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4>SemeIA Studio</h4>
-                        <p>Criador de Trilhas</p>
-                    </div>
-                </div>
-                <p class="sidebar-semeia-desc">Transforme PDFs em trilhas com quiz e minigame coringa em segundos!</p>
-                <button class="btn-sidebar-create-semeia" onclick="trocarAbaPainel('semeia')">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block; vertical-align:-2px; margin-right:4px;"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path></svg>
-                    <span>Gerar com SemeIA</span>
-                </button>
-            </div>
-
-            <!-- Card de Destaque 2: Criar Sala Rápida (Estilo Kahoot) -->
-            <div class="sidebar-live-card">
-                <div class="sidebar-live-header">
-                    <div class="sidebar-live-icon">
-                        <video autoplay loop muted playsinline class="sidebar-live-webm" aria-label="Sementis Live">
-                            <source src="assets/hevc/sementis-live.hevc.mp4" type="video/mp4; codecs=hvc1">
-                            <source src="assets/webm/sementis-live.webm" type="video/webm">
-                        </video>
-                    </div>
-                    <div>
-                        <h4>Sementis Live</h4>
-                        <p>Arena estilo Kahoot</p>
-                    </div>
-                </div>
-                <p class="sidebar-live-desc">Crie uma sala temporária com código PIN para jogar ao vivo com seus alunos na aula!</p>
-                <button class="btn-sidebar-create-live" onclick="abrirModalLive()">
-                    <span>+ Criar Sala Temporária</span>
-                </button>
             </div>
         </aside>
 
@@ -121,7 +68,7 @@
                 <div class="prof-title-row">
                     <div>
                         <h1 class="prof-page-title">Minhas <span>Turmas</span></h1>
-                        <p class="prof-page-subtitle">Gerencie suas turmas permanentes e acompanhe o progresso semanal.</p>
+                        <p class="prof-page-subtitle">Gerencie suas turmas e acompanhe os resultados dos alunos.</p>
                     </div>
                     <button class="btn-nova-turma" id="btn-nova-turma">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -151,7 +98,7 @@
             <!-- ===================================================
                  ABA 2: SEMENTIS LIVE (KAHOOT DE SUSTENTABILIDADE)
             =================================================== -->
-            <section class="prof-view-section" id="view-live" style="display: none;">
+            <section class="prof-view-section" id="view-live" hidden style="display: none;">
                 <div class="live-hero-banner">
                     <div class="live-hero-content">
                         <div class="live-hero-pill">
@@ -199,7 +146,7 @@
             <!-- ===================================================
                  ABA 3: SEMEIA — GERAR TRILHA COM IA
             =================================================== -->
-            <section class="prof-view-section" id="view-semeia" style="display: none;">
+            <section class="prof-view-section" id="view-semeia" hidden style="display: none;">
                 <div class="prof-title-row">
                     <div>
                         <h1 class="prof-page-title">SemeIA <span>Gerar Trilha</span></h1>

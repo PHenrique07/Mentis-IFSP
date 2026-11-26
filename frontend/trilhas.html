@@ -2,29 +2,31 @@
 <html lang="pt-BR">
 <head>
 <script src="/js/api-config.js"></script>
+    <script src="/js/tema.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#1a1a4a">
-<meta name="application-name" content="Sementis">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff9f9">
+<meta name="application-name" content="Mentis By Sementis">
 <link rel="manifest" href="pwa/manifest.webmanifest">
-<link rel="icon" href="/assets/icons/pwa-icon.svg" type="image/svg+xml">
-<title>Trilha de Aprendizado - Sementis</title>
+<link rel="icon" href="/assets/brand/mentis-icone.svg" type="image/svg+xml">
+<title>Trilha de Aprendizado - Mentis By Sementis</title>
+<link rel="stylesheet" href="/css/tema.css">
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap');
 
   :root {
-    --bg:           #27275e;
-    --bg-dark:      #1a1a4a;
-    --bg-light:     #3a3a7a;
-    --green:        #a9ff71;
-    --green-dark:   #7acc44;
-    --green-glow:   rgba(169, 255, 113, 0.4);
-    --node-locked:  #2d2d5a;
-    --node-border:  #3a3a6a;
-    --path-done:    #a9ff71;
-    --path-locked:  #3d3d72;
-    --text-muted:   #7878b0;
-    --text-light:   #a0a0c8;
+    --bg:           var(--mentis-superficie);
+    --bg-dark:      var(--mentis-fundo);
+    --bg-light:     var(--mentis-superficie-elevada);
+    --green:        var(--color-accent);
+    --green-dark:   var(--color-accent-dark);
+    --green-glow:   color-mix(in srgb, var(--color-accent) 32%, transparent);
+    --node-locked:  var(--mentis-superficie-elevada);
+    --node-border:  var(--mentis-borda);
+    --path-done:    var(--color-accent);
+    --path-locked:  var(--mentis-borda);
+    --text-muted:   var(--mentis-texto-secundario);
+    --text-light:   var(--mentis-texto-secundario);
     --shadow-base:  rgba(0, 0, 0, 0.2);
     --shadow-strong: rgba(0, 0, 0, 0.4);
   }
@@ -56,7 +58,7 @@
     left: -50%;
     width: 200%;
     height: 200%;
-    background: radial-gradient(circle at 30% 20%, rgba(169, 255, 113, 0.08) 0%, transparent 50%),
+    background: radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 50%),
                 radial-gradient(circle at 70% 80%, rgba(169, 255, 113, 0.05) 0%, transparent 50%);
     pointer-events: none;
     z-index: 0;
@@ -69,7 +71,7 @@
     bottom: -160px;
     width: clamp(640px, 95vw, 1200px);
     aspect-ratio: 1 / 1;
-    background: url('assets/brand/logo_sementis_background_5__opacidade.png') no-repeat center / contain;
+    background: none;
     opacity: 0.22;
     transform: rotate(-24deg);
     pointer-events: none;
@@ -132,7 +134,7 @@
   }
 
   .nav-item:hover:not(.active) {
-    color: #fff;
+    color: var(--mentis-texto);
   }
 
   .back-btn {
@@ -146,8 +148,8 @@
     padding: 9px 13px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.18);
-    background: rgba(26, 26, 74, 0.82);
-    color: #fff;
+    background: var(--mentis-superficie);
+    color: var(--mentis-texto);
     text-decoration: none;
     font-size: 13px;
     font-weight: 700;
@@ -158,7 +160,7 @@
 
   .back-btn:hover {
     transform: translateY(-1px);
-    background: rgba(42, 42, 98, 0.9);
+    background: var(--mentis-superficie-elevada);
   }
 
   /* ── HEADER ─────────────────────────────── */
@@ -173,7 +175,7 @@
   .header h1 {
     font-size: 28px;
     font-weight: 800;
-    color: #fff;
+    color: var(--mentis-texto);
     letter-spacing: -0.02em;
     margin-bottom: 8px;
     text-shadow: 0 2px 12px var(--shadow-base);
@@ -267,7 +269,7 @@
   }
 
   .node.locked .node-inner {
-    background: linear-gradient(145deg, var(--node-locked) 0%, #22224a 100%);
+    background: linear-gradient(145deg, var(--node-locked) 0%, var(--mentis-superficie-elevada) 100%);
     box-shadow: 0 8px 0 #1a1a3e,
                 inset 0 2px 0 rgba(255, 255, 255, 0.05),
                 inset 0 -2px 4px rgba(0, 0, 0, 0.3);
@@ -461,7 +463,7 @@
   .bau-node.bloqueado {
     --bau-corpo: var(--node-locked);
     --bau-claro: var(--node-border);
-    --bau-reforco: #22224a;
+    --bau-reforco: var(--mentis-superficie-elevada);
     --bau-fecho: var(--text-muted);
     --bau-brilho: transparent;
   }
@@ -504,7 +506,7 @@
     padding: 4px 10px;
     border-radius: 9999px;
     background: var(--green);
-    color: var(--bg-dark);
+    color: var(--mentis-on-accent);
     font-size: 11px;
     font-weight: 800;
     white-space: nowrap;
@@ -711,7 +713,7 @@
     background: linear-gradient(145deg, var(--bg) 0%, var(--bg-dark) 100%);
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    color: #fff;
+    color: var(--mentis-texto);
     text-align: center;
     animation: bauModalEntrar 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   }
@@ -728,7 +730,7 @@
     border: none;
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.1);
-    color: #fff;
+    color: var(--mentis-texto);
     font-size: 24px;
     cursor: pointer;
     transition: background 0.2s ease;
@@ -816,7 +818,7 @@
     padding: 6px 14px;
     border-radius: 9999px;
     background: var(--bau-fecho);
-    color: var(--bg-dark);
+    color: var(--mentis-on-accent);
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.06em;
@@ -857,7 +859,7 @@
     border: none;
     border-radius: 16px;
     background: var(--green);
-    color: var(--bg-dark);
+    color: var(--mentis-on-accent);
     font-family: inherit;
     font-size: 16px;
     font-weight: 800;
@@ -1032,7 +1034,7 @@
 
   .conteudo-modal {
       position: relative;
-      background-color: var(--bg-dark); 
+      background-color: var(--bg-dark);
       border-radius: 20px;
       box-shadow: 0px 15px 50px rgba(0,0,0,0.6);
       width: 90vw;
@@ -1067,7 +1069,7 @@
   }
 
   .titulo-modal {
-      color: #fff;
+      color: var(--mentis-texto);
       font-size: 20px;
       font-weight: 800;
       margin-top: 2px;
@@ -1075,7 +1077,7 @@
 
   .btn-fechar-jogo {
       background-color: rgba(255, 255, 255, 0.1);
-      color: white;
+      color: var(--mentis-texto);
       border: none;
       border-radius: 50%;
       width: 40px;
@@ -1227,15 +1229,12 @@ async function carregarMapaDinamico() {
     backBtn.textContent = '← Voltar para Turma';
   }
   
-  // O TRADUTOR: Descobre qual ID precisa baseado no nome da URL caso não tenha ID explícito
-  let moduloId = '1'; 
-  if (nomeClicado) {
-      const nomeLimpo = nomeClicado.toLowerCase().trim();
-      if (nomeLimpo.includes('fundamento')) moduloId = '1';
-      if (nomeLimpo.includes('água') || nomeLimpo.includes('agua')) moduloId = '2';
-      if (nomeLimpo.includes('climática') || nomeLimpo.includes('climatica') || nomeLimpo.includes('mudança')) moduloId = '3';
-  }
-  
+  const moduloParam = urlParams.get('modulo_id');
+  const modulos = { 'frações': 1, 'porcentagem': 2, 'proporcionalidade': 3 };
+  const moduloId = /^\d+$/.test(moduloParam || '')
+    ? moduloParam
+    : modulos[nomeClicado?.toLowerCase().trim()] ?? 1;
+
   const token = localStorage.getItem('token');
 
   if (!token) {
@@ -1251,7 +1250,6 @@ async function carregarMapaDinamico() {
       ? `${API_BASE_URL}/api/trilhas/${encodeURIComponent(trilhaIdParam)}`
       : `${API_BASE_URL}/api/modulos/${moduloId}/trilhas`;
     console.log('📡 Carregando trilha:', url);
-    console.log('🔐 Token enviado:', token.substring(0, 20) + '...');
 
     const response = await fetch(url, {
       headers: { 'Authorization': 'Bearer ' + token }
@@ -1278,7 +1276,7 @@ async function carregarMapaDinamico() {
 
       const titleEl = document.getElementById('trilhaTitle');
       if (titleEl) titleEl.textContent = trilha.trilha_nome;
-      document.title = `${trilha.trilha_nome} - Sementis`;
+      document.title = `${trilha.trilha_nome} - Mentis By Sementis`;
 
       trilhaAtualId = trilha.trilha_id;
       bausTrilha = Array.isArray(trilha.baus) ? trilha.baus : [];

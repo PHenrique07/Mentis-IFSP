@@ -1,0 +1,97 @@
+/* Paleta do Mentis. Cada cor define o modo claro seguido pelo escuro. */
+:root {
+    color-scheme: light;
+    --mentis-fundo: light-dark(#fff9f9, #121013);
+    --mentis-superficie: light-dark(#ffffff, #1b181c);
+    --mentis-superficie-elevada: light-dark(#f9edf0, #282229);
+    --mentis-texto: light-dark(#27191d, #fff4f5);
+    --mentis-texto-secundario: light-dark(#675258, #cdbac0);
+    --mentis-borda: light-dark(#d6bcc3, #514048);
+    --color-accent: light-dark(#b11d39, #ff7087);
+    --color-accent-dark: light-dark(#91172f, #f2627b);
+    --color-accent-light: light-dark(#c82b48, #ffa8b5);
+    --mentis-on-accent: light-dark(#ffffff, #230d14);
+    --color-success: light-dark(#157653, #66d8a3);
+    --color-warning: light-dark(#925605, #f8c070);
+    --color-error: light-dark(#b11d39, #ff8497);
+}
+
+:root[data-tema="escuro"] {
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) {
+        color-scheme: dark;
+    }
+}
+
+:root {
+    --color-primary: var(--mentis-superficie);
+    --color-primary-dark: var(--mentis-fundo);
+    --color-primary-light: var(--mentis-superficie-elevada);
+    --color-white: var(--mentis-texto);
+    --color-gray-100: var(--mentis-texto);
+    --color-gray-200: var(--mentis-texto);
+    --color-gray-300: var(--mentis-texto-secundario);
+    --color-gray-400: var(--mentis-texto-secundario);
+    --color-gray-500: var(--mentis-texto-secundario);
+    --color-gray-600: var(--mentis-borda);
+    --color-gray-700: var(--mentis-borda);
+    --color-black: #100c10;
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.controle-tema {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font: 500 0.875rem/1.4 var(--font-family, system-ui, sans-serif);
+    color: var(--mentis-texto-secundario);
+}
+
+.controle-tema select {
+    min-height: 44px;
+    padding: 6px 10px;
+    border: 1px solid var(--mentis-borda);
+    border-radius: 8px;
+    background: var(--mentis-superficie);
+    color: var(--mentis-texto);
+    font: inherit;
+}
+
+.rodape-tema {
+    display: flex;
+    justify-content: center;
+    padding: 16px 16px calc(100px + env(safe-area-inset-bottom));
+    clear: both;
+    width: 100%;
+}
+
+@media (min-width: 1024px) {
+    .rodape-tema {
+        padding-bottom: 24px;
+    }
+}
+
+.marca-mentis {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+:root[data-tema="escuro"] .marca-mentis {
+    content: url("/assets/brand/mentis-escuro.svg");
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) .marca-mentis {
+        content: url("/assets/brand/mentis-escuro.svg");
+    }
+}

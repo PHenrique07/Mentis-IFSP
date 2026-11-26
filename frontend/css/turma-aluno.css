@@ -22,8 +22,8 @@
 
 body.turma-aluno-page {
   background: var(--bg-primary);
-  background-image: radial-gradient(circle at 15% 10%, rgba(169, 255, 113, 0.08) 0%, transparent 40%),
-                    radial-gradient(circle at 85% 80%, rgba(169, 255, 113, 0.05) 0%, transparent 40%),
+  background-image: radial-gradient(circle at 15% 10%, color-mix(in srgb, var(--color-accent) 8%, transparent) 0%, transparent 40%),
+                    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--color-accent) 5%, transparent) 0%, transparent 40%),
                     linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-dark) 100%);
   background-attachment: fixed;
   color: var(--text-primary);
@@ -68,9 +68,9 @@ body.turma-aluno-page {
 
 .turma-badge-pill {
   display: inline-block;
-  background: rgba(169, 255, 113, 0.15);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
   color: var(--green);
-  border: 1px solid rgba(169, 255, 113, 0.3);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
   padding: 4px 12px;
   border-radius: 999px;
   font-size: 12px;
@@ -118,9 +118,9 @@ body.turma-aluno-page {
 }
 
 .turma-select {
-  background: rgba(15, 15, 45, 0.85);
-  border: 1px solid rgba(169, 255, 113, 0.4);
-  color: #fff;
+  background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 40%, transparent);
+  color: var(--mentis-texto);
   padding: 10px 16px;
   border-radius: 12px;
   font-size: 14px;
@@ -138,9 +138,9 @@ body.turma-aluno-page {
 }
 
 .btn-entrar-turma {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   border: 1px solid var(--border-glass);
-  color: #fff;
+  color: var(--mentis-texto);
   padding: 10px 18px;
   border-radius: 12px;
   font-size: 13px;
@@ -154,7 +154,7 @@ body.turma-aluno-page {
 }
 
 .btn-entrar-turma:hover {
-  background: rgba(169, 255, 113, 0.15);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
   border-color: var(--green);
   color: var(--green);
   transform: translateY(-2px);
@@ -173,7 +173,7 @@ body.turma-aluno-page {
 .loading-spinner {
   width: 44px;
   height: 44px;
-  border: 4px solid rgba(255, 255, 255, 0.1);
+  border: 4px solid color-mix(in srgb, var(--mentis-texto) 10%, transparent);
   border-top-color: var(--green);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -204,15 +204,15 @@ body.turma-aluno-page {
   width: 80px;
   height: 80px;
   border-radius: 22px;
-  background: rgba(169, 255, 113, 0.08);
-  border: 1px solid rgba(169, 255, 113, 0.25);
-  box-shadow: 0 0 20px rgba(169, 255, 113, 0.1);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 25%, transparent);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--color-accent) 10%, transparent);
 }
 
 .sem-turma-card h2 {
   font-size: 22px;
   margin-bottom: 10px;
-  color: #fff;
+  color: var(--mentis-texto);
 }
 
 .sem-turma-card p {
@@ -233,11 +233,11 @@ body.turma-aluno-page {
 
 .input-codigo-group input {
   flex: 1;
-  background: rgba(10, 10, 30, 0.7);
+  background: color-mix(in srgb, var(--mentis-superficie) 70%, transparent);
   border: 1px solid var(--border-glass);
   border-radius: 12px;
   padding: 12px 16px;
-  color: #fff;
+  color: var(--mentis-texto);
   font-size: 15px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -267,7 +267,7 @@ body.turma-aluno-page {
 }
 
 .btn-confirmar-codigo:hover {
-  background: #baff8a;
+  background: var(--color-accent);
   transform: translateY(-2px);
   box-shadow: 0 4px 16px var(--green-glow);
 }
@@ -320,8 +320,8 @@ body.turma-aluno-page {
   width: 56px;
   height: 56px;
   border-radius: 16px;
-  background: rgba(169, 255, 113, 0.15);
-  border: 1px solid rgba(169, 255, 113, 0.3);
+  background: color-mix(in srgb, var(--color-accent) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -333,7 +333,7 @@ body.turma-aluno-page {
   font-size: 22px;
   font-weight: 800;
   margin: 0 0 4px 0;
-  color: #fff;
+  color: var(--mentis-texto);
 }
 
 .summary-info .professor-nome {
@@ -353,7 +353,7 @@ body.turma-aluno-page {
 }
 
 .metric-pill {
-  background: rgba(15, 15, 45, 0.6);
+  background: color-mix(in srgb, var(--mentis-superficie) 60%, transparent);
   border: 1px solid var(--border-glass);
   border-radius: 14px;
   padding: 10px 16px;
@@ -364,14 +364,14 @@ body.turma-aluno-page {
 }
 
 .metric-pill.highlight {
-  border-color: rgba(169, 255, 113, 0.4);
-  background: rgba(169, 255, 113, 0.08);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--color-accent) 8%, transparent);
 }
 
 .metric-num {
   font-size: 18px;
   font-weight: 800;
-  color: #fff;
+  color: var(--mentis-texto);
 }
 
 .metric-pill.highlight .metric-num {
@@ -415,7 +415,7 @@ body.turma-aluno-page {
   gap: 12px;
   margin-bottom: 20px;
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid color-mix(in srgb, var(--mentis-texto) 6%, transparent);
 }
 
 .panel-header-icon {
@@ -425,8 +425,8 @@ body.turma-aluno-page {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   flex-shrink: 0;
 }
 
@@ -434,7 +434,7 @@ body.turma-aluno-page {
   font-size: 18px;
   font-weight: 700;
   margin: 0;
-  color: #fff;
+  color: var(--mentis-texto);
 }
 
 .panel-subtitle {
@@ -451,8 +451,8 @@ body.turma-aluno-page {
 }
 
 .trilha-card {
-  background: rgba(15, 15, 45, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-superficie) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   border-radius: 16px;
   padding: 20px;
   display: flex;
@@ -465,7 +465,7 @@ body.turma-aluno-page {
 
 .trilha-card:hover {
   background: var(--bg-card-hover);
-  border-color: rgba(169, 255, 113, 0.4);
+  border-color: color-mix(in srgb, var(--color-accent) 40%, transparent);
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
 }
@@ -491,7 +491,7 @@ body.turma-aluno-page {
 .trilha-card-title {
   font-size: 17px;
   font-weight: 700;
-  color: #fff;
+  color: var(--mentis-texto);
   margin: 0 0 4px 0;
 }
 
@@ -499,7 +499,7 @@ body.turma-aluno-page {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  background: rgba(169, 255, 113, 0.12);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
   color: var(--green);
   padding: 4px 10px;
   border-radius: 8px;
@@ -541,7 +541,7 @@ body.turma-aluno-page {
 .btn-jogar-trilha:hover {
   transform: translateY(-1px);
   box-shadow: 0 4px 14px var(--green-glow);
-  background: linear-gradient(135deg, #c0ff95 0%, var(--green) 100%);
+  background: linear-gradient(135deg, var(--color-accent) 0%, var(--green) 100%);
 }
 
 .trilhas-vazio {
@@ -563,8 +563,8 @@ body.turma-aluno-page {
 
 /* ── RANKING DA SALA ─────────────────── */
 .ranking-card-box {
-  background: rgba(12, 12, 36, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: color-mix(in srgb, var(--mentis-superficie) 60%, transparent);
+  border: 1px solid color-mix(in srgb, var(--mentis-texto) 5%, transparent);
   border-radius: 16px;
   padding: 8px 12px;
 }
@@ -584,18 +584,18 @@ body.turma-aluno-page {
   justify-content: space-between;
   padding: 10px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--mentis-texto) 2%, transparent);
   border: 1px solid transparent;
   transition: all 0.2s ease;
 }
 
 .ranking-item-turma:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: color-mix(in srgb, var(--mentis-texto) 6%, transparent);
 }
 
 .ranking-item-turma.is-me {
-  background: rgba(169, 255, 113, 0.12);
-  border-color: rgba(169, 255, 113, 0.35);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
 .ranking-left {
@@ -615,7 +615,7 @@ body.turma-aluno-page {
   font-size: 12px;
   font-weight: 800;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   color: var(--text-sub);
 }
 
@@ -647,7 +647,7 @@ body.turma-aluno-page {
 .aluno-nome {
   font-size: 14px;
   font-weight: 600;
-  color: #fff;
+  color: var(--mentis-texto);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -691,7 +691,7 @@ body.turma-aluno-page {
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(8, 8, 25, 0.85);
+  background: color-mix(in srgb, var(--mentis-superficie) 85%, transparent);
   backdrop-filter: blur(8px);
   z-index: 9999;
   display: flex;
@@ -701,8 +701,8 @@ body.turma-aluno-page {
 }
 
 .modal-box {
-  background: #1e1e52;
-  border: 1px solid rgba(169, 255, 113, 0.3);
+  background: var(--mentis-superficie);
+  border: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
   box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5);
   border-radius: 20px;
   width: 100%;
@@ -715,9 +715,9 @@ body.turma-aluno-page {
   position: absolute;
   top: 18px;
   right: 18px;
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   border: none;
-  color: #fff;
+  color: var(--mentis-texto);
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -747,7 +747,7 @@ body.turma-aluno-page {
   font-size: 20px;
   font-weight: 800;
   margin: 4px 0 6px 0;
-  color: #fff;
+  color: var(--mentis-texto);
 }
 
 .modal-header p {
@@ -769,11 +769,11 @@ body.turma-aluno-page {
 
 .modal-form input {
   width: 100%;
-  background: rgba(10, 10, 30, 0.7);
+  background: color-mix(in srgb, var(--mentis-superficie) 70%, transparent);
   border: 1px solid var(--border-glass);
   border-radius: 12px;
   padding: 12px 16px;
-  color: #fff;
+  color: var(--mentis-texto);
   font-size: 16px;
   font-weight: 700;
   letter-spacing: 2px;
@@ -807,14 +807,14 @@ body.turma-aluno-page {
 }
 
 .btn-cancelar {
-  background: rgba(255, 255, 255, 0.08);
+  background: color-mix(in srgb, var(--mentis-texto) 8%, transparent);
   border: 1px solid var(--border-glass);
   color: var(--text-sub);
 }
 
 .btn-cancelar:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+  background: color-mix(in srgb, var(--mentis-texto) 12%, transparent);
+  color: var(--mentis-texto);
 }
 
 .btn-confirmar {
@@ -824,6 +824,6 @@ body.turma-aluno-page {
 }
 
 .btn-confirmar:hover {
-  background: #baff8a;
+  background: var(--color-accent);
   box-shadow: 0 4px 16px var(--green-glow);
 }

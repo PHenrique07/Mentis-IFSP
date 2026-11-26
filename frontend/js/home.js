@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initGameCards();
     initAchievements();
     animateProgressBars();
-    initModulesView();
+
     initStatItems();   
     initDailyGoal();   
     
@@ -82,7 +82,7 @@ function initTrailInteractions() {
             }
 
             if (moduleName) {
-                const target = `trilhas.html?module=${encodeURIComponent(trailTitle)}`;
+                const target = `trilhas.html?modulo_id=${encodeURIComponent(card.dataset.moduloId)}`;
                 window.location.href = target;
                 return;
             }

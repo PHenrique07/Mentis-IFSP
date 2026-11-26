@@ -11,7 +11,7 @@
 ## Processo
 
 1. Confira estilos inline e regras existentes antes de acrescentar um seletor; algumas telas, sobretudo `trilhas.html`, têm estilos na própria página.
-2. Reutilize as variáveis existentes de cor, tipografia, sombra, raio e transição. O arquivo global usa Poppins e a paleta roxa/verde; variações de tela já existentes devem ser respeitadas.
+2. Reutilize as variáveis existentes de cor, tipografia, sombra, raio e transição. O arquivo global usa Poppins e importa [tema.css](tema.css), fonte das cores do Mentis. Cada expressão `light-dark()` recebe primeiro a cor clara e depois a escura. Use os tokens semânticos nas novas telas.
 3. Restrinja regras específicas à página/componente. Mudanças em `styles.css` e `shared-navbar.css` afetam várias telas.
 4. Preserve classes de estado manipuladas pelo JS, foco, legibilidade e botões acessíveis em telas pequenas. Siga os breakpoints próximos em vez de criar uma nova convenção.
 
