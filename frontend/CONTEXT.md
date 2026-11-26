@@ -18,7 +18,7 @@
 1. Abra a página solicitada e leia seus `<script>`/`<link>` antes de editar. `trilhas.html`, `loja.html` e `painel-professor.html` também contêm implementação inline.
 2. Preserve IDs/classes usados por scripts, ordem de carga e caminhos relativos. A organização física é `frontend/`, mas as URLs continuam `/js/...`, `/css/...` e `/pagina.html`, sem adicionar `/frontend`.
 3. Para servir estaticamente a partir da raiz do repositório, use `python -m http.server 3000 --directory frontend`. No Live Server, use esta pasta como raiz pública; servir a raiz do repositório não resolve os caminhos absolutos existentes.
-4. No Flask, `backend.app.BASE_DIR` aponta para esta pasta. Na Vercel, `outputDirectory` publica `frontend/`; a API continua separada, conforme `js/api-config.js`.
+4. No Flask, `backend.app.BASE_DIR` aponta para esta pasta. No piloto, interface e API têm a mesma origem HTTPS. `js/api-config.js` também reconhece o servidor estático local da porta 3000.
 
 ## Saídas e invariantes
 

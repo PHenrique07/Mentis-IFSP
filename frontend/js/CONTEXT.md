@@ -22,7 +22,7 @@ Comece pela página e confira os scripts efetivamente carregados; nomes de arqui
 ## Processo
 
 1. Localize o evento de entrada, IDs/classes do DOM, estado local e rota usada. A maioria dos scripts é carregada como script clássico, sem bundler; siga o padrão da página.
-2. `api-config.js` define `API_BASE_URL` e deve preceder quem o utiliza. Ele distingue `localhost`/`127.0.0.1` de outros hosts; não espalhe URLs fixas em novos `fetch`.
+2. `api-config.js` define `API_BASE_URL` e deve preceder quem o utiliza. A implantação usa a mesma origem. A porta 3000 em localhost ou 127.0.0.1 indica a interface estática de desenvolvimento; mantenha a URL da API centralizada.
 3. Confira método, payload e retorno diretamente em `backend/app.py`, apoiado por [Fluxos do back-end](../../docs/referencias/fluxos-backend.md). Algumas telas e a Wiki têm referências antigas: não invente uma rota para satisfazer um nome no front-end.
 4. Preserve `localStorage` com chaves `token` e `user` nos fluxos que as utilizam. Rotas protegidas recebem `Authorization: Bearer <token>`; siga o uso de `credentials` da integração existente.
 5. Diferencie falha HTTP de falha de rede. Nos fluxos autenticados, preserve o tratamento de `401` e a volta ao login. Ao alterar uma tela, confira também carregamento, estado vazio e erro.

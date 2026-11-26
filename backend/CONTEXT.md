@@ -25,7 +25,7 @@ Este contrato orienta API, persistência e serviços do pacote `backend`. As reg
 3. As funções de negócio normalmente recebem `Session`. Verifique quem faz `commit`, `refresh` e `rollback` antes de compor operações; algumas funções confirmam a transação internamente.
 4. Antes de mudar um modelo, registre campos, defaults, vínculos e impacto nos dados existentes. `criar_tabelas()` chama `migrar_colunas_ausentes()` e `create_all`; isso não constitui um sistema completo de migrações. Consulte a referência de back-end para seus limites.
 
-Os imports internos são relativos ao pacote; consumidores externos usam `backend.models`, `backend.crud` etc. `caminhos.py` mantém `sementis.db` e `.env` na raiz e fornece os caminhos de `frontend/` e `dados/questoes.json`. Não derive o banco da nova pasta de `crud.py`.
+Os imports internos são relativos ao pacote; consumidores externos usam `backend.models`, `backend.crud` etc. `caminhos.py` mantém `mentis.db` e `.env` na raiz e fornece os caminhos de `frontend/` e `dados/questoes.json`. Não derive o banco da nova pasta de `crud.py`.
 
 **Saídas:** contrato preservado ou consumidores atualizados, alterações restritas aos módulos necessários e resultado dos testes pertinentes.
 
@@ -36,6 +36,13 @@ Os imports internos são relativos ao pacote; consumidores externos usam `backen
 `GET /api/modulos/progresso` inclui `em_destaque` em cada módulo: indica o módulo da conclusão mais recente do usuário autenticado (data e ID como desempate). Sem histórico, destaca o primeiro módulo com atividades, na ordem do currículo. É uma seleção de apresentação, sem alterar XP, desbloqueios ou esquema do banco.
 
 Leia [dados/CONTEXT.md](dados/CONTEXT.md) para hierarquia, contratos de questão e efeitos do povoamento. Os comandos `python seeds.py` e `python seeds.py --atualizar-conteudo` continuam na raiz, com implementação em `backend/seeds.py`.
+
+## Piloto de matemática
+
+- API e importação compartilham `backend.crud.engine`. Sem `DATABASE_URL`, use SQLite local. Em PostgreSQL, `python seeds.py` inicializa o esquema SQLModel e o serviço web usa uma credencial sem DDL.
+- A criação de turma pelo painel vincula as trilhas públicas que já foram importadas. Atividades novas numa trilha vinculada aparecem para a turma.
+- A geração de trilhas na aplicação está desativada no piloto. A autoria de prática usa o importador e o [contrato de currículo](dados/CONTEXT.md).
+- O diagnóstico tem etapas, pontuação e exportação próprias. Consulte [o contrato](../docs/diagnostico-mentis.md) e [o roteiro do piloto](../docs/piloto-proeja.md).
 
 ## Geração de trilhas com IA
 

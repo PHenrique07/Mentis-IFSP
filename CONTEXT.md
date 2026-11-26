@@ -11,23 +11,22 @@ A raiz contém entradas de execução, configuração, documentação e os diret
 | [backend/CONTEXT.md](backend/CONTEXT.md) | API, persistência, regras, geração de trilhas e Arena |
 | [frontend/CONTEXT.md](frontend/CONTEXT.md) | Páginas e arquivos públicos |
 | [tests/CONTEXT.md](tests/CONTEXT.md) | Testes automatizados e scripts manuais |
-| [vercel.json](vercel.json) | Publicação estática de `frontend/` com as URLs existentes |
 | [pytest.ini](pytest.ini) | Descoberta de testes automatizados e caminho de imports |
-| `sementis.db`, `.env` | Dados e configuração locais, ignorados pelo Git e preservados na raiz |
+| `mentis.db`, `.env` | Banco e configuração locais, ignorados pelo Git |
 
 ## Processo
 
-Execute a API pela raiz com `python app.py` ou `flask run`. Para servir somente a interface em outro terminal, use `python -m http.server 3000 --directory frontend`. O Flask também serve a interface na porta 5000.
+Execute `python -m backend.config` uma vez para gerar os segredos locais e `python seeds.py` para preparar o currículo. Execute a API pela raiz com `python app.py` ou `flask run`. Para servir somente a interface em outro terminal, use `python -m http.server 3000 --directory frontend`. O Flask também serve a interface na porta 5000.
 
 Os módulos internos são importados como `backend.models`, `backend.crud` etc.; imports entre módulos do pacote são relativos. Não copie a implementação para os lançadores da raiz.
 
 ## Invariantes
 
 - `backend/caminhos.py` resolve caminhos a partir de `__file__`, sem depender do diretório atual.
-- O banco continua em `sementis.db` na raiz; não foi movido nem recriado pela reorganização.
+- O banco local do Mentis fica em `mentis.db`. `DATABASE_URL` permite usar PostgreSQL com certificado verificado. API e importador usam o mesmo engine.
 - O carregamento de `.env` continua na raiz. O currículo está em `backend/dados/questoes.json`.
 - `/home.html`, `/js/*`, `/css/*`, `/assets/*`, `/pwa/*`, `/FlapFish/*` e `/sw.js` mantêm os caminhos públicos. `frontend/` é o diretório físico, não um prefixo das URLs.
-- Em PythonAnywhere, `from app import app as application` continua válido com a raiz no caminho de imports. Em Vercel, a configuração versionada pressupõe Root Directory na raiz do repositório.
+- Em implantação, use uma origem HTTPS para o Flask e a interface, com entrada WSGI `app:app`. Siga o [roteiro do piloto](docs/piloto-proeja.md).
 
 ## Saídas e validação
 

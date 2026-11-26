@@ -34,11 +34,11 @@ O CI e a execução local usam a mesma suíte, selecionada por `pytest.ini`:
 python -m pytest --tb=short -v
 ```
 
-`tests/conftest.py` substitui o engine antes de importar a API nos testes HTTP; inventário também usa esse banco em memória. A suíte automatizada não requer sementes nem um `sementis.db` populado.
+`tests/conftest.py` substitui o engine antes de importar a API nos testes HTTP; inventário também usa esse banco em memória. A suíte automatizada não requer sementes nem um `mentis.db` populado.
 
 O fluxo manual Live é executado por `python -m tests.manuais.teste_live`, com `SEMEIA_ADAPTADOR=mock` quando não for necessária IA externa. Use ambiente de desenvolvimento apropriado: importar a API fora das fixtures inicializa o banco real. `tests/manuais` fica fora da descoberta configurada, mas passar um script explicitamente ao pytest pode coletar funções com prefixo `test`, inclusive `testar_...`.
 
-Não rode sementes nem apague `sementis.db` como preparação genérica de teste. Ao precisar exercitar banco existente/migração, prepare um banco de teste representativo separado e confira preservação dos dados.
+Não rode sementes nem apague `mentis.db` como preparação genérica de teste. Ao precisar exercitar banco existente/migração, prepare um banco de teste representativo separado e confira preservação dos dados.
 
 ## HTTP, permissões e IA
 
@@ -53,7 +53,7 @@ python app.py
 
 No fluxo de IA, confira o `202`/polling, estados do job, persistência e cota em sucesso e falha. Os testes existentes listados acima não cobrem integralmente essas rotas.
 
-O CORS de `backend/app.py` contém uma lista explícita de origens. Em teste com front-end separado, use uma origem local permitida, como `http://localhost:3000`; não presuma que a porta padrão do Live Server esteja na lista. Para servir estaticamente em outro terminal, a partir da raiz:
+Com SQLite local e a interface servida separadamente, use `http://localhost:3000` ou `http://127.0.0.1:3000`; não presuma que a porta padrão do Live Server esteja na lista. Para servir estaticamente em outro terminal, a partir da raiz:
 
 ```powershell
 python -m http.server 3000 --directory frontend

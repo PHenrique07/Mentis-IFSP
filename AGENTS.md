@@ -1,13 +1,13 @@
-# Sementis — mapa para agentes
+# Mentis By Sementis — mapa para agentes
 
-O Sementis é uma aplicação acadêmica gamificada de ensino de sustentabilidade. Usa Python/Flask, SQLite via SQLModel/SQLAlchemy, JWT/PyJWT, Argon2 e HTML/CSS/JavaScript Vanilla. Phaser já integra o minigame FlapFish.
+O Mentis adapta o Sementis para nivelamento em matemática no PROEJA. Usa Flask, SQLModel/SQLAlchemy, JWT/PyJWT, Argon2 e HTML/CSS/JavaScript Vanilla. O ambiente local usa SQLite e a implantação usa PostgreSQL.
 
 Este arquivo é o mapa global. Os contratos de cada área ficam nos `CONTEXT.md`, seguindo a [metodologia de contexto adotada](docs/metodologia-contexto.md).
 
 ## Regras globais
 
 1. **Mimetismo de código:** siga estritamente os padrões, formatação e arquitetura existentes. Não introduza bibliotecas, frameworks ou padrões de design que não existam no repositório.
-2. **Dados:** declare o esquema nas classes de `backend/models.py` e use essas classes no acesso ao SQLite via SQLModel/SQLAlchemy. Não crie scripts SQL paralelos nem use MySQL.
+2. **Dados:** declare o esquema nas classes de `backend/models.py` e use essas classes no acesso ao SQLite e PostgreSQL via SQLModel/SQLAlchemy. Não crie scripts SQL paralelos nem use MySQL.
 3. **Responsabilidades:** o back-end calcula regras de negócio, como XP, nível, saldo e ofensiva; a interface exibe o payload e envia ações.
 4. **Idioma:** escreva nomes, funções e comentários prioritariamente em português, respeitando contratos existentes.
 5. **Entrega:** respostas curtas e objetivas, com o que mudou, validação realizada e limitações relevantes.
