@@ -1,15 +1,4 @@
-/* Transições entre documentos da mesma origem; links continuam nativos. */
-@view-transition {
-  navigation: auto;
-}
 html { background-color: var(--mentis-superficie); }
-.bottom-nav { view-transition-name: menu-principal; }
-::view-transition-group(*) { animation-duration: 180ms; }
-::view-transition-old(menu-principal) { animation: none; opacity: 0; }
-::view-transition-new(menu-principal) { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-}
 
 /* Navbar compartilhada (fonte: trilhas) */
 #shared-navbar-root {
