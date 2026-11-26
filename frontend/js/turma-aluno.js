@@ -311,7 +311,7 @@ document.addEventListener('DOMContentLoaded', () => {
             containerTrilhas.innerHTML = `
                 <div class="trilhas-vazio">
                     <div class="vazio-icon">
-                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#a9ff71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"></path><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path></svg>
                     </div>
                     <p><strong>Nenhuma trilha foi liberada para esta turma ainda.</strong></p>
                     <p style="font-size: 13px; margin-top: 4px;">As trilhas vinculadas à turma aparecerão aqui.</p>
