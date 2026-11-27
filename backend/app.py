@@ -256,7 +256,7 @@ def login():
     if not senha_valida:
         return jsonify({"erro": "Senha incorreta"}), 401
     if dados.get("perfil") == "professor" and usuario.tipo_usuario != "professor":
-        return jsonify({"erro": "Esta conta é de aluno. Use a aba Aluno para entrar."}), 403
+        return jsonify({"erro": "Esta conta é de aluno. Volte ao acesso de aluno para entrar."}), 403
     return resposta_login(usuario, timedelta(days=7))
 
 

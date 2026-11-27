@@ -168,8 +168,7 @@
 
 /* ===== Auth Tabs ===== */
 .auth-tabs {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
     background: color-mix(in srgb, var(--mentis-texto) 5%, transparent);
     border-radius: var(--radius-full);
     padding: 4px;
@@ -177,7 +176,8 @@
 }
 
 .auth-tab {
-    padding: 12px 4px;
+    flex: 1;
+    padding: 12px 16px;
     font-size: 14px;
     font-weight: 600;
     color: color-mix(in srgb, var(--mentis-texto) 60%, transparent);
@@ -242,7 +242,7 @@
 }
 
 .input-wrapper input::placeholder {
-    color: color-mix(in srgb, var(--mentis-texto) 40%, transparent);
+    color: var(--mentis-texto-secundario);
 }
 
 .input-wrapper input:focus {
@@ -407,7 +407,7 @@
 .divider span {
     padding: 0 16px;
     font-size: 13px;
-    color: color-mix(in srgb, var(--mentis-texto) 50%, transparent);
+    color: var(--mentis-texto-secundario);
 }
 
 /* ===== Social Login ===== */
@@ -512,27 +512,19 @@
     }
 }
 
-.login-visitante {
-    margin-top: 20px;
-    border-top: 1px solid var(--mentis-borda);
-    padding-top: 20px;
+.login-perfil {
+    justify-content: flex-end;
 }
 
-.login-visitante p {
+#entrar-visitante {
+    min-height: 44px;
+}
+
+#visitante-status {
     margin-top: 6px;
     color: var(--color-error);
 }
 
-.login-visitante p:empty {
+#visitante-status:empty {
     display: none;
-}
-
-.btn-visitante {
-    background: var(--mentis-superficie);
-    color: var(--color-accent);
-    border: 1px solid var(--mentis-borda);
-}
-
-.btn-visitante:hover {
-    background: var(--mentis-superficie-elevada);
 }

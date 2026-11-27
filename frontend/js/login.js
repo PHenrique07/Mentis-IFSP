@@ -5,51 +5,42 @@ document.addEventListener('DOMContentLoaded', () => {
     initPasswordToggle();
     initPasswordStrength();
     //initFormValidation(); Pedro: ta comentado pois ja temos a api funcionando, e a validação é feita no backend, mas pode ser descomentado para testes locais
-    checkHashForRegister();
 });
 
 // ===== Auth Tabs =====
 function initAuthTabs() {
-    const tabs = document.querySelectorAll('.auth-tab');
-    const forms = document.querySelectorAll('.auth-form');
+    const abas = document.querySelectorAll('.auth-tab');
+    const login = document.getElementById('loginForm');
+    const cadastro = document.getElementById('registerForm');
+    const alternarPerfil = document.getElementById('login-perfil');
+    const visitante = document.getElementById('acesso-visitante');
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const targetTab = tab.dataset.tab;
+    function mostrarTela() {
+        const comoProfessor = window.location.hash === '#professor';
+        const cadastrando = window.location.hash === '#register';
 
-            // Update tabs
-            tabs.forEach(t => t.classList.remove('active'));
-            tab.classList.add('active');
+        abas.forEach(aba => {
+            const ativa = (aba.dataset.tab === 'register') === cadastrando;
+            aba.classList.toggle('active', ativa);
+            aba.setAttribute('aria-pressed', ativa);
+        });
 
-            const comoProfessor = targetTab === 'professor';
-            const formulario = comoProfessor ? 'login' : targetTab;
-            const loginForm = document.getElementById('loginForm');
-            loginForm.dataset.perfil = comoProfessor ? 'professor' : '';
-            document.getElementById('login-submit').textContent = comoProfessor ? 'Entrar como professor' : 'Entrar';
-            const visitante = document.getElementById('acesso-visitante');
-            visitante.hidden = targetTab !== 'login' || visitante.dataset.disponivel !== 'true';
+        login.classList.toggle('active', !cadastrando);
+        cadastro.classList.toggle('active', cadastrando);
+        login.dataset.perfil = comoProfessor ? 'professor' : '';
+        document.getElementById('login-submit').textContent = comoProfessor ? 'Entrar como professor' : 'Entrar';
+        alternarPerfil.href = comoProfessor ? 'login.html#entrar' : 'login.html#professor';
+        alternarPerfil.textContent = comoProfessor ? 'Voltar ao acesso de aluno' : 'Sou professor';
+        visitante.hidden = comoProfessor || cadastrando || visitante.dataset.disponivel !== 'true';
+    }
 
-            // Update forms
-            forms.forEach(form => {
-                form.classList.remove('active');
-                if (form.id === `${formulario}Form`) {
-                    form.classList.add('active');
-                }
-            });
+    abas.forEach(aba => {
+        aba.addEventListener('click', () => {
+            window.location.hash = aba.dataset.tab === 'register' ? '#register' : '#entrar';
         });
     });
-}
-
-// ===== Check URL Hash for Register =====
-function checkHashForRegister() {
-    if (window.location.hash === '#register') {
-        const registerTab = document.querySelector('[data-tab="register"]');
-        if (registerTab) {
-            registerTab.click();
-        }
-    } else if (window.location.hash === '#professor') {
-        document.querySelector('[data-tab="professor"]')?.click();
-    }
+    window.addEventListener('hashchange', mostrarTela);
+    mostrarTela();
 }
 
 // ===== Password Toggle =====

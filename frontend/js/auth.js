@@ -37,7 +37,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const resposta = await fetch(urlVisitante, { cache: 'no-store' });
             if (!resposta.ok || !(await resposta.json()).disponivel) return;
             visitante.dataset.disponivel = 'true';
-            visitante.hidden = !document.querySelector('[data-tab="login"].active');
+            visitante.hidden = !loginForm.classList.contains('active') || loginForm.dataset.perfil === 'professor';
         } catch {
             // A entrada com e-mail continua disponível.
         }
