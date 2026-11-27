@@ -21,68 +21,155 @@
             <a class="nav__logo" href="/">
                 <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="nav__logo-img marca-mentis" width="224" height="60">
             </a>
+            <button type="button" class="nav__toggle" id="navToggle" aria-label="Menu de navegação" aria-controls="navMenu" aria-expanded="false">
+                <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+            </button>
+            <ul class="nav__menu" id="navMenu">
+                <li><a href="#inicio" class="nav__link">Início</a></li>
+                <li><a href="#sobre" class="nav__link">Sobre</a></li>
+                <li><a href="#recursos" class="nav__link">Recursos</a></li>
+                <li><a href="#sementis" class="nav__link">Sementis</a></li>
+            </ul>
             <div class="nav__actions" id="auth-actions">
                 <a href="login.html" class="btn btn--outline">Entrar</a>
+                <a href="login.html#register" class="btn btn--primary nav__cadastro">Cadastrar</a>
             </div>
         </nav>
     </header>
 
     <main>
-        <section class="hero" aria-labelledby="hero-titulo">
+        <section class="hero" id="inicio" aria-labelledby="hero-titulo">
             <div class="hero__container container">
                 <div class="hero__content">
                     <p class="mentis-curso">Piloto PROEJA em fase de testes</p>
                     <h1 class="hero__title" id="hero-titulo">Matemática para o <span class="highlight">dia a dia.</span></h1>
-                    <p class="hero__description">O Mentis é um projeto de nivelamento em matemática para quem está ingressando em cursos técnicos pelo PROEJA. Pratique frações, porcentagem e proporcionalidade no seu ritmo.</p>
+                    <p class="hero__description">Reforce sua base para o curso técnico. Pratique frações, porcentagem e proporcionalidade em trilhas curtas e acompanhe seu progresso.</p>
                     <div class="hero__buttons">
                         <a href="login.html#register" class="btn btn--primary btn--large">Criar conta de estudante</a>
                         <a href="login.html#professor" class="btn btn--ghost btn--large">Acesso docente</a>
                     </div>
                 </div>
-                <figure class="hero__foto">
-                    <img src="/assets/presentation/1.jpeg" width="1600" height="1200" alt="Seis integrantes da equipe Sementis reunidos em frente à projeção de uma apresentação.">
-                    <figcaption>Equipe Sementis · IFSP Pirituba</figcaption>
-                </figure>
+                <div class="hero__image">
+                    <div class="hero__phone hero__phone--questao" aria-hidden="true">
+                        <p class="hero__phone-label">Questão</p>
+                        <p class="hero__phone-questao">25% de 80?</p>
+                        <div class="hero__phone-alternativas">
+                            <span>15</span><span>20</span><span>25</span><span>32</span>
+                        </div>
+                    </div>
+                    <div class="hero__phone hero__phone--trilhas">
+                        <img src="/assets/brand/mentis.svg" alt="" class="hero__phone-logo marca-mentis" width="224" height="60">
+                        <p class="hero__phone-title">Trilhas de matemática</p>
+                        <ul class="hero__phone-topics">
+                            <li><span aria-hidden="true">¾</span> Frações</li>
+                            <li><span aria-hidden="true">%</span> Porcentagem</li>
+                            <li><span aria-hidden="true">1 : 2</span> Proporcionalidade</li>
+                        </ul>
+                    </div>
+                    <div class="hero__floating" aria-hidden="true">
+                        <img src="/assets/icons/menu_rodape_tarefa.png" alt="" class="hero__float hero__float--trilhas" width="48" height="48">
+                        <img src="/assets/icons/menu_rodape_alvo.png" alt="" class="hero__float hero__float--alvo" width="48" height="48">
+                    </div>
+                </div>
             </div>
+            <div class="hero__wave" aria-hidden="true"></div>
         </section>
 
         <section class="about" id="sobre" aria-labelledby="sobre-titulo">
             <div class="container">
-                <div class="about__header">
-                    <h2 id="sobre-titulo">Como funciona o piloto</h2>
-                    <p>O diagnóstico orienta o professor sobre os temas que precisam de mais atenção. O retorno de estudantes e professores ajuda a melhorar as atividades.</p>
+                <div class="section__header">
+                    <h2 class="section__title" id="sobre-titulo">O que é o <span class="highlight">Mentis?</span></h2>
                 </div>
-                <ol class="mentis-etapas">
-                    <li>
-                        <h3>Entre na turma</h3>
-                        <p>Use o código enviado pelo professor e responda ao diagnóstico inicial.</p>
-                    </li>
-                    <li>
-                        <h3>Pratique em trilhas</h3>
-                        <p>Resolva questões por tema e acompanhe seu progresso.</p>
-                    </li>
-                    <li>
-                        <h3>Acompanhe sua evolução</h3>
-                        <p>Faça o diagnóstico final e conte como foi a experiência.</p>
-                    </li>
-                </ol>
+                <div class="about__content">
+                    <div class="about__text">
+                        <p>O Mentis é um projeto do IFSP Pirituba para o nivelamento em matemática de quem está ingressando em cursos técnicos pelo PROEJA. Ele nasceu a partir do Sementis, desenvolvido por estudantes de Análise e Desenvolvimento de Sistemas.</p>
+                        <p>Durante o piloto, o diagnóstico ajuda o professor a identificar onde a turma precisa de mais apoio. A equipe usa os resultados e o retorno de estudantes e professores para melhorar as atividades.</p>
+                        <ul class="about__list">
+                            <li><img src="/assets/icons/turma_icon.png" alt="" width="28" height="28"> Entre na turma com o código enviado pelo professor.</li>
+                            <li><img src="/assets/icons/menu_rodape_tarefa.png" alt="" width="28" height="28"> Resolva problemas em trilhas de prática por tema.</li>
+                            <li><img src="/assets/icons/menu_rodape_alvo.png" alt="" width="28" height="28"> Faça o diagnóstico no início e no fim do piloto.</li>
+                        </ul>
+                    </div>
+                    <figure class="about__equipe">
+                        <div class="about__photos">
+                            <img src="/assets/presentation/3.jpeg" alt="Apresentação sobre os desafios de aprendizagem que motivaram o Sementis." class="about__photo" width="1195" height="822" loading="lazy">
+                            <img src="/assets/presentation/2.jpeg" alt="Apresentação do projeto Sementis em sala de aula." class="about__photo" width="1195" height="822" loading="lazy">
+                            <img src="/assets/presentation/1.jpeg" alt="Seis integrantes da equipe Sementis reunidos em frente à projeção de uma apresentação." class="about__photo about__photo--equipe" width="1600" height="1200" loading="lazy">
+                        </div>
+                        <figcaption>Equipe Sementis · IFSP Pirituba</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
-        <section class="sementis-chamada container" aria-labelledby="sementis-titulo">
-            <div class="sementis-chamada__conteudo">
-                <p class="mentis-curso">O projeto que deu origem ao Mentis</p>
-                <h2 id="sementis-titulo">Conheça o Sementis</h2>
-                <p>Explore questões de sustentabilidade em trilhas e atividades interativas.</p>
+        <section class="features" id="recursos" aria-labelledby="recursos-titulo">
+            <div class="container">
+                <div class="section__header">
+                    <h2 class="section__title" id="recursos-titulo">Recursos do <span class="highlight">piloto</span></h2>
+                </div>
+                <div class="features__grid">
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/turma_icon.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Turmas por convite</h3>
+                        <p class="feature-card__description">O professor cria a turma e compartilha um código de acesso.</p>
+                    </article>
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/menu_rodape_tarefa.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Trilhas de prática</h3>
+                        <p class="feature-card__description">Exercícios de frações, porcentagem e proporcionalidade com explicações.</p>
+                    </article>
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/menu_rodape_alvo.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Diagnóstico inicial e final</h3>
+                        <p class="feature-card__description">Duas avaliações curtas acompanham a evolução ao longo do piloto.</p>
+                    </article>
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/icone_experiencia_prata.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Progresso nas atividades</h3>
+                        <p class="feature-card__description">Veja o que você já concluiu e onde retomar a prática.</p>
+                    </article>
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/menu_rodape_usuario.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Dificuldades por tema</h3>
+                        <p class="feature-card__description">O professor acompanha acertos, erros e prioridades de cada estudante.</p>
+                    </article>
+                    <article class="feature-card" data-estatico>
+                        <div class="feature-card__icon"><img src="/assets/icons/menu_rodape_trofeu_liga.png" alt="" width="32" height="32"></div>
+                        <h3 class="feature-card__title">Resultados da turma</h3>
+                        <p class="feature-card__description">O painel docente reúne a participação e os resultados dos diagnósticos.</p>
+                    </article>
+                </div>
             </div>
-            <a href="https://sementis.com.br" class="btn btn--outline btn--large">Testar o Sementis <span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section class="cta" id="sementis" aria-labelledby="sementis-titulo">
+            <div class="container cta__content">
+                <p class="mentis-curso">O projeto que deu origem ao Mentis</p>
+                <h2 class="cta__title" id="sementis-titulo">Conheça o Sementis</h2>
+                <p class="cta__description">Aprenda sobre sustentabilidade com trilhas e atividades interativas.</p>
+                <a href="https://sementis.com.br" class="btn btn--primary btn--large">Testar o Sementis <span aria-hidden="true">↗</span></a>
+            </div>
         </section>
     </main>
 
-    <footer class="landing-footer">
-        <div class="container landing-footer__conteudo">
-            <p>Mentis By Sementis</p>
-            <div data-controle-tema></div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <a href="/" class="footer__brand">
+                    <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="footer__logo marca-mentis" width="224" height="60">
+                </a>
+                <nav aria-label="Navegação no rodapé">
+                    <ul class="footer__links">
+                        <li><a href="#sobre">Sobre o piloto</a></li>
+                        <li><a href="#recursos">Recursos</a></li>
+                        <li><a href="login.html#professor">Acesso docente</a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p>Piloto de nivelamento em matemática · PROEJA</p>
+                <div data-controle-tema></div>
+            </div>
         </div>
     </footer>
 

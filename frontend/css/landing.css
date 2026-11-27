@@ -1,26 +1,34 @@
-/* Capa do piloto */
+/* Navegação por seções */
+html {
+    scroll-padding-top: 92px;
+}
+
 .header {
     position: sticky;
     top: 0;
     z-index: 10;
     padding: 12px 0;
     background: var(--mentis-fundo);
-    border-bottom: 1px solid var(--mentis-borda);
 }
 
 .header.scrolled {
     box-shadow: var(--shadow-sm);
 }
 
-.nav {
+.nav,
+.nav__menu,
+.nav__actions {
     display: flex;
     align-items: center;
+}
+
+.nav {
     justify-content: space-between;
-    gap: 12px;
+    gap: 16px;
 }
 
 .nav__logo {
-    flex: 0 1 166px;
+    flex: 0 1 172px;
     min-width: 96px;
 }
 
@@ -29,19 +37,64 @@
     height: auto;
 }
 
+.nav__menu {
+    gap: clamp(12px, 2.2vw, 32px);
+}
+
+.nav__link,
+.footer__links a {
+    color: var(--mentis-texto-secundario);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.nav__link:hover,
+.footer__links a:hover {
+    color: var(--color-accent);
+}
+
 .nav__actions {
+    gap: 12px;
     flex: 0 0 auto;
 }
 
-.hero {
-    padding: clamp(40px, 8vw, 120px) 0 clamp(40px, 6vw, 88px);
+.nav__toggle {
+    display: none;
+    flex: 0 0 44px;
+    place-content: center;
+    justify-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--mentis-borda);
+    border-radius: var(--radius-md);
+    background: var(--mentis-superficie);
 }
 
-.hero__container {
+.nav__toggle span {
+    width: 19px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--mentis-texto);
+}
+
+/* Apresentação e prévia das trilhas */
+.hero {
+    position: relative;
+    overflow: hidden;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     align-items: center;
-    gap: clamp(32px, 6vw, 96px);
+    min-height: min(740px, calc(100svh - 74px));
+    padding-block: clamp(44px, 7vw, 88px) clamp(72px, 9vw, 124px);
+    background: radial-gradient(ellipse at 76% 45%, color-mix(in srgb, var(--color-accent) 10%, var(--mentis-fundo)), var(--mentis-fundo) 70%);
+}
+
+.hero__container,
+.about__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(28px, 5vw, 72px);
 }
 
 .mentis-curso {
@@ -61,10 +114,10 @@
 }
 
 .hero__description {
-    max-width: 50ch;
+    max-width: 46ch;
     color: var(--mentis-texto-secundario);
-    font-size: 1.0625rem;
-    margin-bottom: 24px;
+    font-size: 1.125rem;
+    margin-bottom: 28px;
 }
 
 .hero__buttons {
@@ -73,113 +126,417 @@
     gap: 12px;
 }
 
-.hero__foto {
-    margin: 0;
-    overflow: hidden;
+.hero__image {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 0 22% 6px 11%;
+}
+
+.hero__phone {
+    position: relative;
+    min-height: 360px;
+    padding: 40px 14px 24px;
+    border: 7px solid var(--color-black);
+    border-radius: 32px;
+    outline: 1px solid var(--mentis-borda);
+    background: var(--mentis-superficie);
+    box-shadow: var(--shadow-xl);
+}
+
+.hero__phone::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 46px;
+    height: 6px;
+    border-radius: var(--radius-full);
+    background: var(--color-black);
+    transform: translateX(-50%);
+}
+
+.hero__phone--questao {
+    display: grid;
+    align-content: start;
+    justify-items: end;
+    position: absolute;
+    top: 10%;
+    right: 3%;
+    width: 49%;
+    min-height: 336px;
+    padding-inline: 14px;
+    background: var(--mentis-superficie-elevada);
+}
+
+.hero__phone--questao > * {
+    width: min(100%, 78px);
+}
+
+.hero__phone--trilhas {
+    z-index: 1;
+}
+
+.hero__phone-logo {
+    width: 145px;
+    height: auto;
+    margin-bottom: 24px;
+}
+
+.hero__phone-title {
+    margin-bottom: 10px;
+    font-size: clamp(0.8125rem, 1.2vw, 0.9375rem);
+    font-weight: 700;
+}
+
+.hero__phone-topics {
+    display: grid;
+    gap: 10px;
+}
+
+.hero__phone-topics li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px;
     border: 1px solid var(--mentis-borda);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-sm);
+    background: var(--mentis-fundo);
+    font-size: clamp(0.6875rem, 1.2vw, 0.875rem);
+    font-weight: 600;
+}
+
+.hero__phone-topics span {
+    display: grid;
+    flex: 0 0 28px;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 5px;
+    background: var(--mentis-superficie-elevada);
+    color: var(--color-accent);
+    white-space: nowrap;
+}
+
+.hero__phone-label {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.hero__phone-questao {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero__phone-alternativas {
+    display: grid;
+    gap: 8px;
+}
+
+.hero__phone-alternativas span {
+    display: block;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    background: var(--mentis-superficie);
+    color: var(--mentis-texto);
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.hero__float {
+    position: absolute;
+    z-index: 2;
+    width: clamp(26px, 4vw, 48px);
+    height: auto;
+    filter: drop-shadow(0 5px 8px #0003);
+    pointer-events: none;
+}
+
+.hero__float--trilhas {
+    top: -10px;
+    left: 3%;
+    transform: rotate(-12deg);
+}
+
+.hero__float--alvo {
+    bottom: 0;
+    right: 0;
+    transform: rotate(10deg);
+}
+
+.hero__wave {
+    position: absolute;
+    right: -6%;
+    bottom: -1px;
+    left: -6%;
+    height: clamp(24px, 5.2vw, 72px);
+    border-radius: 55% 43% 0 0 / 100% 100% 0 0;
+    background: var(--mentis-superficie);
+    pointer-events: none;
+}
+
+/* Projeto, equipe e recursos */
+.about,
+.features,
+.cta {
+    padding-block: clamp(44px, 7vw, 100px);
+}
+
+.about {
     background: var(--mentis-superficie);
 }
 
-.hero__foto img {
+.features {
+    background: var(--mentis-fundo);
+}
+
+.section__header {
+    margin-bottom: clamp(24px, 4vw, 56px);
+}
+
+.about__text p {
+    color: var(--mentis-texto-secundario);
+    margin-bottom: 18px;
+}
+
+.about__list {
+    display: grid;
+    gap: 14px;
+    margin-top: 26px;
+}
+
+.about__list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.about__list img {
+    flex: 0 0 28px;
+    object-fit: contain;
+}
+
+.about__equipe {
+    min-width: 0;
+    margin: 0;
+}
+
+.about__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.about__photo {
+    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border: 1px solid var(--mentis-borda);
+    border-radius: var(--radius-md);
 }
 
-.hero__foto figcaption {
-    padding: 12px 16px;
+.about__photo--equipe {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 8.5;
+    object-position: center 45%;
+}
+
+.about__equipe figcaption {
+    padding-top: 10px;
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--mentis-texto-secundario);
 }
 
-.about {
-    padding: clamp(36px, 6vw, 80px) 0;
-    color: var(--mentis-texto);
+.features__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 24px);
+}
+
+.feature-card {
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--mentis-borda);
+    border-radius: var(--radius-lg);
     background: var(--mentis-superficie);
-    border-block: 1px solid var(--mentis-borda);
 }
 
-.about__header {
-    max-width: 65ch;
-    margin-bottom: 28px;
+.feature-card__icon {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    background: var(--mentis-superficie-elevada);
 }
 
-.about h2,
-.sementis-chamada h2 {
-    font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+.feature-card__icon img {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.feature-card__title {
+    margin-bottom: 8px;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+}
+
+.feature-card__description,
+.cta__description {
+    color: var(--mentis-texto-secundario);
+}
+
+/* Chamada para o Sementis e navegação de rodapé */
+.cta {
+    background: var(--mentis-superficie-elevada);
+    text-align: center;
+}
+
+.cta__content {
+    max-width: 42rem;
+}
+
+.cta__title {
+    font-size: clamp(1.75rem, 4vw, 2.75rem);
     letter-spacing: -0.035em;
     line-height: 1.2;
     margin-bottom: 10px;
 }
 
-.about p,
-.sementis-chamada__conteudo > p:last-child {
-    color: var(--mentis-texto-secundario);
+.cta__description {
+    margin-bottom: 24px;
 }
 
-.mentis-etapas {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    list-style: none;
-}
-
-.mentis-etapas li {
-    padding: 20px;
-    background: var(--mentis-fundo);
-    border: 1px solid var(--mentis-borda);
-    border-radius: var(--radius-md);
-}
-
-.mentis-etapas h3 {
-    font-size: 1.0625rem;
-    line-height: 1.3;
-    margin-bottom: 6px;
-}
-
-.sementis-chamada {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-block: clamp(36px, 6vw, 80px);
-}
-
-.sementis-chamada > .btn {
-    flex: 0 0 auto;
-}
-
-.landing-footer {
-    border-top: 1px solid var(--mentis-borda);
+.footer {
     background: var(--mentis-superficie);
+    padding-block: 24px;
 }
 
-.landing-footer__conteudo {
+.footer__grid,
+.footer__bottom,
+.footer__links {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 12px;
-    padding-block: 20px;
+    gap: 18px;
+}
+
+.footer__grid,
+.footer__bottom {
+    justify-content: space-between;
+}
+
+.footer__logo {
+    width: 164px;
+    height: auto;
+}
+
+.footer__bottom {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid var(--mentis-borda);
     color: var(--mentis-texto-secundario);
     font-size: 0.875rem;
 }
 
-@media (max-width: 840px) {
-    .hero__container {
-        grid-template-columns: minmax(0, 1fr);
+@media (max-width: 900px) {
+    .nav__menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 24px;
+        left: 24px;
+        padding: 8px;
+        border: 1px solid var(--mentis-borda);
+        border-radius: var(--radius-md);
+        background: var(--mentis-superficie);
+        box-shadow: var(--shadow-lg);
     }
 
-    .hero__foto {
-        max-width: 580px;
+    .nav__menu.active {
+        display: grid;
+        gap: 0;
+    }
+
+    .nav__link {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 12px;
+    }
+
+    .nav__actions {
+        margin-left: auto;
+    }
+
+    .nav .user-profile-menu {
+        flex-direction: row;
+        width: auto;
+        gap: 8px;
+    }
+
+    .nav__cadastro {
+        display: none;
+    }
+
+    .nav__toggle {
+        display: grid;
+        order: 1;
+    }
+
+    .hero {
+        min-height: 0;
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 760px) {
+    .hero__container,
+    .about__content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero__image {
+        max-width: 416px;
+    }
+
+    .features__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .nav {
+        gap: 10px;
+    }
+
     .nav__logo {
-        flex-basis: 136px;
+        flex-basis: 132px;
+        min-width: 84px;
+    }
+
+    .nav .user-greeting {
+        display: none;
+    }
+
+    .nav .btn--nav-home {
+        padding-inline: 8px;
+        font-size: 0.75rem;
+    }
+
+    .nav .btn--nav-home svg {
+        display: none;
+    }
+
+    .nav .profile-icon-btn {
+        width: 28px;
+        height: 28px;
     }
 
     .hero__buttons {
@@ -187,18 +544,21 @@
         align-items: stretch;
     }
 
-    .mentis-etapas {
-        grid-template-columns: minmax(0, 1fr);
+    .hero__image {
+        max-width: 275px;
+        padding-inline: 12%;
     }
 
-    .sementis-chamada {
-        flex-direction: column;
-        align-items: start;
+    .hero__phone {
+        min-height: 290px;
+        padding-top: 28px;
     }
-}
 
-@media (max-width: 420px) {
-    .nav .user-greeting {
+    .hero__phone--questao {
         display: none;
+    }
+
+    .features__grid {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
