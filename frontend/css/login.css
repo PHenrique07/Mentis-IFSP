@@ -437,19 +437,48 @@
     border-color: color-mix(in srgb, var(--mentis-texto) 20%, transparent);
 }
 
-/* ===== User Type Selector ===== */
+/* ===== Perfil de cadastro ===== */
+.cadastro-perfil,
+.campos-cadastro {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+}
+
+.cadastro-perfil legend {
+    padding: 0;
+    margin-bottom: 8px;
+    color: var(--mentis-texto);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cadastro-professor p {
+    margin-bottom: 20px;
+    color: var(--mentis-texto-secundario);
+    font-size: 14px;
+}
 .user-type-selector {
     display: flex;
     gap: 12px;
 }
 
 .user-type-option {
+    position: relative;
     flex: 1;
     cursor: pointer;
 }
 
 .user-type-option input {
-    display: none;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.user-type-option input:focus-visible + .user-type-card {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
 .user-type-card {

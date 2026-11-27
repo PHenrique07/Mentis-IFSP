@@ -2,8 +2,23 @@ document.addEventListener('DOMContentLoaded', () => {
     const registerForm = document.getElementById('registerForm');
 
     if (registerForm) {
+        const perfis = registerForm.querySelectorAll('[name="userType"]');
+        const camposAluno = document.getElementById('cadastro-aluno');
+        const acessoProfessor = document.getElementById('cadastro-professor');
+
+        function atualizarPerfil() {
+            const professor = registerForm.querySelector('[name="userType"]:checked').value === 'professor';
+            camposAluno.hidden = professor;
+            camposAluno.disabled = professor;
+            acessoProfessor.hidden = !professor;
+        }
+
+        perfis.forEach(perfil => perfil.addEventListener('change', atualizarPerfil));
+        atualizarPerfil();
+
         registerForm.addEventListener('submit', async function (event) {
             event.preventDefault();
+            if (camposAluno.disabled) return;
 
             const nomeDigitado = document.getElementById("registerName").value;
             const emailDigitado = document.getElementById("registerEmail").value;
