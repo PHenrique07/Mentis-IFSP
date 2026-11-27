@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#fff9f9">
     <meta name="application-name" content="Mentis By Sementis">
+    <meta name="description" content="Piloto de nivelamento em matemática para estudantes do PROEJA.">
     <script src="/js/api-config.js"></script>
     <script src="/js/tema.js"></script>
     <link rel="manifest" href="/pwa/manifest.webmanifest">
@@ -18,46 +19,72 @@
     <header class="header">
         <nav class="nav container" aria-label="Navegação principal">
             <a class="nav__logo" href="/">
-                <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="nav__logo-img marca-mentis">
+                <img src="/assets/brand/mentis.svg" alt="Mentis By Sementis" class="nav__logo-img marca-mentis" width="224" height="60">
             </a>
-            <div class="nav__actions mentis-acesso" id="auth-actions">
+            <div class="nav__actions" id="auth-actions">
                 <a href="login.html" class="btn btn--outline">Entrar</a>
             </div>
         </nav>
     </header>
 
     <main>
-        <section class="hero" id="home">
+        <section class="hero" aria-labelledby="hero-titulo">
             <div class="hero__container container">
                 <div class="hero__content">
-                    <p class="mentis-curso">Nivelamento em matemática · PROEJA</p>
-                    <h1 class="hero__title">Matemática para o <span class="highlight">dia a dia.</span></h1>
-                    <p class="hero__description">Pratique frações, porcentagem e proporcionalidade em trilhas curtas e acompanhe seu progresso.</p>
+                    <p class="mentis-curso">Piloto PROEJA em fase de testes</p>
+                    <h1 class="hero__title" id="hero-titulo">Matemática para o <span class="highlight">dia a dia.</span></h1>
+                    <p class="hero__description">O Mentis é um projeto de nivelamento em matemática para quem está ingressando em cursos técnicos pelo PROEJA. Pratique frações, porcentagem e proporcionalidade no seu ritmo.</p>
                     <div class="hero__buttons">
                         <a href="login.html#register" class="btn btn--primary btn--large">Criar conta de estudante</a>
-                        <a href="#sobre" class="btn btn--ghost btn--large">Como funciona</a>
+                        <a href="login.html#professor" class="btn btn--ghost btn--large">Acesso docente</a>
                     </div>
                 </div>
-                <div class="mentis-ilustracao" aria-hidden="true">
-                    <span>¾</span><span>%</span><span>1 : 2</span>
-                </div>
+                <figure class="hero__foto">
+                    <img src="/assets/presentation/1.jpeg" width="1600" height="1200" alt="Seis integrantes da equipe Sementis reunidos em frente à projeção de uma apresentação.">
+                    <figcaption>Equipe Sementis · IFSP Pirituba</figcaption>
+                </figure>
             </div>
         </section>
 
         <section class="about" id="sobre" aria-labelledby="sobre-titulo">
             <div class="container">
-                <div class="section__header">
-                    <h2 class="section__title" id="sobre-titulo">Como funciona o piloto</h2>
+                <div class="about__header">
+                    <h2 id="sobre-titulo">Como funciona o piloto</h2>
+                    <p>O diagnóstico orienta o professor sobre os temas que precisam de mais atenção. O retorno de estudantes e professores ajuda a melhorar as atividades.</p>
                 </div>
-                <ol class="features__grid mentis-etapas">
-                    <li class="feature-card"><h3 class="feature-card__title">Entre na sua turma</h3><p>Use o código enviado pelo professor.</p></li>
-                    <li class="feature-card"><h3 class="feature-card__title">Pratique em trilhas</h3><p>Resolva problemas por tema e veja seu progresso.</p></li>
-                    <li class="feature-card"><h3 class="feature-card__title">Acompanhe sua evolução</h3><p>Responda ao diagnóstico no início e no fim do piloto.</p></li>
+                <ol class="mentis-etapas">
+                    <li>
+                        <h3>Entre na turma</h3>
+                        <p>Use o código enviado pelo professor e responda ao diagnóstico inicial.</p>
+                    </li>
+                    <li>
+                        <h3>Pratique em trilhas</h3>
+                        <p>Resolva questões por tema e acompanhe seu progresso.</p>
+                    </li>
+                    <li>
+                        <h3>Acompanhe sua evolução</h3>
+                        <p>Faça o diagnóstico final e conte como foi a experiência.</p>
+                    </li>
                 </ol>
             </div>
         </section>
+
+        <section class="sementis-chamada container" aria-labelledby="sementis-titulo">
+            <div class="sementis-chamada__conteudo">
+                <p class="mentis-curso">O projeto que deu origem ao Mentis</p>
+                <h2 id="sementis-titulo">Conheça o Sementis</h2>
+                <p>Explore questões de sustentabilidade em trilhas e atividades interativas.</p>
+            </div>
+            <a href="https://sementis.com.br" class="btn btn--outline btn--large">Testar o Sementis <span aria-hidden="true">↗</span></a>
+        </section>
     </main>
-    <footer class="rodape-tema" data-controle-tema></footer>
+
+    <footer class="landing-footer">
+        <div class="container landing-footer__conteudo">
+            <p>Mentis By Sementis</p>
+            <div data-controle-tema></div>
+        </div>
+    </footer>
 
     <script src="/pwa/pwa-register.js"></script>
     <script src="/js/main.js"></script>
