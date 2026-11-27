@@ -93,7 +93,7 @@ function initAnimations() {
 
     // Observe elements
     const animatedElements = document.querySelectorAll(
-        '.feature-card, .game-card, .about__card, .stat'
+        '.feature-card:not([data-estatico]), .game-card, .about__card, .stat'
     );
 
     animatedElements.forEach(el => {
